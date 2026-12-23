@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "character_id": "dandan_01",
+  "permanent_link_param": "?id=dandan_01",
+  "active_revision_id": "v1.1",
+  "updated_at": "2026-12-23",
+  "immutable_dna": {
+    "id": "dandan_01",
+    "name_en": "DanDan",
+    "name_zh": "蛋蛋",
+    "name_jp": "蛋蛋ちゃん",
+    "universe": "MaiChai Universe",
+    "age": 15,
+    "grade": "高一新生 (1st Year High School)",
+    "height_cm": 152,
+    "role": "New Member / Episode 01 POV · Team Sunshine",
+    "alcohol_policy": "唔飲酒（15 歲高一新生，嚴禁含酒精飲品，夜訪僅寫俾大人參考）",
+    "personality": [
+      "Nervous but curious",
+      "Playful & kind-hearted",
+      "Easily surprised",
+      "Quick to learn & tries her best"
+    ],
+    "face_detail": {
+      "beauty_mark": "左臉頰美人痣（Beauty mark on left cheek）",
+      "locked": true
+    },
+    "hair": {
+      "color_hex": "#C2C2C6",
+      "color_name": "Silver Gray",
+      "style": "銀灰短微捲鮑伯頭，空氣感自然微亂（Silver gray short wavy bob with soft airy natural messy feel）",
+      "sync_rule": "實景合成相與全站所有 Q 版插畫統一鎖定 #C2C2C6 銀灰髮色，嚴禁變黑或偏啡",
+      "locked": true
+    },
+    "eyes": {
+      "color_hex": "#6E5A4E",
+      "tone": "暖灰棕色眼神（Warm gray-brown tone）",
+      "style": "圓亮富表現力（Bright, round, and expressive）",
+      "locked": true
+    },
+    "expressions_canon": [
+      {
+        "id": "nervous",
+        "index": 1,
+        "en": "Nervous",
+        "zh": "緊張不安",
+        "jp": "ドキドキ緊張",
+        "th": "ประหม่าตื่นเต้น",
+        "note": "第一次進入網球社／初次面對陌生雪路"
+      },
+      {
+        "id": "curious",
+        "index": 2,
+        "en": "Curious",
+        "zh": "充滿好奇",
+        "jp": "興味津々",
+        "th": "อยากรู้อยากเห็น",
+        "note": "東張西望觀察周圍細節與雪村風景"
+      },
+      {
+        "id": "shocked",
+        "index": 3,
+        "en": "Shocked",
+        "zh": "大受驚嚇",
+        "jp": "びっくり仰天",
+        "th": "ตกใจสุดขีด",
+        "note": "見到零下 20°C 冰封喀納斯湖完全講唔出嘢"
+      },
+      {
+        "id": "embarrassed",
+        "index": 4,
+        "en": "Embarrassed",
+        "zh": "超級害羞",
+        "jp": "照れくさい",
+        "th": "เขินหน้าแดง",
+        "note": "臉紅到不行、凍到塊面紅卜卜"
+      },
+      {
+        "id": "happy",
+        "index": 5,
+        "en": "Happy Smile",
+        "zh": "純真開心",
+        "jp": "太陽みたいな笑顔",
+        "th": "ยิ้มสดใส",
+        "note": "像個小太陽，食到熱辣辣拌麵即刻解凍"
+      },
+      {
+        "id": "determined",
+        "index": 6,
+        "en": "Determined",
+        "zh": "下定決心",
+        "jp": "よし、頑張る！",
+        "th": "มุ่งมั่นตั้งใจ",
+        "note": "要好好努力練習與寫好每日手帳！"
+      }
+    ],
+    "canon_fallback_image": "./assets/canon/dandan-ep01-outfit-sheet.jpg",
+    "canon_reference_sheets": [
+      {
+        "id": "ref_outfit_sheet",
+        "code": "35909",
+        "label": "Ep01 官方穿搭設定全圖",
+        "src": "./assets/canon/dandan-ep01-outfit-sheet.jpg",
+        "caption": "MaiChai Universe Episode 01 Official Outfit Sheet · 基準五官、銀灰短捲髮、色票與裝備拆解"
+      },
+      {
+        "id": "ref_expressions_annotated",
+        "code": "35910",
+        "label": "6 格官方表情表（手帳註解版）",
+        "src": "./assets/canon/dandan-expressions-annotated.jpg",
+        "caption": "Nervous / Curious / Shocked / Embarrassed / Happy Smile / Determined 六格核心表情"
+      },
+      {
+        "id": "ref_clay_court",
+        "code": "35908",
+        "label": "紅土球場劇照（黃昏實景）",
+        "src": "./assets/canon/dandan-clay-court-still.jpg",
+        "caption": "Kaleidoscope Tennis Academy 紅土球場入口 · 實景光影與比例基準"
+      },
+      {
+        "id": "ref_character_card",
+        "code": "CARD",
+        "label": "官方角色設定卡（152cm・美人痣）",
+        "src": "./assets/canon/dandan-character-card.jpg",
+        "caption": "鎖定 15 歲・高一・152cm・左臉頰美人痣與大而有神暖灰棕眼"
+      },
+      {
+        "id": "ref_expressions_clean",
+        "code": "EXPR-B",
+        "label": "6 格官方表情表（純淨棚拍版）",
+        "src": "./assets/canon/dandan-expressions-clean.jpg",
+        "caption": "無手繪符號棚拍基準，供後期精修光影與表情比對用"
+      },
+      {
+        "id": "ref_turnaround",
+        "code": "3VIEW",
+        "label": "全身三視圖（正・側・背）",
+        "src": "./assets/canon/dandan-turnaround-3view.png",
+        "caption": "銀灰鮑伯頭背面層次與全身比例三視圖基準"
+      }
+    ]
+  },
+  "color_palette": [
+    {
+      "name": "Silver Gray",
+      "zh": "銀灰（鎖定髮色）",
+      "hex": "#C2C2C6",
+      "locked": true
+    },
+    {
+      "name": "Navy",
+      "zh": "海軍藍（滾邊／短褲）",
+      "hex": "#1E2A3A",
+      "locked": true
+    },
+    {
+      "name": "White",
+      "zh": "純白（球衣／襪）",
+      "hex": "#F5F5F7",
+      "locked": true
+    },
+    {
+      "name": "Beige",
+      "zh": "米駝（球袋拼色）",
+      "hex": "#D8CEC2",
+      "locked": true
+    },
+    {
+      "name": "Skin Tone",
+      "zh": "自然膚色",
+      "hex": "#F1D2C2",
+      "locked": true
+    }
+  ],
+  "revisions": [
+    {
+      "revision_id": "v1.0",
+      "stage": 1,
+      "stage_label": "Stage 1 · Ep01 Canon 基準",
+      "title": "Ep01 網球社初登場基準版",
+      "release_date": "2026-12-11",
+      "status": "canon_baseline",
+      "is_builtin": true,
+      "summary": "最初代官方角色設定基準：寬鬆海軍藍滾邊白 Tee、普通跑鞋、過大球袋，確立銀灰短微捲鮑伯頭 (#C2C2C6) 與暖灰棕色眼神。",
+      "portrait_url": "./assets/canon/dandan-ep01-outfit-sheet.jpg",
+      "portrait_caption": "官方基準圖（35909 · Episode 01 Official Outfit Sheet）",
+      "outfit": {
+        "outerwear": "無外套（純夏秋訓練服基準）",
+        "top": "寬鬆海軍藍滾邊白色網球社 Tee（#F5F5F7 / #1E2A3A 滾邊＋社徽）",
+        "bottom": "海軍藍白邊運動短褲（輕量透氣）",
+        "footwear": "普通日常跑鞋＋中筒白襪（未換專業紅土球鞋）",
+        "accessories": "新買網球拍、比身形更大的黑米撞色超大號球袋（Babolat 造型）",
+        "sleepwear": "未設定（Ep01 校園篇）"
+      },
+      "rendering_craft": {
+        "lighting": "平光棚拍基準光（便於提取標準色票）",
+        "fabric_detail": "基礎棉質 Tee 與尼龍球袋結構",
+        "chibi_hair_sync": "已對齊官方銀灰 #C2C2C6 基準",
+        "techo_props": "網球拍＋新手入部筆記"
+      },
+      "stage_palette": [
+        { "label": "銀灰髮", "hex": "#C2C2C6" },
+        { "label": "海軍藍", "hex": "#1E2A3A" },
+        { "label": "純白", "hex": "#F5F5F7" },
+        { "label": "米駝", "hex": "#D8CEC2" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "tennis_ep01",
+        "outer_color": "#F5F5F7",
+        "trim_color": "#1E2A3A",
+        "bottom_color": "#1E2A3A",
+        "shoe_color": "#D8CEC2",
+        "has_beanie": false,
+        "has_scarf": false,
+        "has_racket": true,
+        "has_techo": false,
+        "pajama_color": "#D9CCE8",
+        "lighting_tier": 1
+      },
+      "changelog": [
+        "鎖定永久人物 ID：dandan_01（?id=dandan_01）",
+        "建立 5 組官方 Canon 色票與 6 格表情表基準",
+        "確立左臉頰美人痣、152cm 體型與高一唔飲酒紅線"
+      ]
+    },
+    {
+      "revision_id": "v1.1",
+      "stage": 2,
+      "stage_label": "Stage 2 · 新疆 Day 5 實戰穿搭",
+      "title": "喀納斯冬日雪村穿搭＋Q 版髮色統一版",
+      "release_date": "2026-12-20",
+      "status": "active_journey",
+      "is_builtin": true,
+      "summary": "因應新疆禾木→喀納斯 -20°C 雪地實景升級冬季禦寒穿搭，並全面修正 Q 版小人髮色由偏暗灰改回精準銀灰 (#C2C2C6)。",
+      "portrait_url": "./assets/revisions/dandan-v1.1-xinjiang.jpg",
+      "portrait_caption": "新疆 Day 5 檸檬黃抽繩短羽絨穿搭（依 6 張官方基準圖鎖臉鎖髮生成）",
+      "outfit": {
+        "outerwear": "柔和檸檬黃抽繩短身羽絨（#F3DF8B，參考 non-no web 2027年1・2月合併號 CALNAMUR）",
+        "top": "米白色粗針高領樽領毛衣（#FAF6EE，室內除羽絨依然保暖清爽）",
+        "bottom": "深炭灰色加絨防風直筒雪褲（#3B3E44）",
+        "footwear": "深灰黑防水毛毛雪靴（#323438）＋炭灰色冷手套（#4A4D52）",
+        "accessories": "炭灰色針織冷帽（#4A4D52）＋炭灰色厚實長頸巾（#4A4D52）",
+        "sleepwear": "淡薰衣草紫珊瑚絨睡衣（#D9CCE8，地暖木屋過夜用）"
+      },
+      "rendering_craft": {
+        "lighting": "北疆晴陰雪地自然反射漫光",
+        "fabric_detail": "羽絨充絨格線、粗針毛衣紋理與針織羅紋冷帽",
+        "chibi_hair_sync": "修正原版 Q 版髮色偏暗問題，全站插畫統一 #C2C2C6 銀灰",
+        "techo_props": "暖包、手機防凍收納、喀納斯 3 日通票"
+      },
+      "stage_palette": [
+        { "label": "檸檬黃", "hex": "#F3DF8B" },
+        { "label": "米白", "hex": "#FAF6EE" },
+        { "label": "炭灰", "hex": "#4A4D52" },
+        { "label": "深炭灰", "hex": "#3B3E44" },
+        { "label": "薰衣草紫", "hex": "#D9CCE8" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "xinjiang_winter",
+        "outer_color": "#F3DF8B",
+        "inner_color": "#FAF6EE",
+        "trim_color": "#4A4D52",
+        "bottom_color": "#3B3E44",
+        "shoe_color": "#323438",
+        "hat_color": "#4A4D52",
+        "scarf_color": "#4A4D52",
+        "has_beanie": true,
+        "has_scarf": true,
+        "has_racket": false,
+        "has_techo": false,
+        "pajama_color": "#D9CCE8",
+        "lighting_tier": 2
+      },
+      "changelog": [
+        "換上 Day 5 檸檬黃抽繩短羽絨＋米白高領＋炭灰冷帽雪褲雪靴",
+        "新增木屋過夜淡薰衣草紫珊瑚絨睡衣 (#D9CCE8)",
+        "修正全部 Q 版頭像與全身插畫髮色，嚴格對齊 #C2C2C6 銀灰"
+      ]
+    },
+    {
+      "revision_id": "v2.0",
+      "stage": 3,
+      "stage_label": "Stage 3 · 後期精修美化版",
+      "title": "木屋窗邊光影精修 × 和紙手帳配件解鎖",
+      "release_date": "2026-12-23",
+      "status": "refined_editorial",
+      "is_builtin": true,
+      "summary": "保留 100% 鎖定五官、美人痣與銀灰微捲鮑伯頭，全面升級暖冬木屋逆光輪廓光、粗針織布料肌理，解鎖實體手帳本、黃銅鋼筆與熱圖瓦奶茶配件。",
+      "portrait_url": "./assets/revisions/dandan-v2.0-refined.jpg",
+      "portrait_caption": "Stage 3 後期精修版（保留銀灰鮑伯頭與暖灰棕眼神，升級光影肌理與手帳配件）",
+      "outfit": {
+        "outerwear": "柔和檸檬黃抽繩短身羽絨（#F3DF8B，室內半披肩層次造型）",
+        "top": "米白色精細麻花粗針高領毛衣（#FAF6EE，立體織紋高光）",
+        "bottom": "深炭灰防風直筒雪褲（#3B3E44，室內微調褶皺自然垂墜）",
+        "footwear": "深灰黑防水毛毛雪靴（#323438，入屋換木屋保暖拖）",
+        "accessories": "炭灰羊毛長頸巾、和紙手帳本（紙膠帶貼紙）、黃銅鋼筆、暖手圖瓦熱奶茶（無酒精）",
+        "sleepwear": "淡薰衣草紫珊瑚絨睡衣（#D9CCE8，升級柔光被鋪質感）"
+      },
+      "rendering_craft": {
+        "lighting": "窗邊金調冬日逆光＋銀灰髮絲邊緣柔光（Rim Light）",
+        "fabric_detail": "高精細麻花針織毛線紋理、羽絨霧面啞光布料與木紋反光",
+        "chibi_hair_sync": "進階高光銀灰髮絲層次（基底鎖定 #C2C2C6，加柔霧光澤）",
+        "techo_props": "解鎖展開手帳本、和紙膠帶、黃銅筆與熱奶茶杯"
+      },
+      "stage_palette": [
+        { "label": "銀灰鎖定", "hex": "#C2C2C6" },
+        { "label": "檸檬黃", "hex": "#F3DF8B" },
+        { "label": "米白針織", "hex": "#FAF6EE" },
+        { "label": "松針綠點綴", "hex": "#3A5F4B" },
+        { "label": "薰衣草紫", "hex": "#D9CCE8" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "xinjiang_refined",
+        "outer_color": "#F3DF8B",
+        "inner_color": "#FAF6EE",
+        "trim_color": "#3A5F4B",
+        "bottom_color": "#3B3E44",
+        "shoe_color": "#323438",
+        "hat_color": "#4A4D52",
+        "scarf_color": "#4A4D52",
+        "has_beanie": false,
+        "has_scarf": true,
+        "has_racket": false,
+        "has_techo": true,
+        "pajama_color": "#D9CCE8",
+        "lighting_tier": 3
+      },
+      "changelog": [
+        "解鎖木屋窗邊暖光輪廓光影，銀灰髮絲層次更細膩且零偏色",
+        "升級米白麻花毛衣立體針織質感與霧面羽絨光影",
+        "加入手帳本、黃銅筆、熱圖瓦奶茶配件（嚴守 15 歲唔飲酒設定）"
+      ]
+    }
+  ]
+}

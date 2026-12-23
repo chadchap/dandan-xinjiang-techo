@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>蛋蛋ちゃん の 手帳・新疆篇（第 2 本 · Day 5）｜永久人物 ID 演進版</title>
+  <meta name="description" content="蛋蛋ちゃん（dandan_01）新疆喀納斯 Day 5 日式手帳，內建永久人物 ID 連結（?id=dandan_01）、DATA/UI 完全分離與 Canon 防走樣演進系統。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="蛋蛋ちゃん の 手帳・新疆篇（Day 5）｜?id=dandan_01" />
+  <meta property="og:description" content="永久人物 ID 連結（?id=dandan_01）、DATA/UI 完全分離、6 張官方基準原圖鎖定與 375px 柔和日式手帳。" />
+  <meta property="og:url" content="https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01" />
+  <meta property="og:image" content="https://chadchap.github.io/dandan-xinjiang-techo/assets/revisions/dandan-v1.1-xinjiang.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/techo.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Utility Bar -->
+    <nav class="top-bar" aria-label="手帳導覽與語言切換">
+      <div class="top-bar-left">
+        <span class="book-tab" id="book-tab">Day 5 · 2/23</span>
+        <span class="prev-book-chip" id="prev-book-chip">第 1 本 (Day 1–4)</span>
+      </div>
+      <div class="lang-switcher" id="lang-switcher" role="group" aria-label="語言切換"></div>
+    </nav>
+
+    <!-- Main Soft Japanese Techo Notebook Sheet -->
+    <section class="techo-sheet">
+      <div class="washi-tape-row">
+        <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
+        <span class="date-sync-pill" id="header-date-sync">更新 2026-12-23 · 查證 2026-12-20</span>
+        <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
+      </div>
+
+      <!-- Header & Intro -->
+      <header id="header-root"></header>
+
+      <!-- 01 · Immutable Character ID Evolution Studio -->
+      <section class="section-block" id="character-studio-root" aria-label="永久人物 ID 演進系統"></section>
+
+      <!-- Today's Outfit (Synced from CHARACTER_DATA) -->
+      <section class="section-block" id="outfit-root" aria-label="今日穿搭"></section>
+
+      <!-- Fixed Responsive Timeline -->
+      <section class="section-block" id="timeline-root" aria-label="今日時間軸"></section>
+
+      <!-- Fixed Non-Overlapping SVG Route Map -->
+      <section class="section-block" id="map-root" aria-label="行過嘅路路線圖"></section>
+
+      <!-- 02 · Day 5 Xinjiang Diary Entries -->
+      <section class="section-block" id="diary-root" aria-label="新疆 Day 5 行程日記"></section>
+    </section>
+
+    <!-- Synced Footer -->
+    <footer class="techo-footer" id="footer-root"></footer>
+  </main>
+
+  <!-- Modal: Add New Evolution Revision (v2.1+) -->
+  <div class="modal-backdrop" id="modal-add-rev" role="dialog" aria-modal="true" aria-labelledby="modal-add-rev-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-add-rev-title">+ 新增漸進改進版（主連結 ?id=dandan_01 永不變動）</h3>
+        <button type="button" class="btn btn--sm" data-close-modal aria-label="關閉">✕</button>
+      </div>
+      <form id="form-add-rev">
+        <div class="form-grid form-grid--2col">
+          <div class="field-group">
+            <label for="input-rev-id">版本號（例：v2.1）</label>
+            <input class="field-input" id="input-rev-id" type="text" required />
+          </div>
+          <div class="field-group">
+            <label for="input-rev-title">版本名稱</label>
+            <input class="field-input" id="input-rev-title" type="text" required />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:10px;">
+          <label for="input-rev-url">自訂圖片網址（留空或失效時自動降級官方 Canon 基準圖）</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input class="field-input" style="flex:1 1 200px;" id="input-rev-url" type="text" placeholder="https://... 或 ./assets/..." />
+            <button type="button" class="btn btn--warn btn--sm" id="btn-fill-broken-url">填入失效測試網址</button>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid--2col" style="margin-top:10px;">
+          <div class="field-group">
+            <label for="input-rev-outer">外套 / Outerwear</label>
+            <input class="field-input" id="input-rev-outer" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-rev-top">上衣 / Top</label>
+            <input class="field-input" id="input-rev-top" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-rev-accessories">配件 / 手帳小物</label>
+            <input class="field-input" id="input-rev-accessories" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-rev-lighting">光影與畫質升級重點</label>
+            <input class="field-input" id="input-rev-lighting" type="text" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:10px;">
+          <label for="input-rev-summary">版本改進摘要</label>
+          <input class="field-input" id="input-rev-summary" type="text" />
+        </div>
+
+        <p style="margin:10px 0 0;font-size:0.74rem;color:var(--accent-pine);">
+          Canon DNA 鎖定中：銀灰短微捲鮑伯頭 (#C2C2C6)、暖灰棕眼神 (#6E5A4E)、左臉頰美人痣、15 歲高一唔飲酒紅線將自動繼承，不可改走樣。
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close-modal>取消</button>
+          <button type="submit" class="btn btn--primary">新增並儲存至 localStorage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Import / Live-Edit CHARACTER_DATA JSON -->
+  <div class="modal-backdrop" id="modal-json" role="dialog" aria-modal="true" aria-labelledby="modal-json-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-json-title">匯入／即時編輯 CHARACTER_DATA JSON</h3>
+        <button type="button" class="btn btn--sm" data-close-modal aria-label="關閉">✕</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:0.78rem;color:var(--ink-muted);">
+        DATA 與 UI 完全分離：直接修改以下 JSON 或匯入 <code>.json</code> 檔即可即時更新穿搭與版本，無需改動任何 UI 程式碼。
+      </p>
+      <div style="margin-bottom:8px;">
+        <input type="file" id="input-json-file" accept=".json,application/json" style="font-size:0.8rem;" />
+      </div>
+      <textarea class="field-textarea" id="input-json-editor" spellcheck="false"></textarea>
+      <div id="json-error-msg" style="margin-top:6px;font-size:0.78rem;color:var(--accent-terracotta);"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal>取消</button>
+        <button type="button" class="btn btn--primary" id="btn-apply-json">套用 JSON 並即時更新 UI</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/chibi-renderer.js"></script>
+  <script src="./js/character-engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

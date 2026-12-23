@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "book_badge": "Day 5 · 2/23",
+    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（第 2 本）",
+    "headline": "四驅雪道穿林進喀納斯，望見結冰湖面嗰一刻凍到講唔出嘢！",
+    "route_summary": "禾木 → 賈登峪 → 喀納斯（住喀納斯村）",
+    "wake_sleep": "起身 08:15 → 瞓覺 約 22:30",
+    "stamp_month_day": "2月/23",
+    "stamp_place": "喀納斯",
+    "updated_date": "2026-12-23",
+    "verified_date": "2026-12-20",
+    "prev_book_label": "第 1 本 (Day 1–4)",
+    "disclaimer": "模擬自由行日記（行程資料於 2026-12-20 上網查證，頁面與人物系統統一於 2026-12-23 更新；實景配圖均經 Wikimedia Commons 核實 CC 授權，角色基準採用官方 6 張設定原圖）。新疆篇第 1 本（Day 1–4）已達 20 張相上限，由今日起開第 2 本。",
+    "tags": [
+      "四驅＋雪地胎",
+      "喀納斯冰湖",
+      "老村木屋",
+      "大喀納斯 3 日通票"
+    ],
+    "intro_bubble": "喺禾木老村瞓完第二晚地暖木屋，今日正式轉場去喀納斯！冬天區間車停運，一定要提早約四驅越野車＋雪地胎經賈登峪進山，趁 18:00 天黑前睇勻冰湖同三灣，晚上住進喀納斯村木屋～"
+  },
+  "i18n": {
+    "zh": {
+      "lang_name": "中文",
+      "nav_book1": "第 1 本 (Day 1–4)",
+      "char_studio_eyebrow": "01 · 永久人物 ID 演進系統",
+      "char_studio_title": "蛋蛋ちゃん 漸進精修與 Canon 防走樣鎖",
+      "perm_link_label": "永久主連結（升版永不變動）",
+      "preview_link_label": "版本預覽連結",
+      "copy_btn": "複製連結",
+      "copied_btn": "已複製",
+      "rollback_v1_btn": "一鍵回滾 v1.0",
+      "add_rev_btn": "+ 新增改進版",
+      "test_fallback_btn": "測試破圖降級",
+      "export_json_btn": "匯出 JSON",
+      "import_json_btn": "匯入 JSON",
+      "reset_local_btn": "重置本機記錄",
+      "dna_section_title": "LOCKED CANON DNA（嚴禁走樣紅線）",
+      "expr_section_title": "官方 6 格表情同步（點擊即時切換 Q 版表情）",
+      "diff_section_title": "Before / After 版本欄位對比",
+      "outfit_card_title": "今日のコーデ · 當前版本穿搭同步",
+      "timeline_title": "今日のタイムライン",
+      "map_title": "行過嘅路",
+      "diary_title": "02 · Day 5 喀納斯行程手記",
+      "tips_title": "寫俾 Chad & Nicha｜喀納斯冬季實戰貼士",
+      "reflection_title": "今日の反省",
+      "tomorrow_title": "明日預告｜Day 6 · 2027-02-24 (三) 喀納斯 → 布爾津",
+      "footer_sync_label": "頁首／頁尾統一更新日期"
+    },
+    "jp": {
+      "lang_name": "日本語",
+      "nav_book1": "第1冊 (Day 1–4)",
+      "char_studio_eyebrow": "01 · 固定キャラクターID進化システム",
+      "char_studio_title": "蛋蛋ちゃん 段階ブラッシュアップ＆公式DNAロック",
+      "perm_link_label": "永久固定リンク（更新しても不変）",
+      "preview_link_label": "バージョン指定プレビュー",
+      "copy_btn": "リンクをコピー",
+      "copied_btn": "コピー済み",
+      "rollback_v1_btn": "v1.0へ即時ロールバック",
+      "add_rev_btn": "+ 改良版を追加",
+      "test_fallback_btn": "画像エラー退避テスト",
+      "export_json_btn": "JSON書出",
+      "import_json_btn": "JSON読込",
+      "reset_local_btn": "保存を初期化",
+      "dna_section_title": "LOCKED CANON DNA（崩れ防止ルール）",
+      "expr_section_title": "公式6表情シート連動（クリックでミニキャラ切替）",
+      "diff_section_title": "Before / After バージョン差分比較",
+      "outfit_card_title": "今日のコーデ · 選択中バージョン連動",
+      "timeline_title": "今日のタイムライン",
+      "map_title": "歩いたルート（行過嘅路）",
+      "diary_title": "02 · Day 5 カナス冬旅ダイアリー",
+      "tips_title": "Chad & Nicha への冬旅メモ",
+      "reflection_title": "今日の反省",
+      "tomorrow_title": "明日の予定｜Day 6 · 2027-02-24 (水) カナス → ブルチン",
+      "footer_sync_label": "ヘッダー・フッター統一更新日"
+    },
+    "th": {
+      "lang_name": "ไทย",
+      "nav_book1": "เล่มที่ 1 (Day 1–4)",
+      "char_studio_eyebrow": "01 · ระบบ ID ตัวละครถาวร & พัฒนารายเวอร์ชัน",
+      "char_studio_title": "DanDan ระบบล็อก Canon DNA และอัปเกรดลายเส้น",
+      "perm_link_label": "ลิงก์ถาวรหลัก (ไม่เปลี่ยนเมื่ออัปเวอร์ชัน)",
+      "preview_link_label": "ลิงก์พรีวิวเวอร์ชัน",
+      "copy_btn": "คัดลอกลิงก์",
+      "copied_btn": "คัดลอกแล้ว",
+      "rollback_v1_btn": "ย้อนกลับ v1.0",
+      "add_rev_btn": "+ เพิ่มเวอร์ชันใหม่",
+      "test_fallback_btn": "ทดสอบรูปลิงก์เสีย",
+      "export_json_btn": "ส่งออก JSON",
+      "import_json_btn": "นำเข้า JSON",
+      "reset_local_btn": "รีเซ็ตข้อมูลเครื่อง",
+      "dna_section_title": "LOCKED CANON DNA (ห้ามเพี้ยนจากต้นฉบับ)",
+      "expr_section_title": "สีหน้ามาตรฐาน 6 แบบ (คลิกเพื่อเปลี่ยนตัวจิบิ)",
+      "diff_section_title": "เปรียบเทียบ Before / After ระหว่างเวอร์ชัน",
+      "outfit_card_title": "ชุดวันนี้ (今日のコーデ) · เชื่อมต่อเวอร์ชันปัจจุบัน",
+      "timeline_title": "ไทม์ไลน์วันนี้ (今日のタイムライン)",
+      "map_title": "เส้นทางวันนี้ (行過嘅路)",
+      "diary_title": "02 · บันทึกการเดินทาง Day 5 คานาสือ",
+      "tips_title": "ทิปส์ฤดูหนาวสำหรับ Chad & Nicha",
+      "reflection_title": "บันทึกทบทวนวันนี้ (今日の反省)",
+      "tomorrow_title": "พรุ่งนี้｜Day 6 · 2027-02-24 (พุธ) คานาสือ → ปู้เอ่อร์จิน",
+      "footer_sync_label": "วันที่อัปเดตตรงกันทั้งหัวและท้ายหน้า"
+    }
+  },
+  "outfit_editorial": {
+    "mag_note": "昨日着過粉霧藍滑雪，今日換柔和檸檬黃配全套炭灰：喺白茫茫冰湖同松林入面既亮眼又唔刺眼，室內除咗羽絨仲有米白高領，影相好清爽！",
+    "mag_source": "non-no web｜今季トレンドのダウンの色は？カラーダウン特集（2027 年 1・2 月合併號）· 直接開過全文（2026-12-20）；參考 CALNAMUR レモンイエロー抽繩短身羽絨配 GU マフラー。",
+    "pills": [
+      "今日轉場＋雪地步行，冇換運動裝",
+      "淡薰衣草紫珊瑚絨睡衣 (#D9CCE8)"
+    ]
+  },
+  "timeline": [
+    { "time": "08:15", "icon": "tea", "tone": "mustard", "text": "早餐・老村早餐（圖瓦鹹奶茶＋包爾薩克）" },
+    { "time": "09:30", "icon": "snow", "tone": "mist", "text": "四驅車穿雪林：禾木 → 賈登峪 → 喀納斯" },
+    { "time": "12:30", "icon": "ice", "tone": "moss", "text": "初見冬季喀納斯冰湖！白雪 × 深藍出水口" },
+    { "time": "13:30", "icon": "noodle", "tone": "terracotta", "text": "午餐・贊納餐廳（過油肉拌麵）" },
+    { "time": "15:30", "icon": "walk", "tone": "mustard", "text": "三灣雪景 × 喀納斯老村木屋慢行" },
+    { "time": "16:45", "icon": "cup", "tone": "moss", "text": "下午茶・老村圖瓦木屋磚茶鹹奶茶" },
+    { "time": "18:30", "icon": "pot", "tone": "terracotta", "text": "晚餐・悠然山莊植物展示主題餐廳" },
+    { "time": "21:30", "icon": "moon", "tone": "mist", "text": "返喀納斯村地暖木屋・寫手帳＋換睡衣晚安" }
+  ],
+  "route_map": {
+    "summary": "由禾木老村乘四驅雪地胎包車經賈登峪進喀納斯景區，中午到冰湖同老村食晏，下午行三灣＋木屋區，晚上喺新村食羊肉燉湯再返喀納斯村木屋。",
+    "river_label": "喀納斯河（冬季部分結冰）",
+    "road_label": "禾喀雪路（經賈登峪 · 2–3 小時）",
+    "stops": [
+      { "num": "1", "name": "禾木老村", "sub": "08:15 出發", "x": 116, "y": 208, "color": "#C88D32" },
+      { "num": "G", "name": "賈登峪", "sub": "檢票口", "x": 236, "y": 164, "color": "#8C6D46", "is_gate": true },
+      { "num": "2", "name": "喀納斯湖", "sub": "12:30 冰湖", "x": 356, "y": 86, "color": "#C45B4D" },
+      { "num": "3", "name": "三灣雪景", "sub": "15:30 慢行", "x": 428, "y": 154, "color": "#4E7E5F" },
+      { "num": "4", "name": "喀納斯村", "sub": "木屋過夜", "x": 506, "y": 210, "color": "#C45B4D" }
+    ]
+  },
+  "entries": [
+    {
+      "id": "breakfast",
+      "badge": "早餐",
+      "badge_tone": "mustard",
+      "time": "08:15 到",
+      "title": "禾木老村木屋民宿自製早餐（民宿名待補）",
+      "stars": 4,
+      "body": "起身望出窗，屋簷啲雪厚到似忌廉蛋糕！出發坐長途雪路前，喺暖暖笠笠地暖木屋飲碗滾燙圖瓦鹹奶茶配鬆軟包爾薩克，暖晒個胃先夠力轉場～",
+      "speech": "問清楚民宿早餐係咪自家製，正宗鹹奶茶香好多！",
+      "expression": "happy",
+      "memo": [
+        { "k": "叫咗", "v": "圖瓦鹹奶茶＋包爾薩克＋熱粥、烚蛋（民宿自製早餐）" },
+        { "k": "價錢", "v": "民宿含早免額外收費；老村小店單點參考 15–35 元／套（新浪 2026-12）" },
+        { "k": "時間", "v": "實際供應時間待補（一般約 08:00–09:30，建議訂房時確認）" },
+        { "k": "避開", "v": "太遲食會拖慢 09:30 出發，冬天過彎一定要早出門" },
+        { "k": "交通", "v": "住客屋內直接用餐，食完執齊行李上四驅車" },
+        { "k": "老實講", "v": "近期食評未見；具體民宿名及供應時間待補。" },
+        { "k": "寫俾你", "v": "訂禾木／喀納斯木屋時問一句「早餐係咪自家製」，通常包早又地道，唔使清晨冒 -20°C 出街搵食。" }
+      ]
+    },
+    {
+      "id": "forest_drive",
+      "badge": "交通",
+      "badge_tone": "mist",
+      "time": "09:30",
+      "title": "四驅車穿雪林：禾木 → 賈登峪 → 喀納斯",
+      "body": "師傅一早檢查晒雪地胎同防滑鏈，查過「原行網」同阿勒泰交管冇暴雪封路先開車。車程約 2–3 小時，10:30 喺安全雪道邊落車伸展三分鐘，微陰陽光透落松林，腳踩落粉雪吱吱聲，成個世界靜到得返呼吸聲！",
+      "speech": "切忌 15:00 後先由禾木開去喀納斯，18:00 天黑前過唔完彎道！",
+      "expression": "curious",
+      "photo": {
+        "tag": "Wikimedia Commons 實景底相",
+        "src": "./assets/scenes/01-snowy-forest-road.jpg",
+        "caption": "10:30 雪林山路停靠｜同類冬季雪林道路示意（非阿禾／禾喀實拍）",
+        "credit": "Snowy Forest Road (38738265944).jpg · Tony Webster, CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Snowy_Forest_Road_(38738265944).jpg"
+      }
+    },
+    {
+      "id": "kanas_lake",
+      "badge": "景點",
+      "badge_tone": "moss",
+      "time": "12:30",
+      "title": "初見冬季喀納斯冰湖！白雪 × 深藍出水口",
+      "body": "憑 Day 3 已經啟用嘅大喀納斯冬季全域通票（100 元／人，3 日有效）入園！第一次喺高處望落冬季喀納斯湖，大半湖面結晒厚雪冰，偏偏湖口仲有一段深藍色流水冒住寒氣，紅頂小木屋縮喺松林雪堆入面，真係靚到唔敢眨眼！",
+      "speech": "湖邊風好勁，手機電量跌得超快，影完即刻入袋貼暖包！",
+      "expression": "shocked",
+      "photo": {
+        "tag": "喀納斯冬季實景原圖",
+        "src": "./assets/scenes/02-kanas-lake-winter.jpg",
+        "caption": "12:45 喀納斯湖冬季真實全景（實景相，零合成）",
+        "credit": "Kanas Lake Winter.jpg · Pazakui, CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kanas_Lake_Winter.jpg"
+      }
+    },
+    {
+      "id": "lunch",
+      "badge": "午餐",
+      "badge_tone": "terracotta",
+      "time": "13:30 到",
+      "title": "贊納餐廳（喀納斯老村・等你未央內）",
+      "stars": 4,
+      "body": "喺湖邊吹到塊面紅卜卜，衝入老村呢間評價唔錯嘅餐廳搵熱嘢食！叫咗一碟過油肉拌麵，拉麵夠彈牙、炒羊肉配紅椒洋蔥香到不得了，熱辣辣一啖落肚成個人即刻解凍！",
+      "speech": "13:30 過咗午市最逼時間，坐低唔使等位～",
+      "expression": "happy",
+      "photo": {
+        "tag": "同款拌麵實拍",
+        "src": "./assets/scenes/03-lamb-noodles.jpg",
+        "caption": "13:40 老村午餐｜同款新疆過油肉拌麵實拍（非店內原圖）",
+        "credit": "Mixed noodles with sautéed lamb and chili at Bayingolin Jinsite, Beijing (20210408172244).jpg · N509FZ, CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mixed_noodles_with_saut%C3%A9ed_lamb_and_chili_at_Bayingolin_Jinsite,_Beijing_(20210408172244).jpg"
+      },
+      "memo": [
+        { "k": "叫咗", "v": "過油肉拌麵＋熱茶（單點）" },
+        { "k": "價錢", "v": "老村拌麵參考 40–60 元／碗（新浪 2026-11）；該店最新單品價錢待補" },
+        { "k": "時間", "v": "週一至週日 08:30–23:00（永安旅遊 2026；冬季供應以現場為準）" },
+        { "k": "避開", "v": "正午 12:00–13:00 團客／散客集中，13:30 後較鬆動" },
+        { "k": "交通", "v": "喀納斯老村內步行可達（等你・未央 設計師美宿內）" },
+        { "k": "寫俾你", "v": "呢間餐廳係老村內少數標明 08:30–23:00 營業嘅餐飲點，亦提供素食選項，Chad 同 Nicha 唔怕落車冇熱飯食。" }
+      ]
+    },
+    {
+      "id": "three_bays",
+      "badge": "散步",
+      "badge_tone": "mustard",
+      "time": "15:30",
+      "title": "三灣雪景 × 喀納斯老村木屋慢行",
+      "body": "食飽趁太陽仲高，沿雪路兜過神仙灣、月亮灣、臥龍灣三灣嘅冬日雪岸，再返老村木屋區慢慢散步。午後轉晴，藍天白雲配厚雪蓋住嘅木屋頂同木柵欄，呼出嚟啲白氣一團團，好治癒！",
+      "speech": "日落前一個鐘光線最溫柔，影雪村唔會反光到白晒！",
+      "expression": "curious",
+      "photo": {
+        "tag": "冬日木屋雪村示意",
+        "src": "./assets/scenes/04-winter-village.jpg",
+        "caption": "15:45 晴天冷空氣雪村木屋｜同類冬季木屋雪村示意（非喀納斯老村實拍）",
+        "credit": "Winter in village Mga.jpg · Petr Savchenko, CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Winter_in_village_Mga.jpg"
+      }
+    },
+    {
+      "id": "afternoon_tea",
+      "badge": "下午茶",
+      "badge_tone": "moss",
+      "time": "16:45 到",
+      "title": "喀納斯老村圖瓦木屋茶座（舖名待補）",
+      "stars": 4,
+      "body": "行到 16:45 太陽開始斜落，氣溫即刻急跌！鑽入老村一間暖爐燒得劈啪響嘅圖瓦木屋，捧住熱辣辣磚茶鹹奶茶暖手，配兩件剛炸好嘅包爾薩克，坐住望窗外雪地變藍調，幸福感滿瀉～",
+      "speech": "木屋室內暖氣足，入屋記住鬆開頸巾，出返去唔易冷親！",
+      "expression": "embarrassed",
+      "memo": [
+        { "k": "叫咗", "v": "圖瓦熱鹹奶茶 1 壺＋包爾薩克小份" },
+        { "k": "價錢", "v": "老村茶座參考 20–35 元／人（新浪 2026-11）；該店實價待補" },
+        { "k": "避開", "v": "天黑 18:00 後村內小路照明少，天黑前飲完好返去" },
+        { "k": "寫俾你", "v": "老村好多圖瓦人家都兼做家訪同茶座，想單純飲茶定加聽冬不拉表演，入座前先問清楚收費（家訪一般人均 100–150 元）。" }
+      ]
+    },
+    {
+      "id": "dinner",
+      "badge": "晚餐",
+      "badge_tone": "terracotta",
+      "time": "18:30 到",
+      "title": "喀納斯悠然山莊植物展示主題餐廳（喀納斯新村 67 號）",
+      "stars": 4,
+      "body": "天黑之後跌到接近 -20°C，包車師傅順路載我去新村 67 號食暖笠笠晚餐！點咗一鍋滾熱紅湯燉羊肉配烤肉同熱奶，除低檸檬黃羽絨着住米白高領慢慢飲湯，羊肉炆到軟腍唔臊，成個人由頭暖到落腳趾！",
+      "speech": "冬天去新村餐廳記得先打電話 +8618997784237 問清楚當晚開唔開！",
+      "expression": "happy",
+      "photo": {
+        "tag": "同款燉羊肉實拍",
+        "src": "./assets/scenes/05-lamb-stew.jpg",
+        "caption": "18:45 新村晚餐｜熱燉羊肉鍋配熱奶（無酒精；同款燉羊肉實拍，非店內原圖）",
+        "credit": "Yerevan, Lamb and mutton curry, Armenian cuisine, Armenia.jpg · Vyacheslav Argenberg, CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yerevan,_Lamb_and_mutton_curry,_Armenian_cuisine,_Armenia.jpg"
+      },
+      "memo": [
+        { "k": "叫咗", "v": "熱燉羊肉鍋＋烤羊肉＋熱奶（無酒精；蛋蛋 15 歲唔飲酒）" },
+        { "k": "價錢", "v": "喀納斯村燉肉正餐參考人均 70–120 元（新浪 2026-12）；該店最新單品價錢待補" },
+        { "k": "時間", "v": "冬季具體營業時間待補（電話 +8618997784237，永安旅遊 2026 核實地址與 4 分評級）" },
+        { "k": "避開", "v": "未提前致電確認容易撲空；天黑後村間道路極凍，唔好徒步來回老村與新村" },
+        { "k": "交通", "v": "喀納斯新村 67 號（1 號站和 2 號站中間），建議請包車師傅接送" }
+      ]
+    }
+  ],
+  "winter_tips": [
+    { "k": "交通", "v": "冬季景區區間車停運，禾木↔喀納斯無公交，必須用四驅＋雪地胎包車（單程約 2–3 小時，往返參考約 1,200 元／車估算）；切勿 15:00 後進山，18:00 天黑前一定要落定腳。" },
+    { "k": "門票與預約", "v": "大喀納斯冬季全域通票 100 元／人（3 日有效，包喀納斯／禾木／白哈巴），須於「原行網」實名預約；冬季開放約 10:00–18:00。" },
+    { "k": "證件與付款", "v": "帶齊護照／回鄉證供景區同交管檢查站核驗；村內小店普遍收微信／支付寶，備少量人民幣現金以防山區斷訊。" },
+    { "k": "禦寒與防封路", "v": "湖邊風大可低見 -20°C，手機貼暖包防關機；每日出發前必查「原行網」同阿勒泰交管公眾號有冇暴雪交通管制。" }
+  ],
+  "bonus_cards": [
+    {
+      "badge": "寫俾你｜必吃榜候選",
+      "title": "泰加餐廳（喀納斯）",
+      "desc": "大眾點評 2026 必吃榜收錄喀納斯店舖，但網上暫未搵到確切門牌、冬季開門時間同最新價目；如果你哋 2027-02 去之前搵到電話或酒店代問有開，可以優先試！",
+      "note": "食評：大眾點評 2026 必吃榜｜地址、冬季營業、價錢待補。"
+    },
+    {
+      "badge": "寫俾你｜圖瓦文化夜飲",
+      "title": "喀納斯老村圖瓦家訪體驗（蛋蛋唔飲酒，留俾你哋試）",
+      "desc": "老村圖瓦人家可以預約家訪聽楚吾爾同冬不拉，仲有當地傳統馬奶酒／奶酒配熱奶茶同風乾肉。蛋蛋 15 歲未夠秤唔飲酒，呢 part 留返俾 Chad 同 Nicha 晚上圍爐歎！",
+      "note": "參考人均 100–150 元（新浪 2026-12）；入座前講清包啲乜。"
+    }
+  ],
+  "reflections": [
+    "今日由禾木穿雪路去喀納斯，親眼見到冬季冰封喀納斯湖配深藍出水口，凍到鼻紅但值晒回票價！",
+    "冬季老村／新村開門嘅餐廳唔算多，提早記低電話同全天候營業嘅備選店，行程順好多。",
+    "明日預告：視天氣睇神仙灣晨霧，再沿 S232 省道落山去布爾津（約 130 km、2.5–3 小時），夜晚去搵布爾津烤狗魚！"
+  ],
+  "bedtime": {
+    "time": "21:30",
+    "title": "返喀納斯村地暖木屋・寫手帳＋換睡衣晚安",
+    "body": "返到喀納斯村木屋即刻沖熱水涼，換上淡薰衣草紫珊瑚絨睡衣（#D9CCE8），伏喺暖暖地嘅木枱寫完今日手帳。聽朝想睇神仙灣晨霧定直接沿 S232 落山去布爾津，聽朝一早望天決定！おやすみ～",
+    "speech": "手機、尿袋、相機電池全部充滿電，聽朝零下廿度好快用晒！",
+    "expression": "determined"
+  },
+  "tomorrow_preview": {
+    "warning": "若早上有暴雪或能見度差，改直接留喀納斯多半日或提前落山，切勿夜間行 S232 彎道。",
+    "items": [
+      "神仙灣晨霧（視天氣）— 住村內先趕得切清晨落去睇霧凇同河霧",
+      "喀納斯 → 布爾津（S232 省道約 130 km）— 四驅雪地胎包車約 2.5–3 小時（新浪 2026-10）；下山住縣城暖身",
+      "布爾津烤狗魚／冷水魚晚餐 — 古法烤狗魚參考 60–80 元／條（新浪 2026-12）；明日核實冬季開門食店"
+    ],
+    "signoff": "— 蛋蛋ちゃん · 2月/23 夜"
+  }
+}
