@@ -197,8 +197,17 @@ def run_cmd(cmd: list[str]) -> str:
     return proc.stdout.strip()
 
 
+READ_ONLY_DRIVE_IDS = frozenset({
+    "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",  # 01_Grok_Daily_Techo_Drops/
+    "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0",  # NEXT_DIRECTIVE_FOR_GROK.md
+    "1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk",  # DANDAN_ARCHITECTURE_v4_FINAL.md
+})
+
+
 def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
     logs: list[str] = []
+    if DRIVE_IDS["snapshot_gdoc"] in READ_ONLY_DRIVE_IDS:
+        raise PermissionError("Refused write to READ_ONLY_DRIVE_IDS target!")
     comments_raw = run_cmd(["gdocs", "readonly", "list-comments", DRIVE_IDS["snapshot_gdoc"], "--json"])
     comments = json.loads(comments_raw) if comments_raw else []
     open_comments = [c for c in comments if not c.get("resolved")]
@@ -222,6 +231,8 @@ def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
         ("DAILY_EDITION_GUIDE.md", DRIVE_IDS["daily_guide"], REPO_ROOT / "docs" / "DAILY_EDITION_GUIDE.md"),
     ]
     for label, file_id, local_path in raw_mirrors:
+        if file_id in READ_ONLY_DRIVE_IDS:
+            raise PermissionError(f"Refused write to READ_ONLY_DRIVE_IDS target: {label} ({file_id})")
         res = run_cmd(["gdrive", "mutate", "update", file_id, str(local_path)])
         logs.append(f"gdrive update {label}: {res.splitlines()[-1] if res else 'OK'}")
 

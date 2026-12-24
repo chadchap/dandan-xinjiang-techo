@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Pull-Before-Work scanner & asset localizer for 01_Grok_Daily_Techo_Drops/.
+"""Pull-Before-Work scanner, universal Drive text reader & Strict No-Op exit gate (v4.2).
 
-Implements Permanent Closed-Loop Protocol v3.2:
-- Scans Google Drive AI_Command_Hub/DanDan_01_Canon_Backup/01_Grok_Daily_Techo_Drops/
-  (Folder ID: 1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX).
-- Groups files by DayXX, selects ONLY the highest content_version (rN) or latest modifiedTime.
-- Diffs against data/processed_manifest.json to prevent duplicate processing.
-- Triggers DAY6_PILOT_OVERWRITE alert when day_number == 6 and is_pilot == false is detected.
-- Provides localize_images() helper to download Grok Bot images safely into assets/grok-days/dayXX/.
+UNIDIRECTIONAL PERMISSION MATRIX (HARD-LOCKED READ-ONLY TARGETS):
+- NEVER mutates `01_Grok_Daily_Techo_Drops/` (1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX)
+- NEVER mutates `NEXT_DIRECTIVE_FOR_GROK.md` (1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0)
+- NEVER mutates `DANDAN_ARCHITECTURE_v4_FINAL.md` (1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk)
+
+Features:
+- Universal reader (`read_drive_file_text`): supports BOTH plain-text `.md`/`.txt`/`.json`
+  and native Google Docs (`application/vnd.google-apps.document` -> exports as `text/plain`).
+- Strict No-Op Exit (`--strict-noop`): if 0 new days and 0 higher `rN` vs `data/processed_manifest.json`,
+  prints `NO_NEW_DROPS` and exits 0 immediately (zero writes, zero commit, zero quota waste).
+- Day 6 Pilot Overwrite detection (`day_number == 6 && is_pilot == false`).
+- Asset localizer helper (`localize_image`) saving images into `assets/grok-days/dayXX/`.
 """
 
 from __future__ import annotations
@@ -19,15 +24,25 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from zoneinfo import ZoneInfo
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "data" / "processed_manifest.json"
 GROK_ASSETS_ROOT = REPO_ROOT / "assets" / "grok-days"
-DROPS_FOLDER_ID = "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX"
-BKK_TZ = ZoneInfo("Asia/Bangkok")
 
+DROPS_FOLDER_ID = "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX"
+NEXT_DIRECTIVE_FILE_ID = "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0"
+ARCH_V4_FILE_ID = "1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk"
+
+READ_ONLY_DRIVE_IDS = frozenset({
+    DROPS_FOLDER_ID,
+    NEXT_DIRECTIVE_FILE_ID,
+    ARCH_V4_FILE_ID,
+})
+
+BKK_TZ = ZoneInfo("Asia/Bangkok")
 DAY_RE = re.compile(r"(?:day|d)[\s_-]*0?(\d{1,2})", re.IGNORECASE)
 REV_RE = re.compile(r"(?:^|[_\-\s.])r(\d+)(?:$|[_\-\s.])", re.IGNORECASE)
 
@@ -37,6 +52,38 @@ def run_cmd(cmd: list[str]) -> str:
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\n{proc.stderr}")
     return proc.stdout.strip()
+
+
+def read_drive_file_text(file_id: str) -> dict:
+    """Read ANY Drive text file transparently: supports native Google Docs (text/plain export) & raw .md/.txt."""
+    info_raw = run_cmd(["gdrive", "readonly", "info", file_id, "--json"])
+    info = json.loads(info_raw)
+    mime = info.get("mimeType", "")
+    name = info.get("name", file_id)
+
+    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as tmp:
+        tmp_path = pathlib.Path(tmp.name)
+
+    try:
+        if mime == "application/vnd.google-apps.document":
+            run_cmd(["gdrive", "readonly", "export", file_id, str(tmp_path), "--format", "txt"])
+            read_mode = "google_doc_export_text_plain"
+        else:
+            run_cmd(["gdrive", "readonly", "download", file_id, "--out", str(tmp_path)])
+            read_mode = "raw_file_download"
+        text = tmp_path.read_text(encoding="utf-8-sig")
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+    return {
+        "file_id": file_id,
+        "name": name,
+        "mimeType": mime,
+        "modifiedTime": info.get("modifiedTime"),
+        "read_mode": read_mode,
+        "char_count": len(text),
+        "text": text,
+    }
 
 
 def parse_revision_num(version_str: str | None) -> int:
@@ -73,7 +120,7 @@ def localize_image(url: str, day_num: int, filename: str) -> pathlib.Path:
     target_dir = GROK_ASSETS_ROOT / f"day{day_num:02d}"
     target_dir.mkdir(parents=True, exist_ok=True)
     dest = target_dir / filename
-    req = urllib.request.Request(url, headers={"User-Agent": "DanDan-Techo-Localizer/3.2"})
+    req = urllib.request.Request(url, headers={"User-Agent": "DanDan-Techo-Localizer/4.2"})
     with urllib.request.urlopen(req, timeout=25) as resp:
         dest.write_bytes(resp.read())
     return dest
@@ -98,7 +145,6 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
 
     for day_num in sorted(grouped.keys()):
         candidates = grouped[day_num]
-        # Select highest content_version (rN), breaking ties by latest modifiedTime
         best = max(candidates, key=lambda c: (c["rev_num"], c["modifiedTime"]))
         existing = manifest_days.get(str(day_num), {})
 
@@ -107,7 +153,6 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
         existing_mod = existing.get("modified_time") or ""
         existing_id = existing.get("drive_file_id")
 
-        # Day 6 Pilot Overwrite Redline (v3.2): real day_number=6 & is_pilot=false forces full overwrite
         if day_num == 6 and existing_is_pilot and not best["is_pilot"]:
             day6_pilot_overwrite = True
             pending_ingests.append({
@@ -145,6 +190,7 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
         "scanned_at_bkk": dt.datetime.now(BKK_TZ).strftime("%Y-%m-%d %H:%M"),
         "drops_folder_id": DROPS_FOLDER_ID,
         "total_remote_files": len(items),
+        "remote_file_names": [i.get("name", "") for i in items],
         "day6_pilot_overwrite_triggered": day6_pilot_overwrite,
         "pending_ingests": pending_ingests,
         "already_processed": already_processed,
@@ -153,13 +199,24 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Pull-Before-Work scanner for 01_Grok_Daily_Techo_Drops/.")
-    parser.add_argument("--update-scan-time", action="store_true", help="Write last_scanned_bkk into data/processed_manifest.json")
+    parser = argparse.ArgumentParser(description="v4.2 Pull-Before-Work scanner & universal Drive text reader.")
+    parser.add_argument("--strict-noop", action="store_true", help="Print NO_NEW_DROPS and exit 0 immediately if no new drops/rN")
+    parser.add_argument("--update-scan-time", action="store_true", help="Update last_scanned_bkk in data/processed_manifest.json")
+    parser.add_argument("--read-file", type=str, default=None, help="Read a Drive File ID (supports raw .md & Google Doc text/plain export)")
     args = parser.parse_args()
+
+    if args.read_file:
+        doc = read_drive_file_text(args.read_file)
+        print(json.dumps(doc, ensure_ascii=False, indent=2))
+        return 0
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     items = scan_drops()
     report = evaluate_drops(items, manifest)
+
+    if args.strict_noop and not report["pending_ingests"] and not report["day6_pilot_overwrite_triggered"]:
+        print("NO_NEW_DROPS")
+        return 0
 
     if args.update_scan_time:
         manifest["last_scanned_bkk"] = report["scanned_at_bkk"]
