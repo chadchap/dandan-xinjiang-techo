@@ -2011,3 +2011,118 @@ a {
   text-align: center;
   max-width: 680px;
 }
+
+/* ---------- v3.2 Grok-Driven Timeline, Pilot Banner & Backend Drawer ---------- */
+.pilot-demo-banner {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 141, 50, 0.14);
+  border: 1.5px dashed rgba(200, 141, 50, 0.55);
+  color: #5E400C;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.pilot-demo-banner strong {
+  color: var(--accent-terracotta);
+}
+
+.day-tab-btn.is-awaiting {
+  border-style: dashed;
+  background: rgba(244, 239, 230, 0.72);
+  color: var(--ink-muted);
+}
+
+.day-tab-btn.is-awaiting.is-active {
+  border-style: solid;
+  background: var(--accent-mist);
+  color: #FCF9F2;
+}
+
+.day-tab-btn.is-pilot {
+  border-color: rgba(200, 141, 50, 0.55);
+}
+
+.day-tab-btn.is-pilot.is-active {
+  background: var(--accent-mustard);
+  border-color: var(--accent-mustard);
+  color: #FCF9F2;
+}
+
+.awaiting-drop-card {
+  background: var(--card-oat);
+  border: 1.5px dashed rgba(91, 122, 148, 0.45);
+  border-radius: var(--radius-md);
+  padding: 20px 18px;
+  margin-top: 12px;
+}
+
+.awaiting-drop-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  color: var(--ink-charcoal);
+}
+
+.awaiting-drop-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+.awaiting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.backend-studio-drawer {
+  margin-top: 26px;
+  border-top: 1.5px dashed var(--line-hair);
+  padding-top: 16px;
+}
+
+.backend-studio-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-pine);
+  user-select: none;
+}
+
+.backend-studio-summary::-webkit-details-marker {
+  display: none;
+}
+
+.backend-studio-drawer[open] .backend-studio-summary {
+  margin-bottom: 14px;
+  border-color: rgba(58, 95, 75, 0.35);
+}
+
+.backend-note-box {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--bg-washi);
+  border: 1px dashed var(--line-hair);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+

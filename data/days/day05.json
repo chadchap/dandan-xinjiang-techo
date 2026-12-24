@@ -1,5 +1,7 @@
 {
   "day": 5,
+  "is_pilot": false,
+  "author_source": "grok_bot_dandan",
   "revision_id": "v1.1",
   "meta": {
     "book_badge": "Day 5 · 2/23",

@@ -421,47 +421,38 @@
     }
 
     applyImageWithCanonFallback(imgEl, bannerEl, requestedUrl, altText) {
-      const canonFallback = this.data.immutable_dna.canon_fallback_image;
       imgEl.alt = altText || 'DanDan Character Portrait';
       imgEl.dataset.fallbackActive = 'false';
       if (bannerEl) bannerEl.classList.remove('is-visible');
 
       const activateFallback = (reasonText) => {
         if (imgEl.dataset.fallbackStage === 'emergency') return;
-        if (imgEl.dataset.fallbackStage === 'canon') {
-          imgEl.dataset.fallbackStage = 'emergency';
-          imgEl.src = EMERGENCY_SVG_FALLBACK;
-        } else {
-          imgEl.dataset.fallbackStage = 'canon';
-          imgEl.src = canonFallback;
-        }
+        imgEl.dataset.fallbackStage = 'emergency';
+        imgEl.src = EMERGENCY_SVG_FALLBACK;
         imgEl.dataset.fallbackActive = 'true';
-        if (imgEl.parentElement && imgEl.parentElement.classList.contains('portrait-frame')) {
-          imgEl.parentElement.classList.add('portrait-frame--sheet');
-        }
         if (bannerEl) {
           bannerEl.textContent =
             reasonText ||
-            '自訂圖片網址失效或未能載入，已自動降級顯示官方 Canon 基準圖（Ep01 設定全圖），主連結 ?id=dandan_01 不受影響。';
+            '圖片網址未提供或失效，已自動降級顯示內建 Canon 防破圖插畫（後台原圖僅供 AI 參考不顯示於前台），主連結 ?id=dandan_01 不受影響。';
           bannerEl.classList.add('is-visible');
         }
       };
 
       imgEl.onerror = () => {
         activateFallback(
-          `圖片網址（${requestedUrl || '空白'}）載入失敗，已自動回退官方 Canon 基準圖（35909 Ep01 設定全圖），無破圖且主連結 ?id=dandan_01 不變。`
+          `圖片網址（${requestedUrl || '空白'}）載入失敗，已自動回退內建 Canon 防破圖插畫，無破圖且主連結 ?id=dandan_01 不變。`
         );
       };
 
       imgEl.onload = () => {
         if (imgEl.naturalWidth === 0) {
-          activateFallback('圖片尺寸異常，已自動回退官方 Canon 基準圖。');
+          activateFallback('圖片尺寸異常，已自動回退內建 Canon 防破圖插畫。');
         }
       };
 
       imgEl.dataset.fallbackStage = 'primary';
-      if (!requestedUrl || !String(requestedUrl).trim()) {
-        activateFallback('此版本未提供圖片網址，已自動顯示官方 Canon 基準圖（35909 Ep01 設定全圖）。');
+      if (!requestedUrl || !String(requestedUrl).trim() || String(requestedUrl).includes('assets/canon/')) {
+        activateFallback('此基準版本原圖保留於後台 assets/canon/ 供 AI 鎖臉用，前台以內建 Canon 插畫卡顯示，主連結 ?id=dandan_01 不變。');
       } else {
         imgEl.src = requestedUrl;
       }

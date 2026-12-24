@@ -93,12 +93,12 @@
     routePlan: null,
     growthLog: null,
     dayCache: {},
-    currentDayNum: 6,
+    currentDayNum: 5,
+    currentDayEntry: null,
     diary: null,
     lang: 'zh',
     diffBeforeId: 'v1.0',
     diffAfterId: null,
-    viewingCanonSheetId: null,
     selectedMilestoneAge: 15,
     indoorMode: false,
     roadmapOpen: false
@@ -180,15 +180,56 @@
     }
   }
 
+  function getTimelineDays() {
+    return (state.daysIndex && (state.daysIndex.timeline_days || state.daysIndex.published_days)) || [];
+  }
+
+  function buildAwaitingDayStub(entry) {
+    const routeInfo = (state.routePlan?.days || []).find((d) => d.day === entry.day) || {};
+    return {
+      day: entry.day,
+      is_pilot: false,
+      awaiting_grok_drop: true,
+      meta: {
+        book_badge: entry.badge,
+        series_title: '蛋蛋ちゃん の 手帳・新疆篇（Day 1 起完整連續收錄）',
+        headline: `Day ${entry.day}｜${routeInfo.route || entry.short_label}`,
+        route_summary: routeInfo.route || entry.short_label,
+        wake_sleep: '待 Grok Bot 蛋蛋補傳原稿後同步顯示作息與細節',
+        weather: `${entry.date} (${entry.weekday}) · 北疆冬季`,
+        stamp_month_day: entry.date ? `${Number(entry.date.slice(5, 7))}月/${entry.date.slice(8, 10)}` : `Day ${entry.day}`,
+        stamp_place: entry.short_label,
+        updated_date: state.daysIndex.updated_date || '2026-12-24',
+        verified_date: state.daysIndex.verified_date || '2026-12-24',
+        prev_book_label: '等待 Grok Bot 原稿收錄',
+        disclaimer: '依 v3.2 閉環協議，Grok Bot 蛋蛋為唯一旅行手帳作者，Antigravity 絕不代寫。此頁保留 Day 1 起連續時間軸位置，一於 Google Drive `01_Grok_Daily_Techo_Drops/` 收到原稿即完整收錄！',
+        tags: ['Day 1 起連續歸檔', '待 Grok Bot 原稿補傳', '絕不代寫紅線'],
+        intro_bubble: `Day ${entry.day} 嘅原汁原味手記仲喺蛋蛋 Grok Bot 手上呀！只要一上載去 01_Grok_Daily_Techo_Drops/，呢頁就會即刻自動變成完整圖文手帳～ 而家可以先跳去 Day 5 睇已收錄原稿！`
+      },
+      route_info: routeInfo
+    };
+  }
+
   async function loadDayData(dayNum) {
-    const entry = state.daysIndex.published_days.find((d) => d.day === Number(dayNum)) || state.daysIndex.published_days[state.daysIndex.published_days.length - 1];
-    if (!state.dayCache[entry.day]) {
-      state.dayCache[entry.day] = await window.DanDanEngine.loadJsonResource(entry.data_file, `DAY_${entry.day}_DATA`);
-    }
+    const timeline = getTimelineDays();
+    const entry =
+      timeline.find((d) => d.day === Number(dayNum)) ||
+      timeline.find((d) => d.day === state.daysIndex.default_day) ||
+      timeline[0];
+
     state.currentDayNum = entry.day;
-    state.diary = state.dayCache[entry.day];
+    state.currentDayEntry = entry;
     state.indoorMode = false;
-    // Sync displayed character revision to that day's outfit if user isn't explicitly overriding ?rev=
+
+    if (entry.data_file) {
+      if (!state.dayCache[entry.day]) {
+        state.dayCache[entry.day] = await window.DanDanEngine.loadJsonResource(entry.data_file, `DAY_${entry.day}_DATA`);
+      }
+      state.diary = state.dayCache[entry.day];
+    } else {
+      state.diary = buildAwaitingDayStub(entry);
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (!params.get('rev') && entry.revision_id && state.engine.findRevision(entry.revision_id)) {
       state.engine.previewRevisionId = entry.revision_id === state.engine.data.active_revision_id ? null : entry.revision_id;
@@ -230,32 +271,46 @@
     const root = document.getElementById('day-nav-root');
     if (!root || !state.daysIndex || !state.routePlan) return;
 
-    const publishedCount = state.routePlan.days.filter((d) => d.status === 'published' || d.status === 'book1_archive').length;
+    const timelineDays = getTimelineDays();
+    const grokArchivedCount = timelineDays.filter((d) => d.status === 'published' && !d.is_pilot).length;
     const stampsCount = Object.keys(state.engine.collectedStamps || {}).length;
 
     root.innerHTML = `
       <div class="day-nav-card">
         <div class="day-tabs-row">
-          ${state.daysIndex.published_days
-            .map(
-              (d) => `
+          ${timelineDays
+            .map((d) => {
+              const cls = [
+                'day-tab-btn',
+                d.day === state.currentDayNum ? 'is-active' : '',
+                d.status === 'awaiting_grok_drop' ? 'is-awaiting' : '',
+                d.is_pilot ? 'is-pilot' : ''
+              ]
+                .filter(Boolean)
+                .join(' ');
+              const subText = d.is_pilot
+                ? '布爾津 · 試演繹'
+                : d.status === 'awaiting_grok_drop'
+                ? `${d.short_label} · 待補傳`
+                : `${d.short_label} · 原稿`;
+              return `
               <button type="button"
-                      class="day-tab-btn ${d.day === state.currentDayNum ? 'is-active' : ''}"
+                      class="${cls}"
                       data-switch-day="${d.day}">
                 <span>${esc(d.badge)}</span>
-                <span class="day-tab-sub">${esc(d.short_label)}</span>
-              </button>`
-            )
+                <span class="day-tab-sub">${esc(subText)}</span>
+              </button>`;
+            })
             .join('')}
           <button type="button" class="btn btn--sm" id="btn-toggle-roadmap">
-            ${state.roadmapOpen ? '收起' : '展開'} 12 日新疆→曼谷大環線 (${publishedCount}/12)
+            ${state.roadmapOpen ? '收起' : '展開'} Day 1–12 總進度 (${grokArchivedCount} 篇實錄＋1 試演繹)
           </button>
           <span class="status-badge status-badge--mustard" id="passport-stamp-count">集章護照 ${stampsCount}/12</span>
         </div>
 
         <div class="roadmap-summary-bar">
-          <span>不重複順路路線：烏魯木齊 → 禾木 → 喀納斯 → 布爾津 → 魔鬼城 → 賽里木湖 → 伊寧／天鵝泉 → 飛返烏魯木齊 → <strong>Day 12 飛返曼谷開啟網紅打卡日常</strong></span>
-          <span>每朝 07:30 BKK 自動更新 1 日</span>
+          <span><strong>v3.2 Grok 手帳驅動閉環</strong>：Day 1 起連續時間軸，唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿（絕不代寫）</span>
+          <span>Day 6 為臨時試演繹 · 收到實寫即覆蓋</span>
         </div>
 
         ${
@@ -265,23 +320,25 @@
             ${state.routePlan.days
               .map((d) => {
                 const isPub = d.status === 'published';
+                const isPilot = d.status === 'pilot_demo' || Boolean(d.is_pilot);
                 const isCur = d.day === state.currentDayNum;
+                const canJump = timelineDays.some((td) => td.day === d.day);
                 const badgeClass = isCur
                   ? 'status-badge--moss'
                   : isPub
                   ? 'status-badge--mist'
-                  : d.status === 'book1_archive'
+                  : isPilot
                   ? 'status-badge--mustard'
                   : '';
                 const statusText = isCur
                   ? '正在閱讀'
                   : isPub
-                  ? '已發佈・點擊閱讀'
-                  : d.status === 'book1_archive'
-                  ? '第 1 本已保留'
-                  : `預定 ${d.publish_bkk_date || '每日 07:30'} 發佈`;
+                  ? 'Grok 原稿已收錄'
+                  : isPilot
+                  ? '臨時試演繹 · 待覆蓋'
+                  : '等待 Grok Bot 原稿';
                 return `
-                  <div class="roadmap-item ${isPub ? 'is-published' : ''} ${isCur ? 'is-current' : ''}" ${isPub ? `data-jump-day="${d.day}" style="cursor:pointer;"` : ''}>
+                  <div class="roadmap-item ${isPub || isPilot ? 'is-published' : ''} ${isCur ? 'is-current' : ''}" ${canJump ? `data-jump-day="${d.day}" style="cursor:pointer;"` : ''}>
                     <div class="roadmap-item-head">
                       <span>Day ${d.day} · ${esc(d.date.slice(5))} (${esc(d.weekday)})</span>
                       <span class="status-badge ${badgeClass}">${esc(statusText)}</span>
@@ -304,7 +361,7 @@
         await loadDayData(targetDay);
         state.engine.updateBrowserUrl({ day: targetDay, includeRev: false });
         renderAll();
-        showToast(`已切換至 Day ${targetDay}（永久人物主連結 ?id=dandan_01 不變）`);
+        showToast(`已切換至 Day ${targetDay}（永久主連結 ?id=dandan_01 不變）`);
       });
     });
 
@@ -320,6 +377,7 @@
     const curRev = engine.getCurrentRevision();
     const dna = engine.data.immutable_dna;
     const isStamped = Boolean(engine.collectedStamps[`day_${state.currentDayNum}`]);
+    const isPilot = Boolean(state.diary.is_pilot);
 
     const bookTab = document.getElementById('book-tab');
     if (bookTab) bookTab.textContent = m.book_badge;
@@ -332,10 +390,27 @@
       headerDate.textContent = `更新 ${m.updated_date} · 查證 ${m.verified_date}`;
     }
 
+    const pilotBannerHtml = isPilot
+      ? `<div class="pilot-demo-banner" id="pilot-demo-banner" role="note">${esc(
+          state.diary.pilot_banner ||
+            '🧪 臨時試演繹示範（is_pilot: true）｜收到 Grok Bot 蛋蛋真實 Day 6 後將徹底清除並完整覆蓋。'
+        )}</div>`
+      : '';
+
+    const sourceBadgeHtml = state.diary.awaiting_grok_drop
+      ? '<span class="status-badge status-badge--mist">待 Grok Bot 原稿</span>'
+      : isPilot
+      ? '<span class="status-badge status-badge--mustard">臨時試演繹 · is_pilot</span>'
+      : '<span class="status-badge status-badge--moss">✓ Grok Bot 原稿收錄</span>';
+
     document.getElementById('header-root').innerHTML = `
+      ${pilotBannerHtml}
       <div class="techo-header">
         <div class="header-main">
-          <div class="series-pill">${esc(m.series_title)}</div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <div class="series-pill" style="margin-bottom:0;">${esc(m.series_title)}</div>
+            ${sourceBadgeHtml}
+          </div>
           <h1 class="hero-title">${esc(m.headline)}</h1>
           <div class="hero-meta-line">${esc(m.route_summary)}</div>
           <div class="hero-meta-line">${esc(m.wake_sleep)}${m.weather ? ` · ${esc(m.weather)}` : ''}</div>
@@ -392,9 +467,6 @@
     }
 
     const diffResult = engine.computeRevisionDiff(state.diffBeforeId, state.diffAfterId);
-    const viewingSheet = state.viewingCanonSheetId
-      ? dna.canon_reference_sheets.find((s) => s.id === state.viewingCanonSheetId)
-      : null;
     const activeMilestone =
       (data.growth_milestones || []).find((m) => m.age === state.selectedMilestoneAge) ||
       (data.growth_milestones || [])[0];
@@ -519,12 +591,12 @@
           </div>
         </div>
 
-        <!-- Main Showcase: Portrait + Locked Canon DNA -->
+        <!-- Main Showcase: Version Lookbook + Locked Canon DNA (Zero Frontend Canon Reference Sheets) -->
         <div class="showcase-grid">
           <div class="portrait-card">
-            <div class="portrait-frame ${viewingSheet || curRev.revision_id === 'v1.0' ? 'portrait-frame--sheet' : ''}" id="portrait-frame-clickable" style="cursor:zoom-in;">
+            <div class="portrait-frame" id="portrait-frame-clickable" style="cursor:zoom-in;">
               <span class="portrait-stage-badge" id="portrait-stage-badge">
-                ${viewingSheet ? `官方基準 ${esc(viewingSheet.code)}` : `${esc(curRev.revision_id)} · ${esc(curRev.stage_label)}`}
+                ${esc(curRev.revision_id)} · ${esc(curRev.stage_label)}
               </span>
               <img id="active-character-portrait" alt="DanDan Character Portrait" />
             </div>
@@ -532,29 +604,11 @@
             <div class="fallback-banner" id="portrait-fallback-banner" role="alert"></div>
 
             <p class="portrait-caption" id="portrait-caption">
-              ${viewingSheet ? esc(viewingSheet.caption) : esc(curRev.portrait_caption)}
+              ${esc(curRev.portrait_caption)}
             </p>
 
-            ${
-              viewingSheet
-                ? `<div style="margin-top:8px;"><button type="button" class="btn btn--sm btn--primary" id="btn-exit-canon-view">返回 ${esc(curRev.revision_id)} 版本圖</button></div>`
-                : ''
-            }
-
-            <div class="canon-strip-label">官方 6 張防走樣基準原圖（點擊比對）</div>
-            <div class="canon-strip" id="canon-ref-strip">
-              ${dna.canon_reference_sheets
-                .map(
-                  (sheet) => `
-                  <button type="button"
-                          class="canon-thumb ${state.viewingCanonSheetId === sheet.id ? 'is-viewing' : ''}"
-                          data-sheet-id="${esc(sheet.id)}"
-                          title="${esc(sheet.label)}">
-                    <img src="${esc(sheet.src)}" alt="${esc(sheet.label)}" />
-                    <span>${esc(sheet.code)} · ${esc(sheet.label)}</span>
-                  </button>`
-                )
-                .join('')}
+            <div class="backend-note-box">
+              後台鎖臉紅線（v3.2）：官方基準原圖僅存於 Repo <code>assets/canon/</code> 與 Drive <code>00_Canon_Images/</code> 供 AI 生圖鎖臉鎖髮用，前台手帳頁永不展示。
             </div>
           </div>
 
@@ -688,8 +742,8 @@
     // Bind Portrait Image with Canon Fallback + Lightbox
     const portraitImg = document.getElementById('active-character-portrait');
     const fallbackBanner = document.getElementById('portrait-fallback-banner');
-    const targetSrc = viewingSheet ? viewingSheet.src : curRev.portrait_url;
-    const targetAlt = viewingSheet ? viewingSheet.label : `${dna.name_en} ${curRev.revision_id} ${curRev.title}`;
+    const targetSrc = curRev.portrait_url;
+    const targetAlt = `${dna.name_en} ${curRev.revision_id} ${curRev.title}`;
     engine.applyImageWithCanonFallback(portraitImg, fallbackBanner, targetSrc, targetAlt);
     document.getElementById('portrait-frame-clickable').addEventListener('click', () => {
       openLightbox(portraitImg.src, targetAlt);
@@ -715,7 +769,6 @@
     root.querySelectorAll('.rev-node').forEach((btn) => {
       btn.addEventListener('click', () => {
         const revId = btn.dataset.revId;
-        state.viewingCanonSheetId = null;
         state.diffAfterId = revId;
         engine.selectRevision(revId, false);
         renderAll();
@@ -726,11 +779,10 @@
     // Wire Action Toolbar
     document.getElementById('btn-open-add-rev').addEventListener('click', openAddRevisionModal);
     document.getElementById('btn-rollback-v1').addEventListener('click', () => {
-      state.viewingCanonSheetId = null;
       engine.rollbackToRevision('v1.0');
       state.diffAfterId = 'v1.0';
       renderAll();
-      showToast('已一鍵回滾至 v1.0 官方基準版，主連結 ?id=dandan_01 維持不變');
+      showToast('已一鍵回滾至 v1.0 基準規格，主連結 ?id=dandan_01 維持不變');
     });
 
     const promoteBtn = document.getElementById('btn-promote-preview');
@@ -743,10 +795,9 @@
     }
 
     document.getElementById('btn-test-fallback').addEventListener('click', () => {
-      state.viewingCanonSheetId = null;
       const brokenUrl = 'https://invalid-asset-test.example/dandan-missing-404.jpg';
       engine.applyImageWithCanonFallback(portraitImg, fallbackBanner, brokenUrl, 'Broken URL Canon Fallback Test');
-      showToast('已觸發失效網址測試，正自動降級至官方 Canon 基準圖');
+      showToast('已觸發失效網址測試，正自動降級至內建 Canon 防破圖插畫');
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -767,29 +818,12 @@
     document.getElementById('btn-open-cloud-kit').addEventListener('click', openCloudKitModal);
 
     document.getElementById('btn-reset-local').addEventListener('click', () => {
-      state.viewingCanonSheetId = null;
       engine.resetToFactory();
       state.diffBeforeId = 'v1.0';
       state.diffAfterId = engine.getCurrentRevision().revision_id;
       renderAll();
       showToast('已重置本機 localStorage，恢復官方出廠 CHARACTER_DATA');
     });
-
-    root.querySelectorAll('.canon-thumb').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const sid = btn.dataset.sheetId;
-        state.viewingCanonSheetId = state.viewingCanonSheetId === sid ? null : sid;
-        renderCharacterStudio();
-      });
-    });
-
-    const exitCanonBtn = document.getElementById('btn-exit-canon-view');
-    if (exitCanonBtn) {
-      exitCanonBtn.addEventListener('click', () => {
-        state.viewingCanonSheetId = null;
-        renderCharacterStudio();
-      });
-    }
 
     root.querySelectorAll('.palette-swatch-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -818,7 +852,13 @@
     const root = document.getElementById('closeup-root');
     const study = state.diary.closeup_study;
     const features = state.engine.data.micro_features_profile || [];
-    if (!root || !study) return;
+    if (!root) return;
+    if (!study || state.diary.awaiting_grok_drop) {
+      root.innerHTML = '';
+      root.style.display = 'none';
+      return;
+    }
+    root.style.display = '';
 
     const focusSet = new Set(study.focus_features || []);
 
@@ -899,6 +939,14 @@
   }
 
   function renderOutfitSection() {
+    const outfitRoot = document.getElementById('outfit-root');
+    if (!outfitRoot) return;
+    if (state.diary.awaiting_grok_drop || !state.diary.outfit_editorial) {
+      outfitRoot.innerHTML = '';
+      outfitRoot.style.display = 'none';
+      return;
+    }
+    outfitRoot.style.display = '';
     const engine = state.engine;
     const dna = engine.data.immutable_dna;
     const curRev = engine.getCurrentRevision();
@@ -911,7 +959,7 @@
       curRev.outfit.accessories
     ].filter(Boolean);
 
-    document.getElementById('outfit-root').innerHTML = `
+    outfitRoot.innerHTML = `
       <div class="pill-heading pill-heading--pine">${esc(t('outfit_card_title'))} · ${esc(curRev.revision_id)}</div>
       <div class="outfit-card">
         <div class="outfit-mode-toggle" role="group" aria-label="室內外穿搭模式切換">
@@ -929,9 +977,13 @@
                 ${state.indoorMode ? '室內除大衣模式' : '戶外保暖模式'} · ${esc(dna.hair.color_hex)}
               </span>
             </div>
-            <div class="outfit-lookbook-thumb" id="outfit-lookbook-zoom" title="點擊放大今日穿搭全身圖">
-              <img src="${esc(curRev.portrait_url)}" alt="${esc(curRev.title)}" />
-            </div>
+            ${
+              curRev.portrait_url
+                ? `<div class="outfit-lookbook-thumb" id="outfit-lookbook-zoom" title="點擊放大今日穿搭全身圖">
+                     <img src="${esc(curRev.portrait_url)}" alt="${esc(curRev.title)}" />
+                   </div>`
+                : ''
+            }
           </div>
 
           <div style="min-width:0;">
@@ -973,14 +1025,22 @@
     });
 
     const zoomBox = document.getElementById('outfit-lookbook-zoom');
-    if (zoomBox) {
+    if (zoomBox && curRev.portrait_url) {
       zoomBox.addEventListener('click', () => openLightbox(curRev.portrait_url, curRev.portrait_caption));
     }
   }
 
   function renderTimelineSection() {
+    const timelineRoot = document.getElementById('timeline-root');
+    if (!timelineRoot) return;
+    if (state.diary.awaiting_grok_drop || !state.diary.timeline) {
+      timelineRoot.innerHTML = '';
+      timelineRoot.style.display = 'none';
+      return;
+    }
+    timelineRoot.style.display = '';
     const items = state.diary.timeline;
-    document.getElementById('timeline-root').innerHTML = `
+    timelineRoot.innerHTML = `
       <div class="pill-heading pill-heading--mustard">${esc(t('timeline_title'))}</div>
       <div class="timeline-list" id="timeline-list">
         ${items
@@ -1002,6 +1062,14 @@
   }
 
   function renderRouteMapSection() {
+    const mapRoot = document.getElementById('map-root');
+    if (!mapRoot) return;
+    if (state.diary.awaiting_grok_drop || !state.diary.route_map) {
+      mapRoot.innerHTML = '';
+      mapRoot.style.display = 'none';
+      return;
+    }
+    mapRoot.style.display = '';
     const rm = state.diary.route_map;
     const stops = rm.stops || [];
     const s1 = stops[0];
@@ -1138,6 +1206,39 @@
     const dna = engine.data.immutable_dna;
     const curRev = engine.getCurrentRevision();
     const d = state.diary;
+    const diaryRoot = document.getElementById('diary-root');
+
+    if (d.awaiting_grok_drop) {
+      const r = d.route_info || {};
+      diaryRoot.innerHTML = `
+        <div class="section-eyebrow">DAY ${state.currentDayNum} · AWAITING GROK BOT ORIGINAL DROP</div>
+        <div class="awaiting-drop-card">
+          <h3>Day ${state.currentDayNum} 原稿收錄位（等待蛋蛋 Grok Bot 補傳）</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-charcoal);">
+            根據 <strong>v3.2 永久閉環協議</strong>，Grok Bot 蛋蛋係唯一旅行手帳作者，Antigravity 嚴禁代寫或捏造內容。呢一頁已經按 Day 1 起連續時間軸預留好位置，一收到原稿即完整收錄！
+          </p>
+          <div class="awaiting-drop-meta">
+            <div><strong>路線紀錄：</strong>${esc(r.route || d.meta.route_summary)}</div>
+            <div><strong>當晚落腳：</strong>${esc(r.stay || '依 Grok Bot 蛋蛋原稿為準')}</div>
+            <div><strong>收件目錄：</strong><code>AI_Command_Hub/DanDan_01_Canon_Backup/01_Grok_Daily_Techo_Drops/</code></div>
+            <div><strong>相片本地化路徑：</strong><code>assets/grok-days/day${String(state.currentDayNum).padStart(2, '0')}/</code></div>
+          </div>
+          <div class="awaiting-actions">
+            <button type="button" class="btn btn--primary btn--sm" data-quick-day="5">前往 Day 5（Grok 原稿實錄）</button>
+            <button type="button" class="btn btn--sm" data-quick-day="6">預覽 Day 6（臨時試演繹）</button>
+          </div>
+        </div>
+      `;
+      diaryRoot.querySelectorAll('[data-quick-day]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const td = Number(btn.dataset.quickDay);
+          await loadDayData(td);
+          state.engine.updateBrowserUrl({ day: td, includeRev: false });
+          renderAll();
+        });
+      });
+      return;
+    }
 
     const entriesHtml = d.entries
       .map((entry) => {
@@ -1289,9 +1390,8 @@
       </div>
     `;
 
-    const diaryRoot = document.getElementById('diary-root');
     diaryRoot.innerHTML = `
-      <div class="section-eyebrow">DAY ${state.currentDayNum} · XINJIANG 12-DAY WINTER LOG</div>
+      <div class="section-eyebrow">DAY ${state.currentDayNum} · XINJIANG WINTER TECHO</div>
       <h2 class="section-title">${esc(t('diary_title'))}</h2>
       <div class="diary-stack">${entriesHtml}</div>
       <div style="margin-top:16px;">${tipsHtml}</div>
@@ -1327,8 +1427,8 @@
       </div>
       <p style="margin:0;">
         蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創成長型角色（11 月 2 日出生，現齡 ${esc(ageInfo.displayAgeText)}，未滿 18 歲唔飲酒，隨真實時間成長至 20 歲定型）。
-        所有實景底相均經 Wikimedia Commons 核實 CC 授權，標註「真實相片＋AI 合成蛋蛋」者保留真實底景並以官方 6 張基準原圖合成蛋蛋人像；
-        跨平台雲端接管檔（Grok Bot / Gemini / Claude 通用）同步備份於本倉庫 <code>canon-kit/</code> 及 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
+        本手帳依 <strong>v3.2 永久閉環協議</strong>運行：唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿，絕不代寫；官方基準原圖僅存後台 <code>assets/canon/</code> 供 AI 生圖鎖臉用，前台純粹閱讀。
+        雙雲端即時大腦同步備份於 <code>canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md</code> 及 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
       </p>
     `;
   }
@@ -1399,7 +1499,6 @@
         lighting: document.getElementById('input-rev-lighting').value,
         summary: document.getElementById('input-rev-summary').value
       });
-      state.viewingCanonSheetId = null;
       state.diffAfterId = newRev.revision_id;
       closeModals();
       renderAll();
@@ -1412,7 +1511,6 @@
       try {
         const res = state.engine.importJsonString(raw);
         errEl.textContent = '';
-        state.viewingCanonSheetId = null;
         state.diffAfterId = state.engine.getCurrentRevision().revision_id;
         closeModals();
         renderAll();

@@ -1,17 +1,22 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "3.2.0",
+  "workflow_protocol": "v3.2-grok-driven-closed-loop",
   "character_id": "dandan_01",
   "birth_date": "2011-11-02",
   "maturity_lock_age": 20,
+  "sole_diary_author": "Grok Bot 蛋蛋",
+  "auto_diary_cron_disabled": true,
   "active_arc": {
     "id": "xinjiang-winter-12days",
-    "title": "新疆 12 日北疆＋伊犁冬季不重複大環線",
-    "progress_day": 6,
+    "title": "新疆篇（Grok Bot 蛋蛋實寫收錄 · Day 1 起連續歸檔）",
+    "grok_canon_day": 5,
+    "pilot_demo_day": 6,
+    "pilot_overwrite_pending": true,
     "total_days": 12,
     "next_arc": {
       "id": "bangkok-influencer-daily",
       "title": "曼谷網紅景點打卡與生活成長日常",
-      "starts_after": "Day 12 (2027-03-02 URC → BKK)"
+      "starts_after": "新疆篇完結返抵曼谷後由 Grok Bot 蛋蛋展開"
     }
   },
   "appearance_refinement_log": [
@@ -19,32 +24,33 @@
       "date": "2026-12-11",
       "revision_id": "v1.0",
       "age_snapshot": "15 歲 1 個月",
-      "focus": "Ep01 基準五官確立：銀灰短微捲鮑伯頭 (#C2C2C6)、暖灰棕眼 (#6E5A4E)、左臉頰美人痣、152cm 網球社新人體態。"
+      "focus": "Ep01 基準五官確立：銀灰短微捲鮑伯頭 (#C2C2C6)、暖灰棕眼 (#6E5A4E)、左臉頰美人痣、152cm 網球社新人體態（原圖僅存後台 assets/canon/）。"
     },
     {
       "date": "2026-12-20",
       "revision_id": "v1.1",
       "age_snapshot": "15 歲 1 個月",
-      "focus": "新疆 Day 5 戶外雪村實景合成＋首張 85mm 近鏡特寫：明確記錄真實暖象牙細膩膚質、-18°C 面頰鼻尖自然凍紅暈、自然細翹睫毛。"
+      "focus": "新疆 Day 5（Grok Bot 原稿）戶外雪村實景合成＋首張 85mm 近鏡特寫：明確記錄真實暖象牙細膩膚質、-18°C 面頰鼻尖自然凍紅暈、自然細翹睫毛。"
     },
     {
       "date": "2026-12-24",
       "revision_id": "v2.1",
+      "is_pilot": true,
       "age_snapshot": "15 歲 1 個月",
-      "focus": "新疆 Day 6 布爾津窗邊暖光特寫：細化柔和淺煙灰野生幼眉、微翹小巧鼻形、清透裸粉少女唇厚薄及左臉頰日式可愛美人痣定位；引入 15→20 歲實時成長軌跡。"
+      "focus": "Day 6 臨時試演繹（is_pilot: true）：測試窗邊暖光微特徵特寫與 15→20 歲成長軸；收到 Grok Bot 真實 Day 6 後徹底覆蓋。"
     }
   ],
   "weekly_reviews": [
     {
       "week_id": "week_01_altay_snow",
-      "period": "新疆 Day 1 – Day 6（烏魯木齊 → 阿勒泰 → 禾木 → 喀納斯 → 布爾津）",
+      "period": "新疆 Day 1 – Day 5（Grok Bot 原稿歸檔進度；Day 6 為臨時試演繹）",
       "reviewed_at": "2026-12-24",
       "lessons_learned": [
         "行雪山長途一定要早出門、15:00 前進山、絕不夜行盤山公路，同師傅雙重核實『原行網』封路消息。",
         "北疆零下廿度室內外溫差超過 40°C，洋蔥式穿搭（保暖派克／羽絨＋上鏡粗針高領）先可以室內外都影到靚相又唔易冷親。",
-        "冬天景區餐廳與露天夜市常有季節歇業，先查實店電話同揀暖氣室內老字號（例如贊納、花兒魚莊），行程安心一倍。"
+        "冬天景區餐廳與露天夜市常有季節歇業，先查實店電話同揀暖氣室內老字號（例如贊納），行程安心一倍。"
       ],
-      "personality_growth": "由 Day 1 剛落機見到暴雪有少少緊張手忙腳亂，到 Day 6 已經識得主動幫 Chad & Nicha 提前核對酒店加濕器、包車時間同餐廳秤重細節，多咗一份細心靠譜嘅小旅伴擔當！"
+      "personality_growth": "由 Day 1 剛落機見到暴雪有少少緊張手忙腳亂，到 Day 5 已經識得主動幫 Chad & Nicha 提前核對四驅雪地胎、包車時間同室內暖身餐單，多咗一份細心靠譜嘅小旅伴擔當！"
     }
   ]
 }

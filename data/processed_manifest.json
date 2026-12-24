@@ -1,0 +1,97 @@
+{
+  "schema_version": "3.2.0",
+  "protocol": "v3.2-grok-driven-closed-loop",
+  "character_id": "dandan_01",
+  "sole_diary_author": "Grok Bot 蛋蛋",
+  "auto_diary_cron_disabled": true,
+  "drops_folder_id": "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",
+  "drops_folder_url": "https://drive.google.com/drive/folders/1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",
+  "localized_assets_root": "assets/grok-days/",
+  "last_scanned_bkk": "2026-12-24 10:18",
+  "day_6_pilot_overwrite_rule": {
+    "enabled": true,
+    "trigger_condition": "day_number == 6 && is_pilot == false",
+    "pilot_assets_to_purge": [
+      "data/days/day06.json",
+      "assets/composites/day06/",
+      "assets/scenes/day06/",
+      "assets/revisions/dandan-day06-outfit.jpg"
+    ]
+  },
+  "days": {
+    "1": {
+      "day_number": 1,
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "content_version": null,
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": null,
+      "processed_at_bkk": null,
+      "data_file": null,
+      "note": "等待 Grok Bot 蛋蛋補傳 Day 1 原稿至 01_Grok_Daily_Techo_Drops/（嚴禁代寫）"
+    },
+    "2": {
+      "day_number": 2,
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "content_version": null,
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": null,
+      "processed_at_bkk": null,
+      "data_file": null,
+      "note": "等待 Grok Bot 蛋蛋補傳 Day 2 原稿至 01_Grok_Daily_Techo_Drops/（嚴禁代寫）"
+    },
+    "3": {
+      "day_number": 3,
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "content_version": null,
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": null,
+      "processed_at_bkk": null,
+      "data_file": null,
+      "note": "等待 Grok Bot 蛋蛋補傳 Day 3 原稿至 01_Grok_Daily_Techo_Drops/（嚴禁代寫）"
+    },
+    "4": {
+      "day_number": 4,
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "content_version": null,
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": null,
+      "processed_at_bkk": null,
+      "data_file": null,
+      "note": "等待 Grok Bot 蛋蛋補傳 Day 4 原稿至 01_Grok_Daily_Techo_Drops/（嚴禁代寫）"
+    },
+    "5": {
+      "day_number": 5,
+      "status": "published_grok_canon",
+      "is_pilot": false,
+      "content_version": "r1",
+      "source": "grok_sandbox_archive_2-day-5-6lc5",
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": "2026-12-20T00:00:00Z",
+      "processed_at_bkk": "2026-12-24 07:30",
+      "data_file": "./data/days/day05.json",
+      "note": "完整保留 Grok Bot 原版 Day 5；若 01_Grok_Daily_Techo_Drops/ 出現更高 rN（r2+）將自動升級"
+    },
+    "6": {
+      "day_number": 6,
+      "status": "pilot_demo_pending_overwrite",
+      "is_pilot": true,
+      "content_version": "pilot-v1",
+      "source": "antigravity_pilot_demo",
+      "drive_file_id": null,
+      "drive_file_name": null,
+      "modified_time": "2026-12-24T00:38:00Z",
+      "processed_at_bkk": "2026-12-24 07:38",
+      "data_file": "./data/days/day06.json",
+      "note": "臨時試演繹（is_pilot: true）；一於 01_Grok_Daily_Techo_Drops/ 偵測到真實 day_number=6 (is_pilot: false) 必須徹底清除並完整覆蓋"
+    }
+  }
+}

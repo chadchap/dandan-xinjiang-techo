@@ -1,10 +1,85 @@
 {
-  "schema_version": "2.0.0",
-  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（第 2 本 · 12 日完整大環線）",
+  "schema_version": "3.2.0",
+  "workflow_mode": "grok_bot_driven_only",
+  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1 起完整連續收錄）",
   "character_id": "dandan_01",
-  "default_day": 6,
+  "default_day": 5,
   "updated_date": "2026-12-24",
   "verified_date": "2026-12-24",
+  "timeline_days": [
+    {
+      "day": 1,
+      "badge": "Day 1 · 2/19",
+      "short_label": "飛抵烏魯木齊",
+      "date": "2027-02-19",
+      "weekday": "五",
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "author": "待 Grok Bot 蛋蛋補傳",
+      "revision_id": "v1.1",
+      "data_file": null
+    },
+    {
+      "day": 2,
+      "badge": "Day 2 · 2/20",
+      "short_label": "阿勒泰雪都",
+      "date": "2027-02-20",
+      "weekday": "六",
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "author": "待 Grok Bot 蛋蛋補傳",
+      "revision_id": "v1.1",
+      "data_file": null
+    },
+    {
+      "day": 3,
+      "badge": "Day 3 · 2/21",
+      "short_label": "禾木雪村",
+      "date": "2027-02-21",
+      "weekday": "日",
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "author": "待 Grok Bot 蛋蛋補傳",
+      "revision_id": "v1.1",
+      "data_file": null
+    },
+    {
+      "day": 4,
+      "badge": "Day 4 · 2/22",
+      "short_label": "禾木滑雪",
+      "date": "2027-02-22",
+      "weekday": "一",
+      "status": "awaiting_grok_drop",
+      "is_pilot": false,
+      "author": "待 Grok Bot 蛋蛋補傳",
+      "revision_id": "v1.1",
+      "data_file": null
+    },
+    {
+      "day": 5,
+      "badge": "Day 5 · 2/23",
+      "short_label": "喀納斯冰湖",
+      "date": "2027-02-23",
+      "weekday": "二",
+      "status": "published",
+      "is_pilot": false,
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v1.1",
+      "data_file": "./data/days/day05.json"
+    },
+    {
+      "day": 6,
+      "badge": "Day 6 · 2/24",
+      "short_label": "布爾津 · 試演繹",
+      "date": "2027-02-24",
+      "weekday": "三",
+      "status": "pilot_demo",
+      "is_pilot": true,
+      "author": "臨時試演繹（待覆蓋）",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day06.json"
+    }
+  ],
   "published_days": [
     {
       "day": 5,
@@ -12,15 +87,17 @@
       "short_label": "喀納斯冰湖",
       "date": "2027-02-23",
       "weekday": "二",
+      "is_pilot": false,
       "revision_id": "v1.1",
       "data_file": "./data/days/day05.json"
     },
     {
       "day": 6,
       "badge": "Day 6 · 2/24",
-      "short_label": "布爾津烤狗魚",
+      "short_label": "布爾津 · 試演繹",
       "date": "2027-02-24",
       "weekday": "三",
+      "is_pilot": true,
       "revision_id": "v2.1",
       "data_file": "./data/days/day06.json"
     }
