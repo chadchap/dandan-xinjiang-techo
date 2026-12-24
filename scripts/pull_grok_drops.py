@@ -126,11 +126,29 @@ def localize_image(url: str, day_num: int, filename: str) -> pathlib.Path:
     return dest
 
 
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+
+
+def is_image_item(item: dict) -> bool:
+    mime = str(item.get("mimeType") or "").lower()
+    name = str(item.get("name") or "").lower()
+    return mime.startswith("image/") or name.endswith(IMAGE_EXTS)
+
+
 def evaluate_drops(items: list[dict], manifest: dict) -> dict:
     grouped: dict[int, list[dict]] = {}
     unclassified: list[dict] = []
+    image_files: list[dict] = []
 
     for item in items:
+        if is_image_item(item):
+            image_files.append({
+                "id": item.get("id"),
+                "name": item.get("name", ""),
+                "mimeType": item.get("mimeType"),
+                "modifiedTime": item.get("modifiedTime", ""),
+            })
+            continue
         meta = parse_file_metadata(item)
         if meta["day_number"] is None:
             unclassified.append(meta)
@@ -194,6 +212,7 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
         "day6_pilot_overwrite_triggered": day6_pilot_overwrite,
         "pending_ingests": pending_ingests,
         "already_processed": already_processed,
+        "image_files": image_files,
         "unclassified_files": unclassified,
     }
 

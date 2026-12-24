@@ -273,7 +273,11 @@
 
     const timelineDays = getTimelineDays();
     const grokArchivedCount = timelineDays.filter((d) => d.status === 'published' && !d.is_pilot).length;
+    const pilotCount = timelineDays.filter((d) => d.is_pilot).length;
     const stampsCount = Object.keys(state.engine.collectedStamps || {}).length;
+    const countSummary = pilotCount
+      ? `${grokArchivedCount} 篇實錄＋${pilotCount} 試演繹`
+      : `${grokArchivedCount} 篇 Grok 原稿`;
 
     root.innerHTML = `
       <div class="day-nav-card">
@@ -288,11 +292,12 @@
               ]
                 .filter(Boolean)
                 .join(' ');
+              const verTag = d.content_version ? ` ${d.content_version}` : '';
               const subText = d.is_pilot
-                ? '布爾津 · 試演繹'
+                ? `${d.short_label} · 試演繹`
                 : d.status === 'awaiting_grok_drop'
                 ? `${d.short_label} · 待補傳`
-                : `${d.short_label} · 原稿`;
+                : `${d.short_label} · 原稿${verTag}`;
               return `
               <button type="button"
                       class="${cls}"
@@ -303,14 +308,14 @@
             })
             .join('')}
           <button type="button" class="btn btn--sm" id="btn-toggle-roadmap">
-            ${state.roadmapOpen ? '收起' : '展開'} Day 1–12 總進度 (${grokArchivedCount} 篇實錄＋1 試演繹)
+            ${state.roadmapOpen ? '收起' : '展開'} Day 1–12 總進度 (${esc(countSummary)})
           </button>
           <span class="status-badge status-badge--mustard" id="passport-stamp-count">集章護照 ${stampsCount}/12</span>
         </div>
 
         <div class="roadmap-summary-bar">
-          <span><strong>v3.2 Grok 手帳驅動閉環</strong>：Day 1 起連續時間軸，唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿（絕不代寫）</span>
-          <span>Day 6 為臨時試演繹 · 收到實寫即覆蓋</span>
+          <span><strong>v4.2 不可篡改原稿歸檔</strong>：Day 1–${grokArchivedCount} 全數收錄 <strong>Grok Bot 蛋蛋</strong>實寫原文（SHA-256 鎖定・絕不代寫）</span>
+          <span>${pilotCount ? '尚有試演繹待覆蓋' : 'Day 6 試演繹已徹底清場覆蓋 · 0 試演繹殘留'}</span>
         </div>
 
         ${
@@ -319,7 +324,7 @@
           <div class="roadmap-grid">
             ${state.routePlan.days
               .map((d) => {
-                const isPub = d.status === 'published';
+                const isPub = d.status === 'published' && !d.is_pilot;
                 const isPilot = d.status === 'pilot_demo' || Boolean(d.is_pilot);
                 const isCur = d.day === state.currentDayNum;
                 const canJump = timelineDays.some((td) => td.day === d.day);
@@ -333,7 +338,7 @@
                 const statusText = isCur
                   ? '正在閱讀'
                   : isPub
-                  ? 'Grok 原稿已收錄'
+                  ? `Grok 原稿 ${d.content_version || 'r1'}`
                   : isPilot
                   ? '臨時試演繹 · 待覆蓋'
                   : '等待 Grok Bot 原稿';
@@ -371,6 +376,21 @@
     });
   }
 
+  function renderInlineMd(str) {
+    let s = esc(str || '');
+    // Markdown links [label](https://...)
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    // Inline code
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    // Bold
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // Strikethrough
+    s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    // Bare URLs not already inside href=""
+    s = s.replace(/(^|[\s（(：:—\-])((?:https?:\/\/)[^\s<）)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    return s;
+  }
+
   function renderHeader() {
     const m = state.diary.meta;
     const engine = state.engine;
@@ -378,6 +398,7 @@
     const dna = engine.data.immutable_dna;
     const isStamped = Boolean(engine.collectedStamps[`day_${state.currentDayNum}`]);
     const isPilot = Boolean(state.diary.is_pilot);
+    const verLabel = state.diary.content_version ? ` · ${state.diary.content_version}` : '';
 
     const bookTab = document.getElementById('book-tab');
     if (bookTab) bookTab.textContent = m.book_badge;
@@ -401,7 +422,31 @@
       ? '<span class="status-badge status-badge--mist">待 Grok Bot 原稿</span>'
       : isPilot
       ? '<span class="status-badge status-badge--mustard">臨時試演繹 · is_pilot</span>'
-      : '<span class="status-badge status-badge--moss">✓ Grok Bot 原稿收錄</span>';
+      : `<span class="status-badge status-badge--moss">✓ Grok Bot 原稿${esc(verLabel)}</span>`;
+
+    const introBubbleHtml = m.intro_bubble
+      ? `
+      <div class="intro-speech">
+        <div class="mini-avatar-wrap">
+          ${window.DanDanChibi.renderMiniAvatar(dna, curRev, state.engine.selectedExpressionId)}
+        </div>
+        <p>${esc(m.intro_bubble)}</p>
+      </div>`
+      : '';
+
+    const introBulletsHtml =
+      !m.intro_bubble && m.intro_bullets && m.intro_bullets.length
+        ? `<div class="intro-speech" style="align-items:flex-start;">
+             <div class="mini-avatar-wrap">
+               ${window.DanDanChibi.renderMiniAvatar(dna, curRev, state.engine.selectedExpressionId)}
+             </div>
+             <div class="md-prose" style="flex:1 1 0;min-width:0;font-size:0.82rem;">
+               <ul style="margin:0;padding-left:16px;">
+                 ${m.intro_bullets.map((b) => `<li>${renderInlineMd(b)}</li>`).join('')}
+               </ul>
+             </div>
+           </div>`
+        : '';
 
     document.getElementById('header-root').innerHTML = `
       ${pilotBannerHtml}
@@ -422,10 +467,10 @@
         </button>
       </div>
 
-      <div class="disclaimer-box">${esc(m.disclaimer)}</div>
+      <div class="disclaimer-box">${renderInlineMd(m.disclaimer).replace(/\n/g, '<br/>')}</div>
 
       <div class="tag-row">
-        ${m.tags
+        ${(m.tags || [])
           .map((tag, idx) => {
             const tones = ['mist', 'pine', 'mustard', 'terracotta'];
             return `<span class="tag-chip tag-chip--${tones[idx % tones.length]}">${esc(tag)}</span>`;
@@ -433,12 +478,7 @@
           .join('')}
       </div>
 
-      <div class="intro-speech">
-        <div class="mini-avatar-wrap">
-          ${window.DanDanChibi.renderMiniAvatar(dna, curRev, state.engine.selectedExpressionId)}
-        </div>
-        <p>${esc(m.intro_bubble)}</p>
-      </div>
+      ${introBubbleHtml || introBulletsHtml}
     `;
 
     document.getElementById('btn-day-stamp').addEventListener('click', () => {
@@ -1201,12 +1241,311 @@
     `;
   }
 
+  function renderMarkdownBlock(mdText) {
+    const lines = String(mdText || '').split(/\r?\n/);
+    const out = [];
+    let i = 0;
+
+    function isTableLine(line) {
+      return /^\s*\|.+\|\s*$/.test(line);
+    }
+
+    function isTableSep(line) {
+      return /^\s*\|?[\s:\-|]+\|?\s*$/.test(line) && line.includes('-');
+    }
+
+    while (i < lines.length) {
+      const raw = lines[i];
+      const trimmed = raw.trim();
+
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      // ### Subheading (Timeline slot or subsection)
+      if (/^###\s+/.test(trimmed)) {
+        out.push(`<h3 class="md-h3-slot">${renderInlineMd(trimmed.replace(/^###\s+/, ''))}</h3>`);
+        i += 1;
+        continue;
+      }
+
+      // Blockquote
+      if (trimmed.startsWith('>')) {
+        const qLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          qLines.push(renderInlineMd(lines[i].trim().replace(/^>\s?/, '')));
+          i += 1;
+        }
+        out.push(`<blockquote>${qLines.join('<br/>')}</blockquote>`);
+        continue;
+      }
+
+      // Pipe table
+      if (isTableLine(trimmed) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        const headers = trimmed
+          .replace(/^\||\|$/g, '')
+          .split('|')
+          .map((c) => c.trim());
+        i += 2;
+        const rows = [];
+        while (i < lines.length && isTableLine(lines[i])) {
+          const cells = lines[i]
+            .trim()
+            .replace(/^\||\|$/g, '')
+            .split('|')
+            .map((c) => c.trim());
+          rows.push(cells);
+          i += 1;
+        }
+        out.push(`
+          <div class="md-table-scroll">
+            <table class="md-table">
+              <thead><tr>${headers.map((h) => `<th>${renderInlineMd(h)}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${rows
+                  .map(
+                    (r) =>
+                      `<tr>${headers.map((_, ci) => `<td>${renderInlineMd(r[ci] || '')}</td>`).join('')}</tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `);
+        continue;
+      }
+
+      // Unordered list (with optional 2-space nested bullet/numbered children)
+      if (/^[-*]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length) {
+          const cur = lines[i];
+          if (/^[-*]\s+/.test(cur.trim()) && !/^\s{2,}/.test(cur)) {
+            const text = cur.trim().replace(/^[-*]\s+/, '');
+            const subItems = [];
+            let subOrdered = false;
+            i += 1;
+            while (i < lines.length && /^\s{2,}(?:[-*]|\d+\.)\s+/.test(lines[i])) {
+              const sLine = lines[i].trim();
+              if (/^\d+\.\s+/.test(sLine)) {
+                subOrdered = true;
+                subItems.push(sLine.replace(/^\d+\.\s+/, ''));
+              } else {
+                subItems.push(sLine.replace(/^[-*]\s+/, ''));
+              }
+              i += 1;
+            }
+            const subHtml = subItems.length
+              ? `<${subOrdered ? 'ol' : 'ul'}>${subItems.map((si) => `<li>${renderInlineMd(si)}</li>`).join('')}</${subOrdered ? 'ol' : 'ul'}>`
+              : '';
+            items.push(`<li>${renderInlineMd(text)}${subHtml}</li>`);
+          } else {
+            break;
+          }
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMd(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+          i += 1;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      // Paragraph
+      const pLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^###\s+/.test(lines[i].trim()) &&
+        !lines[i].trim().startsWith('>') &&
+        !/^[-*]\s+/.test(lines[i].trim()) &&
+        !/^\d+\.\s+/.test(lines[i].trim()) &&
+        !isTableLine(lines[i].trim())
+      ) {
+        pLines.push(renderInlineMd(lines[i].trim()));
+        i += 1;
+      }
+      if (pLines.length) {
+        out.push(`<p>${pLines.join('<br/>')}</p>`);
+      }
+    }
+    return out.join('\n');
+  }
+
+  function renderVerbatimGrokDay(d, diaryRoot) {
+    const shaShort = d.sha256 ? d.sha256.slice(0, 12) : 'locked';
+    const swatchesHtml =
+      d.outfit_swatches && d.outfit_swatches.length
+        ? `<div class="verbatim-swatch-bar">
+             ${d.outfit_swatches
+               .map(
+                 (sw) => `
+                 <button type="button" class="stage-swatch-pill" data-copy-hex="${esc(sw.hex)}" style="cursor:pointer;" title="點擊複製色碼 ${esc(sw.hex)}">
+                   <span class="swatch-dot" style="background:${esc(sw.hex)}"></span>
+                   ${esc(sw.label)} <code>${esc(sw.hex)}</code>
+                 </button>`
+               )
+               .join('')}
+           </div>`
+        : '';
+
+    let photosHtml = '';
+    if (d.photos && d.photos.length) {
+      const photoNote =
+        d.photo_sync_status === 'localized_grok_photos'
+          ? `Grok Bot 蛋蛋上傳實景／合成原圖（已本地化至 assets/grok-days/day${String(d.day).padStart(2, '0')}/）`
+          : 'Day 5 本地化配套圖（對應 Grok 原稿相片清單；待 Grok 補傳 xj5 原圖後自動替換）';
+      photosHtml = `
+        <section class="grok-photo-section">
+          <div class="pill-heading pill-heading--pine">📷 今日實景與合成相片（${d.photos.length} 張 · 點擊放大）</div>
+          <p style="margin:0 0 10px;font-size:0.76rem;color:var(--ink-muted);">${esc(photoNote)}</p>
+          <div class="grok-photo-grid">
+            ${d.photos
+              .map(
+                (photo) => `
+                <div class="photo-polaroid">
+                  <span class="photo-tag ${photo.is_composite ? 'photo-tag--composite' : 'photo-tag--real'}">${esc(photo.tag)}</span>
+                  <img src="${esc(photo.src)}" alt="${esc(photo.caption)}" data-lightbox-src="${esc(photo.src)}" data-lightbox-cap="${esc(photo.caption)}" />
+                  <p class="photo-caption">${esc(photo.caption)}</p>
+                  <p class="photo-credit">${
+                    photo.source_url && photo.source_url.startsWith('http')
+                      ? `<a href="${esc(photo.source_url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit)}</a>`
+                      : esc(photo.credit)
+                  }</p>
+                  ${photo.note ? `<p class="grok-photo-note">${esc(photo.note)}</p>` : ''}
+                </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    } else if (d.photo_sync_status === 'awaiting_photo_upload') {
+      photosHtml = `
+        <div class="photo-awaiting-notice">
+          <strong>📷 圖檔同步狀態：</strong>Day ${d.day} 嘅文字原稿與底相出處已 100% 原字歸檔；但 Grok Bot 暫未將 Day ${d.day} 嘅 <code>.jpg</code> 原圖檔上載至 Drive <code>01_Grok_Daily_Techo_Drops/</code>（目前 Day 6 全部 4 張真圖已即時本地化落地）。日後只要補傳圖檔即會自動掛載顯示，絕不憑空重畫。
+        </div>
+      `;
+    }
+
+    const sectionCardTone = {
+      tips_for_chad: 'md-section-card--tips',
+      reflection: 'md-section-card--oat',
+      tbd: 'md-section-card--oat',
+      sources: 'md-section-card--oat',
+      travel_db_summary: 'md-section-card--oat'
+    };
+
+    const pillTone = {
+      outfit: 'pill-heading--pine',
+      timeline: 'pill-heading--mustard',
+      tips_for_chad: 'pill-heading--pine',
+      reflection: 'pill-heading--mustard',
+      preview_or_summary: 'pill-heading--mist',
+      photos: 'pill-heading--mist',
+      travel_db_summary: 'pill-heading--pine',
+      tbd: 'pill-heading--mist',
+      sources: 'pill-heading--mist',
+      basic_info: 'pill-heading--mist'
+    };
+
+    const sectionsHtml = (d.sections || [])
+      .map((sec) => {
+        const cardCls = sectionCardTone[sec.kind] || '';
+        const headCls = pillTone[sec.kind] || 'pill-heading--pine';
+        const extraAction =
+          sec.kind === 'travel_db_summary'
+            ? `<button type="button" class="btn btn--sm btn--primary" data-open-travel-db="1">開啟可搜尋旅遊 Database →</button>`
+            : '';
+        const swatchInsert = sec.kind === 'outfit' ? swatchesHtml : '';
+        return `
+          <article class="md-section-card ${cardCls}">
+            <div class="md-section-head">
+              <div class="pill-heading ${headCls}" style="margin-bottom:0;">${esc(sec.heading)}</div>
+              ${extraAction}
+            </div>
+            ${swatchInsert}
+            <div class="md-prose">${renderMarkdownBlock(sec.markdown)}</div>
+          </article>
+        `;
+      })
+      .join('');
+
+    diaryRoot.innerHTML = `
+      <div class="section-eyebrow">DAY ${d.day} · GROK BOT VERBATIM ARCHIVE (${esc(d.content_version || 'r1')})</div>
+      <div class="verbatim-lock-bar">
+        <div class="verbatim-lock-meta">
+          <span class="status-badge status-badge--moss">✓ 原文一字不改歸檔</span>
+          <span>SHA-256: <code>${esc(shaShort)}</code></span>
+          <span>來源檔：<code>${esc(d.raw_archive_path || '')}</code></span>
+        </div>
+        <div class="verbatim-lock-actions">
+          ${
+            d.raw_archive_path
+              ? `<a class="btn btn--sm" href="./${esc(d.raw_archive_path)}" target="_blank" rel="noopener noreferrer">檢視原始 .md</a>`
+              : ''
+          }
+          ${
+            d.grok_page_url && d.grok_page_url.startsWith('http')
+              ? `<a class="btn btn--sm" href="${esc(d.grok_page_url)}" target="_blank" rel="noopener noreferrer">Grok 原版 Page</a>`
+              : ''
+          }
+          <button type="button" class="btn btn--sm" id="btn-copy-raw-md">複製原稿 Markdown</button>
+        </div>
+      </div>
+
+      ${photosHtml}
+
+      <div class="md-section-stack">
+        ${sectionsHtml}
+      </div>
+    `;
+
+    diaryRoot.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img.dataset.lightboxSrc, img.dataset.lightboxCap));
+    });
+
+    diaryRoot.querySelectorAll('[data-copy-hex]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        copyText(btn.dataset.copyHex, `已複製穿搭色碼 ${btn.dataset.copyHex}`);
+      });
+    });
+
+    diaryRoot.querySelectorAll('[data-open-travel-db]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.viewMode = 'travel-db';
+        renderViewModeBar();
+        renderTravelDatabase();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const copyRawBtn = document.getElementById('btn-copy-raw-md');
+    if (copyRawBtn) {
+      copyRawBtn.addEventListener('click', () => {
+        copyText(d.raw_markdown_body || '', `已複製 Day ${d.day}（${d.content_version || 'r1'}）完整原稿 Markdown`);
+      });
+    }
+  }
+
   function renderDiaryEntries() {
     const engine = state.engine;
     const dna = engine.data.immutable_dna;
     const curRev = engine.getCurrentRevision();
     const d = state.diary;
     const diaryRoot = document.getElementById('diary-root');
+
+    if (d.render_mode === 'grok_verbatim_markdown') {
+      renderVerbatimGrokDay(d, diaryRoot);
+      return;
+    }
 
     if (d.awaiting_grok_drop) {
       const r = d.route_info || {};
@@ -1215,7 +1554,7 @@
         <div class="awaiting-drop-card">
           <h3>Day ${state.currentDayNum} 原稿收錄位（等待蛋蛋 Grok Bot 補傳）</h3>
           <p style="margin:0;font-size:0.86rem;color:var(--ink-charcoal);">
-            根據 <strong>v3.2 永久閉環協議</strong>，Grok Bot 蛋蛋係唯一旅行手帳作者，Antigravity 嚴禁代寫或捏造內容。呢一頁已經按 Day 1 起連續時間軸預留好位置，一收到原稿即完整收錄！
+            根據 <strong>v4.2 永久閉環協議</strong>，Grok Bot 蛋蛋係唯一旅行手帳作者，Antigravity 嚴禁代寫或捏造內容。呢一頁已經按 Day 1 起連續時間軸預留好位置，一收到原稿即完整收錄！
           </p>
           <div class="awaiting-drop-meta">
             <div><strong>路線紀錄：</strong>${esc(r.route || d.meta.route_summary)}</div>
@@ -1224,8 +1563,8 @@
             <div><strong>相片本地化路徑：</strong><code>assets/grok-days/day${String(state.currentDayNum).padStart(2, '0')}/</code></div>
           </div>
           <div class="awaiting-actions">
-            <button type="button" class="btn btn--primary btn--sm" data-quick-day="5">前往 Day 5（Grok 原稿實錄）</button>
-            <button type="button" class="btn btn--sm" data-quick-day="6">預覽 Day 6（臨時試演繹）</button>
+            <button type="button" class="btn btn--primary btn--sm" data-quick-day="6">前往最新 Day 6（Grok r2 原稿）</button>
+            <button type="button" class="btn btn--sm" data-quick-day="1">由 Day 1 開始睇</button>
           </div>
         </div>
       `;
@@ -1427,7 +1766,7 @@
       </div>
       <p style="margin:0;">
         蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創成長型角色（11 月 2 日出生，現齡 ${esc(ageInfo.displayAgeText)}，未滿 18 歲唔飲酒，隨真實時間成長至 20 歲定型）。
-        本手帳依 <strong>v3.2 永久閉環協議</strong>運行：唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿，絕不代寫；官方基準原圖僅存後台 <code>assets/canon/</code> 供 AI 生圖鎖臉用，前台純粹閱讀。
+        本手帳依 <strong>v4.2 三引擎不可篡改閉環</strong>運行：唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿（一字不改 SHA-256 歸檔，絕不代寫）並自動抽取 <code>data/travel-database.json</code>；官方基準原圖僅存後台 <code>assets/canon/</code> 供 AI 生圖鎖臉用，前台純粹閱讀。
         雙雲端即時大腦同步備份於 <code>canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md</code> 及 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
       </p>
     `;
@@ -1605,18 +1944,21 @@
             ['地區', rec.region],
             ['路線', rec.route],
             ['交通', rec.road_and_transport],
+            ['價錢', rec.price],
             ['天氣', rec.weather],
-            ['摘要', rec.route_summary]
+            ['避雷／貼士', rec.tips_or_pitfalls],
+            ['核實狀態', rec.verified_status]
           ];
         } else if (group.cat === 'restaurants') {
           rows = [
             ['餐別', `${rec.meal_type || ''} · ${rec.region || ''}`],
+            ['地址', rec.address],
+            ['電話', rec.phone],
             ['招牌菜', rec.signature_dishes],
             ['價錢', rec.price],
-            ['時間', rec.hours],
-            ['避雷', rec.avoid_pitfalls],
-            ['老實講', rec.honest_verdict],
-            ['貼士', rec.tips_for_chad]
+            ['營業時間', rec.hours],
+            ['避雷／貼士', rec.tips_or_pitfalls],
+            ['核實狀態', rec.verified_status]
           ];
         } else if (group.cat === 'hotels') {
           rows = [
@@ -1624,24 +1966,26 @@
             ['房型', rec.room_type],
             ['價錢', rec.price],
             ['暖氣設施', rec.heating_and_facilities],
-            ['優點', rec.pros],
-            ['避雷', rec.cons_and_avoid],
-            ['實測', rec.honest_verdict]
+            ['避雷／貼士', rec.tips_or_pitfalls],
+            ['核實狀態', rec.verified_status]
           ];
         } else if (group.cat === 'attractions') {
           rows = [
             ['類別', `${rec.category || ''} · ${rec.region || ''}`],
-            ['門票', rec.ticket_price],
-            ['時段', rec.best_time],
+            ['地址', rec.address],
+            ['門票／價錢', rec.price || rec.ticket_price],
+            ['開放時間', rec.hours || rec.best_time],
             ['交通', rec.transport],
-            ['實景貼士', rec.field_tips],
-            ['隱藏秘技', rec.secret_tip]
+            ['避雷／貼士', rec.tips_or_pitfalls],
+            ['核實狀態', rec.verified_status]
           ];
         } else {
           rows = [
             ['分類', `${rec.category || ''} · ${rec.region || ''}`],
+            ['價錢', rec.price],
             ['氣溫', rec.temp_range],
-            ['詳情', rec.detail]
+            ['避雷／詳情', rec.tips_or_pitfalls || rec.detail],
+            ['核實狀態', rec.verified_status]
           ];
         }
 
@@ -1656,13 +2000,20 @@
           )
           .join('');
 
+        const mapsBtn =
+          rec.maps_url && rec.maps_url.startsWith('http')
+            ? `<a class="btn btn--sm" href="${esc(rec.maps_url)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`
+            : '';
+        const srcDay = rec.source_day || rec.day;
+
         cards.push(`
           <article class="db-record-card">
             <div class="db-record-head">
               <span class="diary-badge diary-badge--${group.tone}">${esc(group.badge)}</span>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="status-badge status-badge--mist">${esc(rec.day_label || `Day ${rec.day}`)}</span>
-                <button type="button" class="btn btn--sm" data-db-jump-day="${rec.day}">睇原文 Day ${rec.day}</button>
+                <span class="status-badge status-badge--mist">${esc(rec.day_label || `Day ${srcDay}`)} · ${esc(rec.date || '')}</span>
+                ${mapsBtn}
+                <button type="button" class="btn btn--sm" data-db-jump-day="${srcDay}">睇原文 Day ${srcDay}</button>
               </div>
             </div>
             <h3 class="db-record-title">${esc(title)}</h3>
@@ -1675,7 +2026,7 @@
     root.innerHTML = `
       <div class="washi-tape-row">
         <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
-        <span class="date-sync-pill">v4.0 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
+        <span class="date-sync-pill">v4.2 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
         <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
       </div>
 

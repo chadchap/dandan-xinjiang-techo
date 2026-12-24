@@ -1,6 +1,6 @@
 {
-  "schema_version": "3.2.0",
-  "workflow_protocol": "v3.2-grok-driven-closed-loop",
+  "schema_version": "4.2.0",
+  "workflow_protocol": "v4.2-grok-verbatim-closed-loop",
   "character_id": "dandan_01",
   "birth_date": "2011-11-02",
   "maturity_lock_age": 20,
@@ -8,15 +8,16 @@
   "auto_diary_cron_disabled": true,
   "active_arc": {
     "id": "xinjiang-winter-12days",
-    "title": "新疆篇（Grok Bot 蛋蛋實寫收錄 · Day 1 起連續歸檔）",
-    "grok_canon_day": 5,
-    "pilot_demo_day": 6,
-    "pilot_overwrite_pending": true,
+    "title": "新疆篇（Grok Bot 蛋蛋實寫原稿 Day 1–6 完整歸檔 · 0 試演繹）",
+    "grok_canon_day": 6,
+    "pilot_demo_day": null,
+    "pilot_overwrite_pending": false,
+    "day6_pilot_purged": true,
     "total_days": 12,
     "next_arc": {
       "id": "bangkok-influencer-daily",
       "title": "曼谷網紅景點打卡與生活成長日常",
-      "starts_after": "新疆篇完結返抵曼谷後由 Grok Bot 蛋蛋展開"
+      "starts_after": "新疆篇 Plan B（Day 7–12）完結返抵曼谷後由 Grok Bot 蛋蛋展開"
     }
   },
   "appearance_refinement_log": [
@@ -30,27 +31,27 @@
       "date": "2026-12-20",
       "revision_id": "v1.1",
       "age_snapshot": "15 歲 1 個月",
-      "focus": "新疆 Day 5（Grok Bot 原稿）戶外雪村實景合成＋首張 85mm 近鏡特寫：明確記錄真實暖象牙細膩膚質、-18°C 面頰鼻尖自然凍紅暈、自然細翹睫毛。"
+      "focus": "新疆 Day 5（Grok Bot 原稿 r1）檸檬黃抽縐短羽絨 (#F3DF8B) × 全套炭灰雪村造型；建立真實暖象牙細膩膚質、-18°C 自然粉紅凍暈與自然細翹睫毛紀錄。"
     },
     {
       "date": "2026-12-24",
       "revision_id": "v2.1",
-      "is_pilot": true,
+      "is_pilot": false,
       "age_snapshot": "15 歲 1 個月",
-      "focus": "Day 6 臨時試演繹（is_pilot: true）：測試窗邊暖光微特徵特寫與 15→20 歲成長軸；收到 Grok Bot 真實 Day 6 後徹底覆蓋。"
+      "focus": "Day 6（Grok Bot 真稿 r2 徹底覆蓋舊試演繹）：柔霧薰衣草紫短羽絨 (#C7B8EA) × 奶油白麻花高領與冷帽 (#FAF3E8) × 淺灰紫格紋頸巾 (#A99AC9)，喀納斯藍調晨光實拍自拍（xj6-01-kanas-bluehour-selfie.jpg）精準還原銀灰鮑伯頭 (#C2C2C6)、暖灰棕眼與左顴下方細小美人痣。"
     }
   ],
   "weekly_reviews": [
     {
-      "week_id": "week_01_altay_snow",
-      "period": "新疆 Day 1 – Day 5（Grok Bot 原稿歸檔進度；Day 6 為臨時試演繹）",
+      "week_id": "week_01_xinjiang_day1_to_6",
+      "period": "新疆 Day 1 – Day 6（Grok Bot 蛋蛋全 6 日實寫原稿歸檔，0 試演繹殘留）",
       "reviewed_at": "2026-12-24",
       "lessons_learned": [
-        "行雪山長途一定要早出門、15:00 前進山、絕不夜行盤山公路，同師傅雙重核實『原行網』封路消息。",
-        "北疆零下廿度室內外溫差超過 40°C，洋蔥式穿搭（保暖派克／羽絨＋上鏡粗針高領）先可以室內外都影到靚相又唔易冷親。",
-        "冬天景區餐廳與露天夜市常有季節歇業，先查實店電話同揀暖氣室內老字號（例如贊納），行程安心一倍。"
+        "行北疆雪山長途一定要早出門、跟足阿禾公路 10:00–14:00 放行窗與喀納斯 15:00 前進山紅線，全程用四驅＋雪地胎並核對交管公告。",
+        "北疆冬季多數露天景點與夜市會季節性停業（如五彩灘 2027-04-15 先重開、布爾津河堤夜市 2 月休市、2 月中下旬神仙灣晨霧機率低），出發前核實即省返白行吹冷風時間。",
+        "紅眼機必連前一晚訂房確保凌晨入住；外籍護照及港澳回鄉證須提前核實景區實名預約及酒店涉外資質，全程嚴守未滿 18 歲唔飲酒紅線。"
       ],
-      "personality_growth": "由 Day 1 剛落機見到暴雪有少少緊張手忙腳亂，到 Day 5 已經識得主動幫 Chad & Nicha 提前核對四驅雪地胎、包車時間同室內暖身餐單，多咗一份細心靠譜嘅小旅伴擔當！"
+      "personality_growth": "由 Day 1 凌晨落機烏魯木齊仲有啲緊張怕黑車，行到 Day 6 已經識得冷靜核對日出日落時間（09:06／19:47）、果斷避開 2 月休園嘅五彩灘與河堤夜市、改排兩間實證開到凌晨嘅冷水魚館（小鄉村 ¥76／印府 ¥93）兼誠實標註底相出處，成長為既細心又務實嘅靠譜小旅伴！"
     }
   ]
 }

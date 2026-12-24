@@ -1,10 +1,10 @@
 {
-  "schema_version": "3.2.0",
-  "workflow_protocol": "v3.2-grok-driven-closed-loop",
+  "schema_version": "4.2.0",
+  "workflow_protocol": "v4.2-grok-verbatim-closed-loop",
   "canon_sheets_frontend_visible": false,
   "character_id": "dandan_01",
   "permanent_link_param": "?id=dandan_01",
-  "active_revision_id": "v1.1",
+  "active_revision_id": "v2.1",
   "updated_at": "2026-12-24",
   "immutable_dna": {
     "id": "dandan_01",
@@ -68,7 +68,7 @@
       "locked_core": true,
       "current_spec": "左臉頰顴骨下方偏外側細小暖啡點，帶日式透明可愛氣質，唔會過大或過黑。",
       "unlocked_day": 5,
-      "closeup_ref": "./assets/composites/day06/06-closeup-dandan.jpg"
+      "closeup_ref": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg"
     },
     {
       "id": "skin_texture",
@@ -84,7 +84,7 @@
       "locked_core": false,
       "current_spec": "柔和自然直微彎野生幼眉，淺煙灰啡調與銀灰劉海自然銜接；眉尾輕盈微垂帶無辜感，認真時微微收緊。",
       "unlocked_day": 6,
-      "closeup_ref": "./assets/composites/day06/06-closeup-dandan.jpg"
+      "closeup_ref": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg"
     },
     {
       "id": "eyelashes_eyes",
@@ -108,7 +108,7 @@
       "locked_core": false,
       "current_spec": "自然中等少女厚薄度（上唇細緻微 M 字唇峰、下唇微飽滿柔軟），清透裸粉蜜桃潤唇光澤，絕不濃妝艷唇。",
       "unlocked_day": 6,
-      "closeup_ref": "./assets/composites/day06/06-closeup-dandan.jpg"
+      "closeup_ref": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg"
     },
     {
       "id": "hair_strands",
@@ -116,7 +116,7 @@
       "locked_core": true,
       "current_spec": "銀灰短微捲鮑伯頭 (#C2C2C6)，前額輕透空氣齊劉海隱約見眉，耳側微外翹，逆光下透出細膩銀絲輪廓光。",
       "unlocked_day": 6,
-      "closeup_ref": "./assets/composites/day06/06-closeup-dandan.jpg"
+      "closeup_ref": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg"
     }
   ],
   "growth_milestones": [
@@ -332,56 +332,56 @@
     {
       "revision_id": "v2.1",
       "stage": 4,
-      "stage_label": "Stage 4 · Day 6 布爾津穿搭（試演繹）",
-      "title": "布爾津奶杏毛領派克 × 面部微特徵特寫成長版（試演繹）",
+      "stage_label": "Stage 4 · Day 6 布爾津收官（Grok r2）",
+      "title": "薰衣草紫短羽絨 × 奶油白冷帽（喀納斯→布爾津實拍 r2）",
       "release_date": "2026-12-24",
-      "status": "pilot_demo",
-      "is_pilot": true,
+      "status": "grok_day06_r2",
+      "is_pilot": false,
       "is_builtin": true,
-      "summary": "Day 6 臨時試演繹示範（is_pilot: true）：測試奶杏毛領長派克造型與 7 項面部微特徵成長檔；收到 Grok Bot 真實 Day 6 後徹底覆蓋。",
-      "portrait_url": "./assets/revisions/dandan-day06-outfit.jpg",
-      "portrait_caption": "新疆 Day 6 布爾津穿搭試演繹（待 Grok Bot 蛋蛋實寫 Day 6 覆蓋）",
+      "summary": "徹底清場覆蓋舊 Day 6 試演繹，收錄 Grok Bot 蛋蛋 Day 6 r2 真實穿搭「ラベンダー × クリーム冬」（薰衣草紫短羽絨 #C7B8EA × 奶油白冷帽高領 #FAF3E8 × 柔粉紅睡衣 #F2CFD6），並附實拍藍調自拍原圖。",
+      "portrait_url": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg",
+      "portrait_caption": "新疆 Day 6 08:35 喀納斯村藍調晨光退房自拍（Grok Bot 蛋蛋上傳實拍原圖 r2，零走樣銀灰短微捲鮑伯頭＋左顴美人痣）",
       "outfit": {
-        "outerwear": "柔霧奶杏毛領中長版防風派克羽絨（#E8D9C5，蓬鬆暖毛領防河岸寒風）",
-        "top": "燕麥米白粗針絞花高領毛衣（#F5F0E6，室內除大衣影酒店／食魚超上鏡）",
-        "bottom": "深焦糖咖色加絨防風直筒雪褲（#463E3A）",
-        "footwear": "焦糖麂皮翻毛雪靴（#8E6242）＋燕麥針織連指手套（#DDD3C4）",
-        "accessories": "焦糖米白英倫格紋羊毛大頸巾（#B57B4C）＋米白羅紋毛線冷帽（#F4EFE6）＋復古便攜相機",
-        "sleepwear": "蜜桃奶白法蘭絨保暖睡衣（#F5E6DC，布爾津暖氣酒店過夜用）"
+        "outerwear": "柔霧薰衣草紫短身蓬鬆羽絨外套（#C7B8EA，參考 non-no web 2027 年 1・2 月合併號）",
+        "top": "奶油白麻花針織高領毛衣（#FAF3E8，室內食冷水魚清爽上鏡）",
+        "bottom": "深霧灰加絨防風直筒雪褲（#4B4D55）",
+        "footwear": "奶油米色防水毛毛短雪靴（#E9DFD1）＋淺薰衣草色冷手套（#D5C9EE）",
+        "accessories": "奶油白毛線冷帽（#FAF3E8）＋淺灰紫格紋厚頸巾（#A99AC9）",
+        "sleepwear": "柔粉紅珊瑚絨睡衣（#F2CFD6，布爾津涉外酒店 6 日收官夜用）"
       },
       "rendering_craft": {
-        "lighting": "布爾津晴冬河岸金色斜陽＋暖室咖啡廳逆光微肌理",
-        "fabric_detail": "派克霧面棉感防風布、仿毛領絨毛細節、焦糖格子羊毛紋理與粗麻花毛衣",
-        "chibi_hair_sync": "全站 Q 版同步解鎖戶外穿派克／室內除大衣雙切換，銀灰髮色恆鎖 #C2C2C6",
-        "techo_props": "便攜膠片感相機、保溫杯、和紙旅行手帳、熱沙棘汁（無酒精）"
+        "lighting": "喀納斯 08:35 藍調晨光柔和漫射＋布爾津室內暖燈冷水魚餐桌實拍",
+        "fabric_detail": "霧面薰衣草紫蓬鬆羽絨格線、奶油白粗針麻花袖口、灰紫格紋羊毛頸巾與羅紋冷帽",
+        "chibi_hair_sync": "實拍自拍與全站 Q 版統一鎖定銀灰短微捲鮑伯頭 #C2C2C6 與左臉頰細小美人痣",
+        "techo_props": "布爾津中俄老碼頭收官手帳、熱烏龍茶與熱鹹奶茶（未滿 18 歲嚴格唔飲酒）"
       },
       "stage_palette": [
-        { "label": "奶杏派克", "hex": "#E8D9C5" },
-        { "label": "焦糖格紋", "hex": "#B57B4C" },
-        { "label": "燕麥毛衣", "hex": "#F5F0E6" },
-        { "label": "深咖雪褲", "hex": "#463E3A" },
-        { "label": "蜜桃睡衣", "hex": "#F5E6DC" }
+        { "label": "薰衣草紫", "hex": "#C7B8EA" },
+        { "label": "奶油白", "hex": "#FAF3E8" },
+        { "label": "灰紫格紋", "hex": "#A99AC9" },
+        { "label": "深霧灰", "hex": "#4B4D55" },
+        { "label": "柔粉紅睡衣", "hex": "#F2CFD6" }
       ],
       "chibi_theme": {
-        "outfit_type": "burqin_parka",
-        "outer_color": "#E8D9C5",
-        "inner_color": "#F5F0E6",
-        "trim_color": "#B57B4C",
-        "bottom_color": "#463E3A",
-        "shoe_color": "#8E6242",
-        "hat_color": "#F4EFE6",
-        "scarf_color": "#B57B4C",
+        "outfit_type": "burqin_lavender_r2",
+        "outer_color": "#C7B8EA",
+        "inner_color": "#FAF3E8",
+        "trim_color": "#A99AC9",
+        "bottom_color": "#4B4D55",
+        "shoe_color": "#E9DFD1",
+        "hat_color": "#FAF3E8",
+        "scarf_color": "#A99AC9",
         "has_beanie": true,
         "has_scarf": true,
         "has_racket": false,
         "has_techo": true,
-        "pajama_color": "#F5E6DC",
+        "pajama_color": "#F2CFD6",
         "lighting_tier": 3
       },
       "changelog": [
-        "Day 6 全新布爾津冬日奶杏毛領派克＋焦糖格紋頸巾＋焦糖雪靴造型",
-        "正式寫入 7 項面部肌膚微特徵成長檔（左臉頰美人痣、肌理、眉形、睫毛、鼻形、唇厚薄、銀灰髮絲）",
-        "接入 11 月 2 日生日實時年齡成長引擎（15 歲起步，逐年自然成長直至 20 歲定型）"
+        "徹底清除舊 Day 6 試演繹，以 Grok Bot 蛋蛋實寫 Day 6 r2 薰衣草紫×奶油白穿搭覆蓋",
+        "掛載 4 張 Grok Bot 上傳原圖至 assets/grok-days/day06/（含藍調晨光全臉自拍 xj6-01）",
+        "驗證銀灰鮑伯頭 (#C2C2C6)、暖灰棕眼 (#6E5A4E) 與左臉頰美人痣三平台零走樣"
       ]
     }
   ]

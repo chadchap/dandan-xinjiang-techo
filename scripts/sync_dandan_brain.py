@@ -120,8 +120,8 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
     )
 
     grok_label = format_day_ranges(grok_days)
-    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無"
-    await_label = format_day_ranges(awaiting_days)
+    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無（Day 6 試演繹已清場覆蓋）"
+    await_label = format_day_ranges(awaiting_days) if awaiting_days else "Day 7–12（Plan B 待 Grok 原稿）"
 
     db_stats = travel_db.get("stats", {})
     db_summary = (
@@ -134,29 +134,29 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
     latest_review = reviews[-1] if reviews else {}
     lessons = latest_review.get("lessons_learned", [])[:3]
     lessons_md = "\n".join(
-        f"  {i}. {txt[:44] + ('…' if len(txt) > 44 else '')}"
+        f"  {i}. {txt[:36] + ('…' if len(txt) > 36 else '')}"
         for i, txt in enumerate(lessons, start=1)
     )
     sync_ts = now_bkk.strftime("%Y-%m-%d %H:%M")
 
     content = f"""# DanDan (`dandan_01`) 跨平台共用大腦即時快照
 
-- **同步**：{sync_ts} (BKK) ｜ **架構**：`v4.0 最終三引擎（不可篡改日誌×旅遊DB）` ｜ **版本**：`{active_rev}`
+- **同步**：{sync_ts} (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`{active_rev}`
 - **永久主站**：https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01
 - **公開快照**：https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md
 - **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（{db_summary}）
-- **Drive 投遞站**：`01_Grok_Daily_Techo_Drops/` ｜ **前進指令**：`NEXT_DIRECTIVE_FOR_GROK.md`
+- **Drive 投遞**：`01_Grok_Daily_Techo_Drops/` ｜ **指令**：`NEXT_DIRECTIVE_FOR_GROK.md`
 
 ## 01 · 不可變核心 DNA（三平台鎖定）
 
-- **身份年齡**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲禁酒**）· 152→162cm
-- **外觀紅線**：銀灰短微捲鮑伯頭 `#C2C2C6`（實景／特寫／Q 版統一）＋圓亮暖灰棕眼 `#6E5A4E`＋左顴下細小暖啡美人痣＋暖象牙真實膚質 `#F1D2C2`
-- **色票語氣**：`#C2C2C6`/`#1E2A3A`/`#F5F5F7`/`#D8CEC2`/`#F1D2C2`；活潑香港廣東話陪伴 Chad & Nicha（及 Chai Chai、Maiao）
+- **身份**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲禁酒**）· 152→162cm
+- **外觀**：銀灰短微捲鮑伯頭 `#C2C2C6`（實景／特寫／Q 版統一）＋圓亮暖灰棕眼 `#6E5A4E`＋左顴下細小暖啡美人痣＋暖象牙真實膚質 `#F1D2C2`
+- **色票**：`#C2C2C6`/`#1E2A3A`/`#F5F5F7`/`#D8CEC2`/`#F1D2C2`；活潑廣東話陪 Chad & Nicha（及 Chai Chai、Maiao）
 
-## 02 · 收錄進度與 v4.0 紅線
+## 02 · 收錄進度與 v4.2 紅線
 
-- **Grok 原稿**：{grok_label} ｜ **待補傳**：{await_label} ｜ **試驗版**：{pilot_label}
-- **v4.0 鐵則**：① 嚴禁修改 Grok Bot 任何原文（原字入庫 `data/grok-raw/`＋SHA-256 鎖）；② 前台零顯示 6 張基準原圖；③ 旅遊 DB 自動排除試驗版；④ 收齊真實 Day 1–6 並經確認後清場重建。
+- **Grok 原稿**：{grok_label}（Day 6 `r2`＋4 真圖落地） ｜ **待收錄**：{await_label} ｜ **試驗版**：{pilot_label}
+- **v4.2 鐵則**：① 嚴禁改原文（`data/grok-raw/` SHA-256 鎖）；② 前台零顯示基準原圖；③ 旅遊 DB 純真稿零試演繹；④ 22:00 巡檢空跑秒退 `NO_NEW_DROPS`。
 - **已內化成長**：
 {lessons_md}
 
@@ -164,7 +164,7 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
 
 - **Grok Bot**：唯一原稿作者，唯讀 `NEXT_DIRECTIVE_FOR_GROK.md`＋本檔並投遞至 `01_Grok_Daily_Techo_Drops/`。
 - **Gemini**：質檢官×15→20 歲總導演，寫入拍板方向至 `NEXT_DIRECTIVE_FOR_GROK.md`。
-- **Antigravity**：不可篡改歸檔、相片本地化 `assets/grok-days/`、自動抽取 `travel-database.json` 並雙雲端同步。
+- **Antigravity**：不可篡改歸檔、相片本地化 `assets/grok-days/`、抽取 `travel-database.json` 並雙雲端同步。
 """
     return content.strip() + "\n"
 
@@ -201,6 +201,7 @@ READ_ONLY_DRIVE_IDS = frozenset({
     "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",  # 01_Grok_Daily_Techo_Drops/
     "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0",  # NEXT_DIRECTIVE_FOR_GROK.md
     "1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk",  # DANDAN_ARCHITECTURE_v4_FINAL.md
+    "1YDNTpYve9vwsO8kpPaDJYHoWV9EIcmcLuJcXIxYKSqE",  # DANDAN_NANNY_OBSERVATION_LOG.md
 })
 
 

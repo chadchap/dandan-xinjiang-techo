@@ -2263,4 +2263,238 @@ a {
   word-break: break-word;
 }
 
+/* ---------- v4.2 Verbatim Grok Markdown Techo Renderer ---------- */
+.verbatim-lock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.verbatim-lock-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.verbatim-lock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.grok-photo-section {
+  margin-bottom: 16px;
+}
+
+.grok-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .grok-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grok-photo-grid .photo-polaroid {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.grok-photo-note {
+  margin: 4px 0 0;
+  font-size: 0.73rem;
+  color: var(--accent-pine);
+  word-break: break-word;
+}
+
+.photo-awaiting-notice {
+  background: var(--card-oat);
+  border: 1px dashed rgba(91, 122, 148, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.md-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.md-section-card {
+  background: var(--surface-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.md-section-card--tips {
+  background: #F9F0D6;
+  border-color: rgba(200, 141, 50, 0.42);
+}
+
+.md-section-card--oat {
+  background: var(--card-oat);
+}
+
+.md-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.md-prose {
+  font-size: 0.89rem;
+  line-height: 1.72;
+  color: var(--ink-charcoal);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.md-prose p {
+  margin: 0 0 9px;
+}
+
+.md-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose h3.md-h3-slot {
+  margin: 14px 0 6px;
+  padding: 6px 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink-charcoal);
+  background: var(--card-oat);
+  border-left: 3.5px solid var(--accent-pine);
+  border-radius: 6px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.md-prose h3.md-h3-slot:first-child {
+  margin-top: 2px;
+}
+
+.md-prose ul,
+.md-prose ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.md-prose ul:last-child,
+.md-prose ol:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose li {
+  margin-bottom: 6px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.md-prose li > ul,
+.md-prose li > ol {
+  margin-top: 5px;
+  margin-bottom: 4px;
+}
+
+.md-prose blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: var(--card-oat);
+  border-left: 3px solid var(--accent-mustard);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.md-prose a {
+  color: var(--accent-pine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.md-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: rgba(58, 95, 75, 0.08);
+  padding: 1px 5px;
+  border-radius: 5px;
+  word-break: break-all;
+}
+
+.md-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0;
+  border: 1px solid var(--line-hair);
+  border-radius: 9px;
+  background: var(--bg-washi);
+}
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  min-width: 460px;
+}
+
+.md-table th,
+.md-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line-hair);
+  word-break: break-word;
+}
+
+.md-table th {
+  background: var(--card-oat);
+  color: var(--accent-pine);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.md-table tr:last-child td {
+  border-bottom: none;
+}
+
+.verbatim-swatch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+
 

@@ -1,6 +1,6 @@
 {
   "series_id": "xinjiang-winter-12days",
-  "workflow_protocol": "v3.2-grok-driven-closed-loop",
+  "workflow_protocol": "v4.2-grok-verbatim-closed-loop",
   "sole_diary_author": "Grok Bot 蛋蛋",
   "drops_folder_id": "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",
   "character_id": "dandan_01",
@@ -8,51 +8,67 @@
   "trip_start": "2027-02-19",
   "trip_end": "2027-03-02",
   "next_arc_after_day12": "bangkok-influencer-daily",
-  "route_principle": "由 Day 1 起完整連續收錄 Grok Bot 蛋蛋實寫旅行手帳（絕不代寫）。所有新一日手帳均從 Google Drive 01_Grok_Daily_Techo_Drops/ 拉取，按最大 content_version (rN) 增量收錄；現有 Day 6 為臨時試演繹（is_pilot: true），收到 Grok Bot 真實 Day 6 後徹底清除並完整覆蓋。",
+  "route_principle": "v4.2 不可篡改原稿歸檔：Day 1–6 全數收錄 Grok Bot 蛋蛋實寫原稿（Day 6 試演繹已徹底清場覆蓋，現為 Grok Day 6 r2＋4 張實拍原圖）；Day 7–12 按 Plan B 續行北疆直至完 trip 返曼谷（嚴禁代寫，收到 Drive 投遞箱新原稿即自動增量收錄）。",
   "days": [
     {
       "day": 1,
       "date": "2027-02-19",
       "weekday": "五",
       "book": 1,
-      "status": "awaiting_grok_drop",
+      "status": "published",
       "is_pilot": false,
-      "route": "曼谷 (BKK) → 烏魯木齊 (URC)",
-      "stay": "烏魯木齊市區暖氣酒店",
-      "highlights": "待 Grok Bot 蛋蛋補傳 Day 1 原稿至 01_Grok_Daily_Techo_Drops/ 收錄（飛抵北疆初見冬雪）"
+      "content_version": "r1",
+      "author_source": "grok_bot_dandan",
+      "data_file": "./data/days/day01.json",
+      "route": "曼谷 (BKK) → 洛陽 → 烏魯木齊 (URC)",
+      "stay": "烏魯木齊二道橋／大巴扎一帶涉外酒店（酒店名待補）",
+      "outfit_theme": "チョコミント冬（米白長羽絨 × 薄荷綠冷帽頸巾 × 朱古力啡闊腳褲）",
+      "highlights": "UQ2642 凌晨落地、新疆維吾爾自治區博物館、開帝銳羊腿抓飯 (¥45)、國際大巴扎、熱烤包子"
     },
     {
       "day": 2,
       "date": "2027-02-20",
       "weekday": "六",
       "book": 1,
-      "status": "awaiting_grok_drop",
+      "status": "published",
       "is_pilot": false,
-      "route": "烏魯木齊 → S21 沙漠高速 → 阿勒泰雪都",
-      "stay": "阿勒泰市區暖氣酒店",
-      "highlights": "待 Grok Bot 蛋蛋補傳 Day 2 原稿至 01_Grok_Daily_Techo_Drops/ 收錄（穿過沙漠雪原抵達阿勒泰）"
+      "content_version": "r1",
+      "author_source": "grok_bot_dandan",
+      "data_file": "./data/days/day02.json",
+      "route": "烏魯木齊 → CZ6841 → 阿勒泰雪都（元宵）",
+      "stay": "阿勒泰市區近將軍山／五百里風情街涉外酒店（酒店名待補）",
+      "outfit_theme": "ワインレッド × グレー冬（淺灰長羽絨 × 酒紅冷帽手套 × 奶白長頸巾）",
+      "highlights": "姑娘追早餐屋、馬合木提抓飯、將軍山觀光纜車 (¥98)＋夕陽派對、黑蘑菇快餐 (¥38)、五百里元宵燈會"
     },
     {
       "day": 3,
       "date": "2027-02-21",
       "weekday": "日",
       "book": 1,
-      "status": "awaiting_grok_drop",
+      "status": "published",
       "is_pilot": false,
-      "route": "阿勒泰 → 禾木老村（大喀納斯 3 日通票）",
-      "stay": "禾木老村地暖木屋（第 1 晚）",
-      "highlights": "待 Grok Bot 蛋蛋補傳 Day 3 原稿至 01_Grok_Daily_Techo_Drops/ 收錄（進童話雪村禾木）"
+      "content_version": "r1",
+      "author_source": "grok_bot_dandan",
+      "data_file": "./data/days/day03.json",
+      "route": "阿勒泰 → 阿禾公路 (209.45km) → 禾木老村",
+      "stay": "禾木老村地暖木屋民宿（民宿名待補，估算 ¥600–900）",
+      "outfit_theme": "ミルクティー × ホワイト雪村コーデ（雪白羽絨 #F4F0E8 × 焦糖駝 #B87D4B）",
+      "highlights": "努爾古麗鹹奶茶、冬季 10:00–14:00 放行阿禾公路、喀納斯全域通票 (¥100)、哈登觀景台日落、桃源風味餐廳"
     },
     {
       "day": 4,
       "date": "2027-02-22",
       "weekday": "一",
       "book": 1,
-      "status": "awaiting_grok_drop",
+      "status": "published",
       "is_pilot": false,
-      "route": "禾木吉克普林粉雪滑雪＋雪村慢活",
-      "stay": "禾木老村地暖木屋（第 2 晚）",
-      "highlights": "待 Grok Bot 蛋蛋補傳 Day 4 原稿至 01_Grok_Daily_Techo_Drops/ 收錄（粉霧藍滑雪服初試粉雪）"
+      "content_version": "r1",
+      "author_source": "grok_bot_dandan",
+      "data_file": "./data/days/day04.json",
+      "route": "禾木老村 ↔ 吉克普林國際滑雪度假區",
+      "stay": "禾木老村地暖木屋民宿（續住第 2 晚）",
+      "outfit_theme": "アイスブルー × アイボリー冬コーデ（粉霧藍 #9EC5DE × 象牙白 #F5EFE6）",
+      "highlights": "吉克普林粉雪滑雪 (4h ¥480)、百年老屋馬蹄樂隊下午茶 (¥120)、繁花里餐廳銅鍋土火鍋 (人均 ¥87)"
     },
     {
       "day": 5,
@@ -61,26 +77,28 @@
       "book": 2,
       "status": "published",
       "is_pilot": false,
+      "content_version": "r1",
       "author_source": "grok_bot_dandan",
       "data_file": "./data/days/day05.json",
       "route": "禾木 → 賈登峪 → 喀納斯冰湖＆三灣",
-      "stay": "喀納斯村地暖木屋",
-      "outfit_theme": "柔和檸檬黃抽繩短羽絨 (#F3DF8B) × 米白粗針高領 × 全套炭灰",
-      "highlights": "完整保留 Grok Bot 原版 Day 5：四驅雪道穿林、初見冬季冰封喀納斯湖、贊納過油肉拌麵、新村熱燉羊肉鍋"
+      "stay": "喀納斯村地暖木屋民宿（民宿名待補）",
+      "outfit_theme": "レモンイエロー × チャコール冬（檸檬黃短羽絨 #F3DF8B × 全套炭灰 #4A4D52）",
+      "highlights": "四驅雪道進喀納斯、結冰湖面全景、贊納過油肉拌麵 (¥40–60)、三灣漫步、悠然山莊熱燉羊肉鍋"
     },
     {
       "day": 6,
       "date": "2027-02-24",
       "weekday": "三",
       "book": 2,
-      "status": "pilot_demo",
-      "is_pilot": true,
-      "author_source": "pilot_demo",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r2",
+      "author_source": "grok_bot_dandan",
       "data_file": "./data/days/day06.json",
-      "route": "喀納斯神仙灣晨霧 → S232 省道 → 布爾津縣城（臨時試演繹）",
-      "stay": "喆啡酒店（布爾津友誼峰路店 · 試演繹示範）",
-      "outfit_theme": "柔霧奶杏毛領長派克羽絨 (#E8D9C5) × 燕麥高領 × 焦糖格紋頸巾",
-      "highlights": "🧪 臨時試演繹（is_pilot: true）：收到 Grok Bot 蛋蛋真實 Day 6 後將徹底清除並完整覆蓋"
+      "route": "喀納斯藍調告別 → S232 省道 → 布爾津縣城",
+      "stay": "布爾津縣城涉外酒店（酒店名待補）",
+      "outfit_theme": "ラベンダー × クリーム冬（薰衣草紫短羽絨 #C7B8EA × 奶油白 #FAF3E8）",
+      "highlights": "Grok r2 真稿覆蓋試演繹＋4 張原圖本地化：小鄉村熬魚館 (¥76)、中俄老碼頭、印府冷水魚 (¥93)、實測避雷五彩灘與河堤夜市 2 月休市"
     },
     {
       "day": 7,
@@ -90,9 +108,9 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 7 實寫手帳後收錄",
-      "stay": "依 Grok Bot 蛋蛋實寫原稿為準",
-      "highlights": "已停用自動代寫排程；收到 01_Grok_Daily_Techo_Drops/ 原稿即自動整合上架"
+      "route": "Plan B 規劃：布爾津 → 烏爾禾世界魔鬼城 → 克拉瑪依",
+      "stay": "克拉瑪依／烏爾禾涉外酒店（依 Grok Bot 實寫原稿為準）",
+      "highlights": "待 Grok Bot 蛋蛋收到指令並投遞 Day 7 原稿至 01_Grok_Daily_Techo_Drops/ 後自動收錄"
     },
     {
       "day": 8,
@@ -102,8 +120,8 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 8 實寫手帳後收錄",
-      "stay": "依 Grok Bot 蛋蛋實寫原稿為準",
+      "route": "Plan B 規劃：克拉瑪依 → 賽里木湖冬日藍冰",
+      "stay": "賽里木湖景區外／博樂涉外酒店（依 Grok Bot 原稿為準）",
       "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄"
     },
     {
@@ -114,8 +132,8 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 9 實寫手帳後收錄",
-      "stay": "依 Grok Bot 蛋蛋實寫原稿為準",
+      "route": "Plan B 規劃：賽里木湖 → 果子溝大橋 → 伊寧六星街",
+      "stay": "伊寧市區涉外酒店（依 Grok Bot 原稿為準）",
       "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄"
     },
     {
@@ -126,8 +144,8 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 10 實寫手帳後收錄",
-      "stay": "依 Grok Bot 蛋蛋實寫原稿為準",
+      "route": "Plan B 規劃：伊寧 → 天鵝泉霧凇濕地 → 喀贊其民俗村",
+      "stay": "伊寧市區涉外酒店（依 Grok Bot 原稿為準）",
       "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄"
     },
     {
@@ -138,8 +156,8 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 11 實寫手帳後收錄",
-      "stay": "依 Grok Bot 蛋蛋實寫原稿為準",
+      "route": "Plan B 規劃：伊寧 → 動車／內陸機返烏魯木齊",
+      "stay": "烏魯木齊市區涉外酒店（依 Grok Bot 原稿為準）",
       "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄"
     },
     {
@@ -150,9 +168,9 @@
       "status": "awaiting_grok_drop",
       "is_pilot": false,
       "ingest_mode": "grok_bot_drop_only",
-      "route": "待 Grok Bot 蛋蛋交出 Day 12 實寫手帳後收錄（完 trip 飛返曼谷）",
-      "stay": "飛抵曼谷暖窩（開展曼谷生活日常）",
-      "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄，完成新疆篇後開啟曼谷日常"
+      "route": "Plan B 規劃：天山天池收官 → 烏魯木齊 (URC) 飛返曼谷 (BKK)",
+      "stay": "飛抵曼谷暖窩（開展曼谷生活打卡日常）",
+      "highlights": "依 Grok Bot 蛋蛋實寫原稿收錄，完成 12 日新疆篇後展開曼谷日常"
     }
   ]
 }
