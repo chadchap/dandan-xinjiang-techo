@@ -1,6 +1,6 @@
 # DanDan (`dandan_01`) 跨平台共用大腦即時快照
 
-- **同步**：2026-12-24 18:00 (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`v2.1`
+- **同步**：2026-12-24 21:07 (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`v2.1`
 - **永久主站**：https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01
 - **公開快照**：https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md
 - **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（共 78 筆（路線 6 / 餐廳 21 / 酒店 6 / 景點 13 / 貼士 32））

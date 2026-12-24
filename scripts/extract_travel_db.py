@@ -60,12 +60,136 @@ def sanitize_price(text: str) -> str:
     s = re.sub(r"\s*-\s*Maps.*$", "", s)
     while s.endswith(("）", ")")) and s.count("（") + s.count("(") < s.count("）") + s.count(")"):
         s = s[:-1].rstrip()
-    # Balance unclosed opening parenthesis cleanly
     if s.count("（") > s.count("）"):
         s = s.replace("（", " ")
     if s.count("(") > s.count(")"):
         s = s.replace("(", " ")
     return re.sub(r"\s+", " ", s).strip(" ，；。、：:-")
+
+
+CITY_CANON_ORDER = [
+    "烏魯木齊",
+    "阿勒泰",
+    "禾木",
+    "喀納斯",
+    "布爾津",
+    "克拉瑪依",
+    "賽里木湖",
+    "伊寧",
+    "天山天池",
+    "曼谷",
+]
+
+CITY_MATCH_RULES = [
+    ("烏魯木齊", ("烏魯木齊", "二道橋", "大巴扎", "沙依巴克", "天山區", "新市區", "頭屯河", "友好", "西八家戶", "西虹東路", "天山國際機場", "UQ2642")),
+    ("布爾津", ("布爾津", "五彩灘", "河堤夜市", "老碼頭", "卧龍灣路", "百花園路", "小鄉村熬魚", "印府", "S232")),
+    ("喀納斯", ("喀納斯", "神仙灣", "月亮灣", "臥龍灣", "贊納", "悠然山莊", "泰加", "賈登峪")),
+    ("禾木", ("禾木", "吉克普林", "雲霄峰", "哈登觀景台", "百年老屋", "繁花里", "雲端漫居", "桃源風味", "阿禾公路")),
+    ("阿勒泰", ("阿勒泰", "將軍山", "五百里", "雪都機場", "姑娘追", "馬合木提", "黑蘑菇", "努爾古麗", "銀水路", "團結南路", "團結路", "CZ6841")),
+    ("克拉瑪依", ("克拉瑪依", "魔鬼城", "烏爾禾")),
+    ("賽里木湖", ("賽里木湖", "博樂", "果子溝")),
+    ("伊寧", ("伊寧", "六星街", "天鵝泉", "喀贊其")),
+    ("天山天池", ("天山天池", "阜康")),
+    ("曼谷", ("曼谷", "Bangkok", "BKK")),
+]
+
+DAY_DEFAULT_CITY = {
+    1: "烏魯木齊",
+    2: "阿勒泰",
+    3: "禾木",
+    4: "禾木",
+    5: "喀納斯",
+    6: "布爾津",
+}
+
+HIGH_PITFALL_KEYWORDS = (
+    "停業", "休市", "唔好排", "切勿", "禁行", "封路", "停運", "黑車",
+    "冇地鐵", "頭班 07:40", "頭班地鐵 07:44", "負評", "唔近市中心", "衛生不是很好",
+    "零油站", "暗冰", "唔使硬追", "機率極唔穩定", "唔建議", "偏貴",
+)
+
+CAUTION_PITFALL_KEYWORDS = (
+    "須實名預約", "提前 1–7 日", "博物館要預約", "連前一晚", "涉外資質", "外籍護照",
+    "邊防證", "同一張證件", "必確認全屋地暖", "部分房型有地暖", "防滑冰爪",
+    "電池跌得好快", "防凍關機", "3% 手續費", "易因天氣延誤", "起飛前 30 分鐘截止",
+    "請教練", "戴護具", "大風超凍", "早入住", "預鬆 3.5 小時",
+)
+
+
+def resolve_city(rec: dict, day_num: int) -> str:
+    priority_order = ("禾木", "喀納斯", "烏魯木齊", "阿勒泰", "布爾津", "克拉瑪依", "賽里木湖", "伊寧", "天山天池", "曼谷")
+    rule_map = dict(CITY_MATCH_RULES)
+
+    # 1. Explicit cross-city route: destination city (after →) takes priority
+    route_probe = " ".join(str(rec.get(k, "") or "") for k in ("name", "route", "region"))
+    if "→" in route_probe:
+        dest_part = route_probe.split("→")[-1]
+        for city in priority_order:
+            if any(k in dest_part for k in rule_map[city]):
+                return city
+
+    # 2. Venue-specific identifiers (name, title, address) take priority over day default region
+    specific_probe = " ".join(str(rec.get(k, "") or "") for k in ("name", "title", "address"))
+    for city in priority_order:
+        if any(k in specific_probe for k in rule_map[city]):
+            return city
+
+    region_probe = str(rec.get("region", "") or "")
+    for city in priority_order:
+        if any(k in region_probe for k in rule_map[city]):
+            return city
+
+    return DAY_DEFAULT_CITY.get(day_num, "其他")
+
+
+def classify_pitfall(rec: dict, category_key: str) -> tuple[bool, str | None, list[str]]:
+    title = str(rec.get("name") or rec.get("title") or rec.get("route") or "")
+    if "今日のコーデ" in title:
+        return False, None, []
+
+    # Exclude generic placeholder string `見避雷／貼士` from triggering keyword match
+    avoid_val = str(rec.get("avoid_pitfalls") or "")
+    if avoid_val == "見避雷／貼士":
+        avoid_val = ""
+    # For `中俄老碼頭風情街`, the pier itself is open — don't false-flag it for mentioning nearby night market
+    if "中俄老碼頭" in title:
+        return False, None, []
+
+    text = " ".join(
+        str(v or "")
+        for v in (
+            rec.get("name"),
+            rec.get("title"),
+            rec.get("category"),
+            rec.get("meal_type"),
+            rec.get("hours"),
+            rec.get("tips_or_pitfalls"),
+            avoid_val,
+            rec.get("detail"),
+        )
+    )
+
+    tags: list[str] = []
+    if any(k in text for k in ("停業", "休市", "唔好排", "2027-04-15")):
+        tags.append("冬季停業／休市")
+    if any(k in text for k in ("封路", "停運", "切勿 15:00", "零油站", "10:00–14:00", "20:00 前駛離", "暗冰", "易因天氣延誤", "預鬆 3.5 小時")):
+        tags.append("冬季交通／封路")
+    if any(k in text for k in ("冇地鐵", "黑車", "頭班", "連前一晚", "早入住", "30 分鐘截止")):
+        tags.append("紅眼／早班機")
+    if any(k in text for k in ("涉外", "外籍護照", "邊防證", "實名預約", "博物館要預約", "同一張證件")):
+        tags.append("證件／預約")
+    if any(k in text for k in ("負評", "偏貴", "衛生", "唔近市中心", "唔使硬追", "避雷參考")):
+        tags.append("踩雷／性價比")
+    if any(k in text for k in ("地暖", "冰爪", "電池", "防凍", "大風", "護具")):
+        tags.append("嚴寒／裝備")
+    if "3% 手續費" in text:
+        tags.append("支付手續費")
+
+    if "避雷" in title or any(k in text for k in HIGH_PITFALL_KEYWORDS):
+        return True, "high", tags or ["高危避雷"]
+    if any(k in text for k in CAUTION_PITFALL_KEYWORDS):
+        return True, "caution", tags or ["實戰提醒"]
+    return False, None, []
 
 
 def compute_verified_status(verified_date: str, fields: list[str]) -> str:
@@ -574,7 +698,7 @@ def extract_from_verbatim_day(day_data: dict) -> dict[str, list[dict]]:
             for tidx, tline in enumerate(tip_lines, start=1):
                 if not tline:
                     continue
-                head_m = re.match(r"^([^：:]{2,18})[：:]\s*(.+)$", tline)
+                head_m = re.match(r"^([^：]{2,22})：\s*(.+)$", tline) or re.match(r"^([^:]{2,22}):\s+(.+)$", tline)
                 cat_title = head_m.group(1) if head_m else f"實戰貼士 {tidx}"
                 facts = extract_facts_from_text(tline)
                 price_val = facts["price"] or "N/A（實戰／避雷貼士）"
@@ -608,7 +732,7 @@ def extract_from_verbatim_day(day_data: dict) -> dict[str, list[dict]]:
 def build_database(include_pilot: bool = False) -> dict:
     now_bkk = dt.datetime.now(BKK_TZ).strftime("%Y-%m-%d %H:%M")
     db: dict = {
-        "schema_version": "4.2.0",
+        "schema_version": "4.2.1",
         "architecture": "DANDAN_ARCHITECTURE_v4_FINAL_v4.2",
         "character_id": "dandan_01",
         "owner": "Chad",
@@ -618,12 +742,14 @@ def build_database(include_pilot: bool = False) -> dict:
             "verbatim_source_only": True,
             "excludes_pilot_demo": not include_pilot,
             "resolves_body_prices_without_hallucination": True,
-            "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..06）雙層解析摘要表＋正文實價結構化抽取，絕不修改原文，零試演繹殘留。",
+            "city_and_pitfall_indexed": True,
+            "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..06）雙層解析摘要表＋正文實價結構化抽取，附城市分類與避雷標記，絕不修改原文，零試演繹殘留。",
         },
         "source_coverage": {
             "included_grok_days": [],
             "excluded_pilot_days": [],
         },
+        "city_index": [],
         "stats": {},
         "destinations": [],
         "restaurants": [],
@@ -660,10 +786,31 @@ def build_database(include_pilot: bool = False) -> dict:
         for key in ("destinations", "restaurants", "hotels", "attractions", "packing_and_tips"):
             db[key].extend(extracted[key])
 
-    # Hard v4.2 schema assertions: all 5 mandatory fields present & zero unresolved `詳見正文`
+    # Enrich canonical city & pitfall metadata + enforce v4.2 hard schema assertions
     unresolved_placeholder = []
+    city_buckets: dict[str, dict] = {}
+    total_pitfalls = 0
+    high_pitfalls = 0
+
     for key in ("destinations", "restaurants", "hotels", "attractions", "packing_and_tips"):
         for rec in db[key]:
+            day_num = int(rec.get("source_day", 0))
+            city = resolve_city(rec, day_num)
+            is_pit, sev, ptags = classify_pitfall(rec, key)
+            rec["city"] = city
+            rec["is_pitfall"] = is_pit
+            rec["pitfall_severity"] = sev
+            rec["pitfall_tags"] = ptags
+
+            bucket = city_buckets.setdefault(city, {"city": city, "count": 0, "pitfall_count": 0, "days": set()})
+            bucket["count"] += 1
+            if is_pit:
+                bucket["pitfall_count"] += 1
+                total_pitfalls += 1
+                if sev == "high":
+                    high_pitfalls += 1
+            bucket["days"].add(day_num)
+
             for req_field in db["required_record_fields"]:
                 if req_field not in rec or not str(rec[req_field]).strip():
                     raise ValueError(f"Record {rec.get('id')} in {key} missing required field {req_field}")
@@ -672,6 +819,19 @@ def build_database(include_pilot: bool = False) -> dict:
 
     if unresolved_placeholder:
         raise ValueError(f"Unresolved '詳見正文' prices remain: {unresolved_placeholder}")
+
+    ordered_cities = [c for c in CITY_CANON_ORDER if c in city_buckets] + [
+        c for c in sorted(city_buckets.keys()) if c not in CITY_CANON_ORDER
+    ]
+    db["city_index"] = [
+        {
+            "city": c,
+            "count": city_buckets[c]["count"],
+            "pitfall_count": city_buckets[c]["pitfall_count"],
+            "days": sorted(city_buckets[c]["days"]),
+        }
+        for c in ordered_cities
+    ]
 
     db["stats"] = {
         "total_records": sum(
@@ -682,6 +842,9 @@ def build_database(include_pilot: bool = False) -> dict:
         "hotels": len(db["hotels"]),
         "attractions": len(db["attractions"]),
         "packing_and_tips": len(db["packing_and_tips"]),
+        "pitfalls": total_pitfalls,
+        "high_pitfalls": high_pitfalls,
+        "cities": len(db["city_index"]),
     }
     return db
 

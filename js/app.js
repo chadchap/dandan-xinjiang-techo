@@ -1899,6 +1899,40 @@
     if (dbRoot) dbRoot.style.display = isDb ? '' : 'none';
   }
 
+  function buildChecklistMarkdown(filteredItems, metaLabel) {
+    const lines = [
+      `# DanDan 新疆實戰行程＆避雷清單（${metaLabel}）`,
+      `- 匯出時間：${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+      `- 筆數：共 ${filteredItems.length} 筆（來源：Grok Bot 蛋蛋 Day 1–6 原汁原味歸檔）`,
+      ''
+    ];
+    const byCity = {};
+    filteredItems.forEach((item) => {
+      const c = item.rec.city || '其他';
+      if (!byCity[c]) byCity[c] = [];
+      byCity[c].push(item);
+    });
+    Object.keys(byCity).forEach((city) => {
+      lines.push(`## 📍 ${city}（${byCity[city].length} 筆）`);
+      byCity[city].forEach(({ group, rec }) => {
+        const title = rec.name || rec.title || rec.route || rec.id;
+        const sevPrefix = rec.is_pitfall
+          ? rec.pitfall_severity === 'high'
+            ? '【⚠️ 高危避雷】'
+            : '【⚡ 實戰提醒】'
+          : '';
+        const parts = [];
+        if (rec.price && rec.price !== '待補') parts.push(`價錢：${rec.price}`);
+        if (rec.hours && rec.hours !== '待補') parts.push(`時間：${rec.hours}`);
+        if (rec.address && rec.address !== '待補') parts.push(`地址：${rec.address}`);
+        if (rec.tips_or_pitfalls && rec.tips_or_pitfalls !== '待補') parts.push(`備註：${rec.tips_or_pitfalls}`);
+        lines.push(`- [ ] ${sevPrefix}[Day ${rec.source_day || rec.day} · ${group.badge}] **${title}**${parts.length ? ` — ${parts.join('｜')}` : ''}`);
+      });
+      lines.push('');
+    });
+    return lines.join('\n').trim() + '\n';
+  }
+
   function renderTravelDatabase() {
     const root = document.getElementById('travel-db-root');
     if (!root) return;
@@ -1908,17 +1942,11 @@
       return;
     }
 
-    const cats = [
-      { key: 'all', label: `全部 (${db.stats?.total_records || 0})` },
-      { key: 'destinations', label: `🗺️ 地區路線 (${db.stats?.destinations || 0})` },
-      { key: 'restaurants', label: `🍜 餐廳美食 (${db.stats?.restaurants || 0})` },
-      { key: 'hotels', label: `🏨 酒店住宿 (${db.stats?.hotels || 0})` },
-      { key: 'attractions', label: `🏔️ 景點貼士 (${db.stats?.attractions || 0})` },
-      { key: 'packing_and_tips', label: `🎒 穿搭避雷 (${db.stats?.packing_and_tips || 0})` }
-    ];
-
     const q = String(state.dbQuery || '').trim().toLowerCase();
     const activeCat = state.dbCategory || 'all';
+    const activeCity = state.dbCity || 'all';
+    const pitfallOnly = Boolean(state.dbPitfallOnly);
+    const pitfallHighOnly = Boolean(state.dbPitfallHighOnly);
     const includedDays = (db.source_coverage?.included_grok_days || []).map((d) => `Day ${d.day}`).join('、') || '暫無';
     const excludedPilots = (db.source_coverage?.excluded_pilot_days || []).map((d) => `Day ${d.day} 試演繹`).join('、');
 
@@ -1930,136 +1958,264 @@
       { cat: 'packing_and_tips', badge: '穿搭避雷', tone: 'mustard', items: db.packing_and_tips || [] }
     ];
 
-    const cards = [];
+    const cityList = (db.city_index || []).length
+      ? db.city_index
+      : (() => {
+          const counts = {};
+          recordSets.forEach((g) => {
+            g.items.forEach((r) => {
+              const c = r.city || '其他';
+              if (!counts[c]) counts[c] = { city: c, count: 0, pitfall_count: 0 };
+              counts[c].count += 1;
+              if (r.is_pitfall) counts[c].pitfall_count += 1;
+            });
+          });
+          return Object.values(counts);
+        })();
+
+    // Collect matching items across combinatorial filters
+    const filteredEntries = [];
     recordSets.forEach((group) => {
       if (activeCat !== 'all' && activeCat !== group.cat) return;
       group.items.forEach((rec) => {
+        if (activeCity !== 'all' && (rec.city || '其他') !== activeCity) return;
+        if (pitfallOnly && !rec.is_pitfall) return;
+        if (pitfallOnly && pitfallHighOnly && rec.pitfall_severity !== 'high') return;
         const hay = JSON.stringify(rec).toLowerCase();
         if (q && !hay.includes(q)) return;
-
-        let title = rec.name || rec.title || rec.route || rec.id;
-        let rows = [];
-        if (group.cat === 'destinations') {
-          rows = [
-            ['地區', rec.region],
-            ['路線', rec.route],
-            ['交通', rec.road_and_transport],
-            ['價錢', rec.price],
-            ['天氣', rec.weather],
-            ['避雷／貼士', rec.tips_or_pitfalls],
-            ['核實狀態', rec.verified_status]
-          ];
-        } else if (group.cat === 'restaurants') {
-          rows = [
-            ['餐別', `${rec.meal_type || ''} · ${rec.region || ''}`],
-            ['地址', rec.address],
-            ['電話', rec.phone],
-            ['招牌菜', rec.signature_dishes],
-            ['價錢', rec.price],
-            ['營業時間', rec.hours],
-            ['避雷／貼士', rec.tips_or_pitfalls],
-            ['核實狀態', rec.verified_status]
-          ];
-        } else if (group.cat === 'hotels') {
-          rows = [
-            ['地區', rec.region],
-            ['房型', rec.room_type],
-            ['價錢', rec.price],
-            ['暖氣設施', rec.heating_and_facilities],
-            ['避雷／貼士', rec.tips_or_pitfalls],
-            ['核實狀態', rec.verified_status]
-          ];
-        } else if (group.cat === 'attractions') {
-          rows = [
-            ['類別', `${rec.category || ''} · ${rec.region || ''}`],
-            ['地址', rec.address],
-            ['門票／價錢', rec.price || rec.ticket_price],
-            ['開放時間', rec.hours || rec.best_time],
-            ['交通', rec.transport],
-            ['避雷／貼士', rec.tips_or_pitfalls],
-            ['核實狀態', rec.verified_status]
-          ];
-        } else {
-          rows = [
-            ['分類', `${rec.category || ''} · ${rec.region || ''}`],
-            ['價錢', rec.price],
-            ['氣溫', rec.temp_range],
-            ['避雷／詳情', rec.tips_or_pitfalls || rec.detail],
-            ['核實狀態', rec.verified_status]
-          ];
-        }
-
-        const kvHtml = rows
-          .filter((r) => r[1] && String(r[1]).trim())
-          .map(
-            (r) => `
-            <div class="db-kv-row">
-              <span class="db-kv-k">${esc(r[0])}</span>
-              <span class="db-kv-v">${esc(r[1])}</span>
-            </div>`
-          )
-          .join('');
-
-        const mapsBtn =
-          rec.maps_url && rec.maps_url.startsWith('http')
-            ? `<a class="btn btn--sm" href="${esc(rec.maps_url)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`
-            : '';
-        const srcDay = rec.source_day || rec.day;
-
-        cards.push(`
-          <article class="db-record-card">
-            <div class="db-record-head">
-              <span class="diary-badge diary-badge--${group.tone}">${esc(group.badge)}</span>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="status-badge status-badge--mist">${esc(rec.day_label || `Day ${srcDay}`)} · ${esc(rec.date || '')}</span>
-                ${mapsBtn}
-                <button type="button" class="btn btn--sm" data-db-jump-day="${srcDay}">睇原文 Day ${srcDay}</button>
-              </div>
-            </div>
-            <h3 class="db-record-title">${esc(title)}</h3>
-            <div class="db-kv-list">${kvHtml}</div>
-          </article>
-        `);
+        filteredEntries.push({ group, rec });
       });
     });
+
+    // When pitfall mode is ON, sort high-severity pitfalls first
+    if (pitfallOnly) {
+      filteredEntries.sort((a, b) => {
+        const ra = a.rec.pitfall_severity === 'high' ? 0 : 1;
+        const rb = b.rec.pitfall_severity === 'high' ? 0 : 1;
+        if (ra !== rb) return ra - rb;
+        return (a.rec.source_day || 0) - (b.rec.source_day || 0);
+      });
+    }
+
+    const cats = [
+      { key: 'all', label: `全部 (${db.stats?.total_records || 0})` },
+      { key: 'destinations', label: `🗺️ 地區路線 (${db.stats?.destinations || 0})` },
+      { key: 'restaurants', label: `🍜 餐廳美食 (${db.stats?.restaurants || 0})` },
+      { key: 'hotels', label: `🏨 酒店住宿 (${db.stats?.hotels || 0})` },
+      { key: 'attractions', label: `🏔️ 景點實景 (${db.stats?.attractions || 0})` },
+      { key: 'packing_and_tips', label: `🎒 穿搭貼士 (${db.stats?.packing_and_tips || 0})` }
+    ];
+
+    const isFiltered = activeCat !== 'all' || activeCity !== 'all' || pitfallOnly || Boolean(q);
+    const activeFilterBits = [];
+    if (activeCity !== 'all') activeFilterBits.push(`城市：${activeCity}`);
+    if (pitfallOnly) activeFilterBits.push(pitfallHighOnly ? '高危避雷專用' : '全部避雷專用');
+    if (activeCat !== 'all') {
+      const foundCat = cats.find((c) => c.key === activeCat);
+      if (foundCat) activeFilterBits.push(foundCat.label.replace(/\s*\(\d+\)$/, ''));
+    }
+    if (q) activeFilterBits.push(`關鍵字「${state.dbQuery}」`);
+    const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' ＋ ') : '全部 Day 1–6';
+
+    const cards = filteredEntries.map(({ group, rec }) => {
+      const title = rec.name || rec.title || rec.route || rec.id;
+      let rows = [];
+      if (group.cat === 'destinations') {
+        rows = [
+          ['地區', rec.region],
+          ['路線', rec.route],
+          ['交通', rec.road_and_transport],
+          ['價錢', rec.price],
+          ['天氣', rec.weather],
+          ['避雷／貼士', rec.tips_or_pitfalls],
+          ['核實狀態', rec.verified_status]
+        ];
+      } else if (group.cat === 'restaurants') {
+        rows = [
+          ['餐別', `${rec.meal_type || ''} · ${rec.region || ''}`],
+          ['地址', rec.address],
+          ['電話', rec.phone],
+          ['招牌菜', rec.signature_dishes],
+          ['價錢', rec.price],
+          ['營業時間', rec.hours],
+          ['避雷／貼士', rec.tips_or_pitfalls],
+          ['核實狀態', rec.verified_status]
+        ];
+      } else if (group.cat === 'hotels') {
+        rows = [
+          ['地區', rec.region],
+          ['房型', rec.room_type],
+          ['價錢', rec.price],
+          ['暖氣設施', rec.heating_and_facilities],
+          ['避雷／貼士', rec.tips_or_pitfalls],
+          ['核實狀態', rec.verified_status]
+        ];
+      } else if (group.cat === 'attractions') {
+        rows = [
+          ['類別', `${rec.category || ''} · ${rec.region || ''}`],
+          ['地址', rec.address],
+          ['門票／價錢', rec.price || rec.ticket_price],
+          ['開放時間', rec.hours || rec.best_time],
+          ['交通', rec.transport],
+          ['避雷／貼士', rec.tips_or_pitfalls],
+          ['核實狀態', rec.verified_status]
+        ];
+      } else {
+        rows = [
+          ['分類', `${rec.category || ''} · ${rec.region || ''}`],
+          ['價錢', rec.price],
+          ['氣溫', rec.temp_range],
+          ['避雷／詳情', rec.tips_or_pitfalls || rec.detail],
+          ['核實狀態', rec.verified_status]
+        ];
+      }
+
+      const kvHtml = rows
+        .filter((r) => r[1] && String(r[1]).trim())
+        .map(
+          (r) => `
+          <div class="db-kv-row">
+            <span class="db-kv-k">${esc(r[0])}</span>
+            <span class="db-kv-v">${esc(r[1])}</span>
+          </div>`
+        )
+        .join('');
+
+      const mapsBtn =
+        rec.maps_url && rec.maps_url.startsWith('http')
+          ? `<a class="btn btn--sm" href="${esc(rec.maps_url)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`
+          : '';
+      const srcDay = rec.source_day || rec.day;
+      const cardExtraCls = rec.is_pitfall
+        ? rec.pitfall_severity === 'high'
+          ? 'db-record-card--pitfall-high'
+          : 'db-record-card--pitfall-caution'
+        : '';
+
+      const pitfallTagsHtml = rec.is_pitfall
+        ? `<div class="db-pitfall-tags">
+             <span class="db-pitfall-tag ${rec.pitfall_severity === 'high' ? '' : 'db-pitfall-tag--caution'}">
+               ${rec.pitfall_severity === 'high' ? '⚠️ 高危避雷' : '⚡ 實戰提醒'}
+             </span>
+             ${(rec.pitfall_tags || [])
+               .map(
+                 (pt) =>
+                   `<span class="db-pitfall-tag ${rec.pitfall_severity === 'high' ? '' : 'db-pitfall-tag--caution'}">${esc(pt)}</span>`
+               )
+               .join('')}
+           </div>`
+        : '';
+
+      return `
+        <article class="db-record-card ${cardExtraCls}">
+          <div class="db-record-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="diary-badge diary-badge--${group.tone}">${esc(group.badge)}</span>
+              ${rec.city ? `<span class="status-badge status-badge--moss">📍 ${esc(rec.city)}</span>` : ''}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="status-badge status-badge--mist">${esc(rec.day_label || `Day ${srcDay}`)} · ${esc(rec.date || '')}</span>
+              ${mapsBtn}
+              <button type="button" class="btn btn--sm" data-db-jump-day="${srcDay}">睇原文 Day ${srcDay}</button>
+            </div>
+          </div>
+          <h3 class="db-record-title">${esc(title)}</h3>
+          ${pitfallTagsHtml}
+          <div class="db-kv-list">${kvHtml}</div>
+        </article>
+      `;
+    });
+
+    const totalPitfalls = db.stats?.pitfalls || 0;
+    const highPitfalls = db.stats?.high_pitfalls || 0;
 
     root.innerHTML = `
       <div class="washi-tape-row">
         <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
-        <span class="date-sync-pill">v4.2 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
+        <span class="date-sync-pill">v4.2.1 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
         <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
       </div>
 
-      <div class="section-eyebrow">PERSONAL TRAVEL DATABASE · CHAD'S VERIFIED ARCHIVE</div>
+      <div class="section-eyebrow">PERSONAL TRAVEL DATABASE · CITY &amp; PITFALL INDEXED</div>
       <h2 class="section-title">
         <span>Chad 個人旅遊 Database</span>
         <span class="status-badge status-badge--moss">純真實原稿（已收錄 ${esc(includedDays)}）</span>
       </h2>
 
       <div class="disclaimer-box">
-        本資料庫由 <strong>Grok Bot 蛋蛋</strong>不可篡改歸檔原稿自動結構化抽取（<code>data/travel-database.json</code>），可直接接駁個人旅遊 App。
-        ${excludedPilots ? `已自動排除試驗版（${esc(excludedPilots)}）以防污染真實旅遊數據。` : ''}
+        本資料庫由 <strong>Grok Bot 蛋蛋</strong>不可篡改歸檔原稿自動抽取（<code>data/travel-database.json</code>），已建立 <strong>${cityList.length} 個城市索引</strong>＋<strong>${totalPitfalls} 項實戰避雷標記</strong>（含 ${highPitfalls} 項硬性停業／封路高危避雷），篩選後可一鍵複製或匯出成真實行程清單。
+        ${excludedPilots ? `已自動排除試驗版（${esc(excludedPilots)}）。` : ''}
       </div>
 
       <div class="db-toolbar">
-        <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋地區、餐廳、招牌菜、酒店、價錢、貼士（例：拌麵、地暖、原行網）…" />
-        <a class="btn btn--sm" href="./data/travel-database.json" target="_blank" rel="noopener noreferrer">開啟 JSON API</a>
-        <button type="button" class="btn btn--sm btn--primary" id="btn-export-travel-db">匯出 JSON</button>
+        <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋城市、餐廳、招牌菜、價錢、避雷（例：狗魚、五彩灘、阿禾公路）…" />
+        <a class="btn btn--sm" href="./data/travel-database.json" target="_blank" rel="noopener noreferrer">JSON API</a>
+        <button type="button" class="btn btn--sm" id="btn-copy-checklist-md">📋 複製清單 (MD)</button>
+        <button type="button" class="btn btn--sm" id="btn-export-checklist-md">⬇️ 匯出清單 (.md)</button>
+        <button type="button" class="btn btn--sm btn--primary" id="btn-export-travel-db">${isFiltered ? `匯出篩選 JSON (${filteredEntries.length})` : '匯出全部 JSON'}</button>
       </div>
 
-      <div class="db-filter-row" role="group" aria-label="資料庫分類篩選">
-        ${cats
-          .map(
-            (c) => `
-            <button type="button" class="db-filter-pill ${activeCat === c.key ? 'is-active' : ''}" data-db-cat="${c.key}">
-              ${esc(c.label)}
-            </button>`
-          )
-          .join('')}
+      <!-- City Quick-Filter Bar -->
+      <div class="db-filter-group">
+        <div class="db-filter-group-label">
+          <span>🏙️ 按城市快速篩選（可疊加「避雷專用」與分類）</span>
+          ${isFiltered ? `<button type="button" class="btn btn--sm" id="btn-reset-db-filters">清除所有篩選</button>` : ''}
+        </div>
+        <div class="db-filter-row" role="group" aria-label="按城市快速篩選" style="margin-bottom:4px;">
+          <button type="button" class="db-city-pill ${activeCity === 'all' ? 'is-active' : ''}" data-db-city="all">
+            全部城市 (${pitfallOnly ? totalPitfalls : db.stats?.total_records || 0})
+          </button>
+          ${cityList
+            .map(
+              (c) => `
+              <button type="button" class="db-city-pill ${activeCity === c.city ? 'is-active' : ''}" data-db-city="${esc(c.city)}">
+                📍 ${esc(c.city)} (${pitfallOnly ? c.pitfall_count : c.count})
+              </button>`
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <!-- Dedicated Pitfall Mode + Category Filters -->
+      <div class="db-filter-group">
+        <div class="db-filter-group-label">
+          <span>🗂️ 分類與避雷開關</span>
+        </div>
+        <div class="db-filter-row" role="group" aria-label="資料庫分類與避雷篩選">
+          <button type="button"
+                  class="db-pitfall-pill ${pitfallOnly ? 'is-active' : ''}"
+                  id="btn-toggle-pitfall"
+                  aria-pressed="${pitfallOnly}">
+            ⚠️ 避雷專用 (${totalPitfalls})
+          </button>
+          ${
+            pitfallOnly
+              ? `<button type="button"
+                         class="db-pitfall-subpill ${pitfallHighOnly ? 'is-active' : ''}"
+                         id="btn-toggle-pitfall-high"
+                         aria-pressed="${pitfallHighOnly}">
+                   🔥 只睇硬性高危 (${highPitfalls})
+                 </button>`
+              : ''
+          }
+          ${cats
+            .map(
+              (c) => `
+              <button type="button" class="db-filter-pill ${activeCat === c.key ? 'is-active' : ''}" data-db-cat="${c.key}">
+                ${esc(c.label)}
+              </button>`
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="db-active-summary" id="db-active-summary">
+        <span>現正顯示：<strong>${esc(filterSummaryLabel)}</strong> — 共 <strong>${filteredEntries.length}</strong> 筆紀錄</span>
+        <span style="font-size:0.73rem;color:var(--ink-muted);">點「📋 複製清單」即可直接貼去 Notes / WhatsApp / LINE</span>
       </div>
 
       <div class="db-card-grid">
-        ${cards.length ? cards.join('') : '<div class="awaiting-drop-card">未找到符合關鍵字嘅旅遊紀錄，試下清空搜尋詞或切換「全部」分類。</div>'}
+        ${cards.length ? cards.join('') : '<div class="awaiting-drop-card">未找到符合目前篩選條件嘅紀錄，試下切換城市、關閉避雷開關或清空搜尋詞。</div>'}
       </div>
     `;
 
@@ -2076,12 +2232,48 @@
       });
     }
 
+    root.querySelectorAll('[data-db-city]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.dbCity = btn.dataset.dbCity;
+        renderTravelDatabase();
+      });
+    });
+
     root.querySelectorAll('[data-db-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.dbCategory = btn.dataset.dbCat;
         renderTravelDatabase();
       });
     });
+
+    const pitBtn = document.getElementById('btn-toggle-pitfall');
+    if (pitBtn) {
+      pitBtn.addEventListener('click', () => {
+        state.dbPitfallOnly = !state.dbPitfallOnly;
+        if (!state.dbPitfallOnly) state.dbPitfallHighOnly = false;
+        renderTravelDatabase();
+      });
+    }
+
+    const pitHighBtn = document.getElementById('btn-toggle-pitfall-high');
+    if (pitHighBtn) {
+      pitHighBtn.addEventListener('click', () => {
+        state.dbPitfallHighOnly = !state.dbPitfallHighOnly;
+        renderTravelDatabase();
+      });
+    }
+
+    const resetFilterBtn = document.getElementById('btn-reset-db-filters');
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        state.dbCity = 'all';
+        state.dbCategory = 'all';
+        state.dbPitfallOnly = false;
+        state.dbPitfallHighOnly = false;
+        state.dbQuery = '';
+        renderTravelDatabase();
+      });
+    }
 
     root.querySelectorAll('[data-db-jump-day]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -2093,19 +2285,61 @@
       });
     });
 
-    const expBtn = document.getElementById('btn-export-travel-db');
-    if (expBtn) {
-      expBtn.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8' });
+    const copyMdBtn = document.getElementById('btn-copy-checklist-md');
+    if (copyMdBtn) {
+      copyMdBtn.addEventListener('click', () => {
+        const md = buildChecklistMarkdown(filteredEntries, filterSummaryLabel);
+        copyText(md, `已複製「${filterSummaryLabel}」實戰清單（${filteredEntries.length} 筆）`);
+      });
+    }
+
+    const expMdBtn = document.getElementById('btn-export-checklist-md');
+    if (expMdBtn) {
+      expMdBtn.addEventListener('click', () => {
+        const md = buildChecklistMarkdown(filteredEntries, filterSummaryLabel);
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
+        const slug = activeCity !== 'all' ? activeCity : pitfallOnly ? 'pitfalls' : 'all';
         a.href = url;
-        a.download = 'dandan_travel_database.json';
+        a.download = `dandan_xinjiang_checklist_${slug}.md`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('已匯出 dandan_travel_database.json');
+        showToast(`已匯出 dandan_xinjiang_checklist_${slug}.md（${filteredEntries.length} 筆）`);
+      });
+    }
+
+    const expBtn = document.getElementById('btn-export-travel-db');
+    if (expBtn) {
+      expBtn.addEventListener('click', () => {
+        const payload = isFiltered
+          ? {
+              schema_version: db.schema_version,
+              exported_at: new Date().toISOString(),
+              active_filters: {
+                city: activeCity,
+                category: activeCat,
+                pitfall_only: pitfallOnly,
+                pitfall_high_only: pitfallHighOnly,
+                query: state.dbQuery || ''
+              },
+              total_matched: filteredEntries.length,
+              records: filteredEntries.map((x) => ({ _category: x.group.cat, ...x.rec }))
+            }
+          : db;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const slug = isFiltered ? 'filtered' : 'full';
+        a.href = url;
+        a.download = `dandan_travel_database_${slug}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已匯出 dandan_travel_database_${slug}.json（${isFiltered ? filteredEntries.length : db.stats?.total_records || 0} 筆）`);
       });
     }
   }
@@ -2140,12 +2374,22 @@
       state.growthLog = growthLog;
       state.travelDb = travelDb;
       state.dbCategory = 'all';
+      state.dbCity = 'all';
+      state.dbPitfallOnly = false;
+      state.dbPitfallHighOnly = false;
       state.dbQuery = '';
       state.engine = new window.DanDanEngine.CharacterEvolutionEngine(charData);
       state.selectedMilestoneAge = state.engine.getLivingAge().appearanceAge;
 
       const params = new URLSearchParams(window.location.search);
       state.viewMode = params.get('view') === 'travel-db' ? 'travel-db' : 'diary';
+      if (params.get('city')) state.dbCity = params.get('city');
+      if (params.get('pitfall') === '1' || params.get('pitfall') === 'true') state.dbPitfallOnly = true;
+      if (params.get('pitfall') === 'high') {
+        state.dbPitfallOnly = true;
+        state.dbPitfallHighOnly = true;
+      }
+
       const requestedDay = Number(params.get('day')) || daysIndex.default_day;
       await loadDayData(requestedDay);
       state.diffAfterId = state.engine.getCurrentRevision().revision_id;
@@ -2164,6 +2408,8 @@
         get travelDb() { return state.travelDb; },
         get currentDay() { return state.currentDayNum; },
         get viewMode() { return state.viewMode; },
+        get dbCity() { return state.dbCity; },
+        get dbPitfallOnly() { return state.dbPitfallOnly; },
         loadDayData,
         renderAll
       };

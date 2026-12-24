@@ -1,9 +1,9 @@
 {
-  "schema_version": "4.2.0",
+  "schema_version": "4.2.1",
   "architecture": "DANDAN_ARCHITECTURE_v4_FINAL_v4.2",
   "character_id": "dandan_01",
   "owner": "Chad",
-  "generated_at_bkk": "2026-12-24 18:00",
+  "generated_at_bkk": "2026-12-24 21:07",
   "required_record_fields": [
     "source_day",
     "date",
@@ -15,7 +15,8 @@
     "verbatim_source_only": true,
     "excludes_pilot_demo": true,
     "resolves_body_prices_without_hallucination": true,
-    "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..06）雙層解析摘要表＋正文實價結構化抽取，絕不修改原文，零試演繹殘留。"
+    "city_and_pitfall_indexed": true,
+    "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..06）雙層解析摘要表＋正文實價結構化抽取，附城市分類與避雷標記，絕不修改原文，零試演繹殘留。"
   },
   "source_coverage": {
     "included_grok_days": [
@@ -82,13 +83,63 @@
     ],
     "excluded_pilot_days": []
   },
+  "city_index": [
+    {
+      "city": "烏魯木齊",
+      "count": 16,
+      "pitfall_count": 8,
+      "days": [
+        1
+      ]
+    },
+    {
+      "city": "阿勒泰",
+      "count": 16,
+      "pitfall_count": 5,
+      "days": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "city": "禾木",
+      "count": 22,
+      "pitfall_count": 6,
+      "days": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "city": "喀納斯",
+      "count": 12,
+      "pitfall_count": 3,
+      "days": [
+        5,
+        6
+      ]
+    },
+    {
+      "city": "布爾津",
+      "count": 12,
+      "pitfall_count": 6,
+      "days": [
+        6
+      ]
+    }
+  ],
   "stats": {
     "total_records": 78,
     "destinations": 6,
     "restaurants": 21,
     "hotels": 6,
     "attractions": 13,
-    "packing_and_tips": 32
+    "packing_and_tips": 32,
+    "pitfalls": 28,
+    "high_pitfalls": 13,
+    "cities": 5
   },
   "destinations": [
     {
@@ -105,7 +156,13 @@
       "tips_or_pitfalls": "凌晨 03:45 落地無地鐵，排航站樓一樓正規的士站勿坐黑車；紅眼機必連前一晚訂房。",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "紅眼／早班機"
+      ]
     },
     {
       "id": "dest_day02",
@@ -121,7 +178,11 @@
       "tips_or_pitfalls": "冬季早班機留足雪天值機時間",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "dest_day03",
@@ -137,7 +198,13 @@
       "tips_or_pitfalls": "冬季山路必須雪地胎，出發前查交管封路",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     },
     {
       "id": "dest_day04",
@@ -153,7 +220,11 @@
       "tips_or_pitfalls": "老村／橋頭／新村均有免費循環擺渡車直達雪場，雪板雪鞋頭盔可於東區租借。",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "dest_day05",
@@ -169,7 +240,13 @@
       "tips_or_pitfalls": "冬季景區區間車停運；出發前查原行網與交管",
       "verified_status": "estimated (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     },
     {
       "id": "dest_day06",
@@ -185,7 +262,13 @@
       "tips_or_pitfalls": "冬季區間車停運，必須四驅＋雪地胎；車程約 130km/2.5–3h（新浪）或 160km/3–3.5h（汽車之家 AI）",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "阿勒泰",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     }
   ],
   "restaurants": [
@@ -208,7 +291,11 @@
       "tips_or_pitfalls": "羊肉抓飯配涼拌菜；全程無酒精",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d1_4",
@@ -229,7 +316,11 @@
       "tips_or_pitfalls": "具體舖名待補；熱辣辣食最香",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d1_extra_1",
@@ -250,7 +341,11 @@
       "tips_or_pitfalls": "烤包子王](https://www.google.com/maps/search/?api=1&query=%E7%83%A4%E5%8C%85%E5%AD%90%E7%8E%8B+%E8%BF%8E%E5%AE%BE%E8%B7%AF497%E5%8F%B7+%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90)：新市區迎賓路 497 號（高德）；人均 22 元（攜程用戶反饋，2020 年資料，可能已升）；營業時間待補；近期食評未見；喺新市區近機場方向，唔近大巴扎",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d1_extra_2",
@@ -271,7 +366,11 @@
       "tips_or_pitfalls": "來甫歌舞宴（騰飛大廈店）](https://www.google.com/maps/search/?api=1&query=%E6%9D%A5%E7%94%AB%E6%AD%8C%E8%88%9E%E5%AE%B4+%E8%A5%BF%E8%99%B9%E4%B8%9C%E8%B7%AF456%E5%8F%B7+%E8%85%BE%E9%A3%9E%E5%A4%A7%E5%8E%A6)，西虹東路 456 號騰飛大廈 4 樓，12:30–23:30（Trip.com）；人均、表演時間待補；近期食評未見 → 可以考慮。",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d1_extra_3",
@@ -292,7 +391,13 @@
       "tips_or_pitfalls": "和闐玫瑰抓飯（總店）](https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E9%98%97%E7%8E%AB%E7%91%B0%E6%8A%93%E9%A5%AD%E6%80%BB%E5%BA%97+%E6%B3%B0%E5%B1%B1%E8%A1%978%E5%8F%B7)：頭屯河區（經開區）泰山街 8 號——唔近市中心；Trip.com 有負評話「網紅店、環境一般、價錢貴」（2025-05）；價錢同時間待補（呢間係唔係真係平過開帝銳都待補",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "踩雷／性價比"
+      ]
     },
     {
       "id": "rest_d2_2",
@@ -313,7 +418,11 @@
       "tips_or_pitfalls": "鹹奶茶配包爾薩克；近期食評待補",
       "verified_status": "partial_tbd (checked 2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d2_3",
@@ -334,7 +443,11 @@
       "tips_or_pitfalls": "本地抓飯；全程無酒精",
       "verified_status": "partial_tbd (checked 2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d2_5",
@@ -355,7 +468,11 @@
       "tips_or_pitfalls": "熱食簡餐",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d3_prose_1",
@@ -376,7 +493,11 @@
       "tips_or_pitfalls": "- 08:30 早餐｜努爾古麗奶茶（阿勒泰市銀水路 15-8 號；07:00–15:00；人均約 30 元〔2026 第三方攻略估算〕；Google Maps）：招牌鹹奶茶配現炸包爾薩克、奶皮子、杏子醬；近期食評未見。順手打包包爾薩克同裝滿保溫杯熱奶茶上車。",
       "verified_status": "estimated (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d3_prose_2",
@@ -397,7 +518,11 @@
       "tips_or_pitfalls": "- 18:45 晚餐｜桃源風味餐廳（禾木橋店）（禾木村美食街近禾木橋盡頭；電話 18199068886；人均約 84–105 元〔2025–2026 估算〕；營業時間待補；Google Maps）：招牌牛肉／羊肉土火鍋小份約 330 元（啱 2–3 人），蛋蛋獨旅改叫熱羊肉湯＋烤包子（參考價 32 元／4 個）＋涼拌蘿蔔絲；近期食評未見。",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d4_prose_1",
@@ -418,7 +543,11 @@
       "tips_or_pitfalls": "- 13:00 午餐：吉克普林東區服務大廳餐飲廣場（拌麵＋烤包子＋熱飲；人均約 60 元估算，旅荐網 2026-06-15／去哪兒；單品價與具體檔口時間待補；近期食評未見）",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d4_prose_2",
@@ -439,7 +568,11 @@
       "tips_or_pitfalls": "- 15:00 下午茶：禾木百年老屋（換返日常冬裝返村；每日 14:00–16:00 馬蹄樂隊圖瓦音樂表演，非住店約 120 元／位含熱鹹奶茶及茶點，住店免費；具體門牌待補；近期食評未見）",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d4_prose_3",
@@ -460,7 +593,11 @@
       "tips_or_pitfalls": "- 18:30 晚餐（最推介）：繁花里餐廳（禾木東哈拉 79 號，電話 +86-159-0906-7898；約 09:30–23:59，冬季建議去前致電確認；人均約 87 元，攜程 2026；點本地特色銅鍋土火鍋小份／清燉羊肉＋烤羊肉串；近期食評未見；後備：雲端漫居餐廳，禾木村 195 號，人均約 82 元）",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d4_extra_4",
@@ -481,7 +618,11 @@
       "tips_or_pitfalls": "雲端漫居餐廳，禾木村 195 號，人均約 82 元）",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d5_3",
@@ -502,7 +643,11 @@
       "tips_or_pitfalls": "過油肉拌麵＋熱茶；近期食評未見",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d5_4",
@@ -523,7 +668,11 @@
       "tips_or_pitfalls": "具體舖名待補；鹹奶茶配包爾薩克",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d5_5",
@@ -544,7 +693,11 @@
       "tips_or_pitfalls": "熱燉羊肉鍋；電話 +8618997784237；全程無酒精",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d5_extra_1",
@@ -565,7 +718,11 @@
       "tips_or_pitfalls": "泰加餐廳（喀納斯）：大眾點評 2026 必吃榜收錄；地址、冬季營業、價錢待補，近期食評未見。",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d6_4",
@@ -586,7 +743,11 @@
       "tips_or_pitfalls": "招牌爆炒狗魚、特色熬魚；近期食評未見；全程無酒精",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d6_5",
@@ -607,7 +768,11 @@
       "tips_or_pitfalls": "必試清蒸狗魚、紅燒狗魚；近期食評未見；全程無酒精",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "rest_d6_6",
@@ -628,7 +793,11 @@
       "tips_or_pitfalls": "具體舖名待補",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     }
   ],
   "hotels": [
@@ -646,7 +815,14 @@
       "tips_or_pitfalls": "凌晨 03:45 落機須預早溝通早入住／過夜房",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "紅眼／早班機",
+        "證件／預約"
+      ]
     },
     {
       "id": "hotel_d2_7",
@@ -662,7 +838,11 @@
       "tips_or_pitfalls": "具體酒店名待補",
       "verified_status": "partial_tbd (checked 2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "hotel_d3_4",
@@ -678,7 +858,11 @@
       "tips_or_pitfalls": "冬季必揀地暖＋獨立衛浴，具體民宿名待補",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "hotel_d4_3",
@@ -694,7 +878,11 @@
       "tips_or_pitfalls": "具體民宿名待補",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "hotel_d5_6",
@@ -710,7 +898,11 @@
       "tips_or_pitfalls": "具體民宿名待補",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "hotel_d6_7",
@@ -726,7 +918,13 @@
       "tips_or_pitfalls": "外籍護照須預訂具涉外資質酒店；具體酒店名待補",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "證件／預約"
+      ]
     }
   ],
   "attractions": [
@@ -749,7 +947,11 @@
       "tips_or_pitfalls": "必睇樓蘭美女，預留 2 小時",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d1_3",
@@ -770,7 +972,11 @@
       "tips_or_pitfalls": "冬季風大注意保暖",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d2_4",
@@ -791,7 +997,11 @@
       "tips_or_pitfalls": "山頂風大超凍，備暖包同防風帽",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d2_6",
@@ -812,7 +1022,11 @@
       "tips_or_pitfalls": "元宵節限定氣氛",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d3_2",
@@ -833,7 +1047,11 @@
       "tips_or_pitfalls": "涵蓋禾木、喀納斯、白哈巴冬季入園",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d3_extra_1",
@@ -853,7 +1071,13 @@
       "tips_or_pitfalls": "哈登觀景台：沿木棧道步行約 25–40 分鐘（冬季結冰必著防滑冰爪；亦可以坐馬拉爬犁約 150–160 元／人）。冬季日落約 17:00–18:00，景區 18:00 後可能禁行。17:35 腳架自拍背影睇粉金藍調日落，17:50 趁有燈光落山。",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "嚴寒／裝備"
+      ]
     },
     {
       "id": "attr_d4_1",
@@ -874,7 +1098,13 @@
       "tips_or_pitfalls": "新手請教練＋戴護具；留意日照與體力",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "嚴寒／裝備"
+      ]
     },
     {
       "id": "attr_d4_extra_1",
@@ -894,7 +1124,11 @@
       "tips_or_pitfalls": "雲霄峰 2,848 m 觀光纜車＋山頂懸崖餐廳：唔滑雪都可以喺東區服務大廳買觀光纜車往返票（約 188–198 元／人，去哪兒／天山網 2024–2026 參考，26–27 季待補；餐飲價待補）直上山頂睇群峰兼食烤肉、烤包子、飲咖啡。",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d5_2",
@@ -915,7 +1149,13 @@
       "tips_or_pitfalls": "冬天零下十幾廿度注意手機防凍關機",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "嚴寒／裝備"
+      ]
     },
     {
       "id": "attr_d5_extra_1",
@@ -935,7 +1175,11 @@
       "tips_or_pitfalls": "圖瓦家訪體驗：參考人均 100–150 元（新浪 2026-12），文化體驗為主；蛋蛋唔飲酒，奶酒留返俾 Chad & Nicha 試。",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d6_1",
@@ -956,7 +1200,11 @@
       "tips_or_pitfalls": "冬天清靜好影；附近河堤夜市 2 月多數休市",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "attr_d6_2",
@@ -977,7 +1225,13 @@
       "tips_or_pitfalls": "2 月唔好排，冬季停業",
       "verified_status": "partial_tbd (checked 2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季停業／休市"
+      ]
     },
     {
       "id": "attr_d6_extra_1",
@@ -997,7 +1251,13 @@
       "tips_or_pitfalls": "布爾津河堤夜市 2 月多數休市，唔使專登夜晚去吹冷風，想食烤狗魚（街邊／館子參考約 ¥60–80／條，新浪 2026-12-07）直接去縣城有暖氣嘅實體冷水魚館就最穩陣！ - Maps：https://www.google.com/maps/search/?api=1&query=%E5%B8%83%E7%88%BE%E6%B4%A5%20%E4%B8%AD%E4%BF%84%E8%80%81%E7%A2%BC%E9%A0%AD%E9%A2%A8%E6%83%85%E8%A1%97",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季停業／休市"
+      ]
     }
   ],
   "packing_and_tips": [
@@ -1016,7 +1276,11 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d1_chad_1",
@@ -1025,15 +1289,21 @@
       "date": "2027-02-19",
       "day_label": "Day 1 · 2/19",
       "region": "新疆・烏魯木齊",
-      "category": "凌晨 03",
-      "title": "Day 1 · 凌晨 03",
+      "category": "凌晨 03:45 到冇地鐵",
+      "title": "Day 1 · 凌晨 03:45 到冇地鐵",
       "price": "2–7 元",
       "detail": "凌晨 03:45 到冇地鐵：1 號線 07:40 先有頭班（國際機場→三屯碑，尾班 23:30）；二道橋往機場 07:44–23:34。票價 2–7 元（metroman 2026-11-14）。凌晨只可以排正規的士（航站樓一樓）。",
       "tips_or_pitfalls": "凌晨 03:45 到冇地鐵：1 號線 07:40 先有頭班（國際機場→三屯碑，尾班 23:30）；二道橋往機場 07:44–23:34。票價 2–7 元（metroman 2026-11-14）。凌晨只可以排正規的士（航站樓一樓）。",
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "紅眼／早班機"
+      ]
     },
     {
       "id": "tip_d1_chad_2",
@@ -1050,7 +1320,13 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "紅眼／早班機"
+      ]
     },
     {
       "id": "tip_d1_chad_3",
@@ -1067,7 +1343,13 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "證件／預約"
+      ]
     },
     {
       "id": "tip_d1_chad_4",
@@ -1084,7 +1366,13 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "支付手續費"
+      ]
     },
     {
       "id": "tip_d1_chad_5",
@@ -1101,7 +1389,13 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "verified (2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "嚴寒／裝備"
+      ]
     },
     {
       "id": "tip_d1_chad_6",
@@ -1118,7 +1412,11 @@
       "temp_range": "2 月平均高 -4.3°C／低 -12.3°C（field report 氣候平均）；當日實際天氣待補，寒流可以更凍",
       "verified_status": "partial_tbd (checked 2026-12-11)",
       "verified_date": "2026-12-11",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=1",
+      "city": "烏魯木齊",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d2_outfit",
@@ -1135,7 +1433,11 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d2_chad_1",
@@ -1152,7 +1454,13 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "紅眼／早班機"
+      ]
     },
     {
       "id": "tip_d2_chad_2",
@@ -1169,7 +1477,13 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     },
     {
       "id": "tip_d2_chad_3",
@@ -1186,7 +1500,13 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "partial_tbd (checked 2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "證件／預約"
+      ]
     },
     {
       "id": "tip_d2_chad_4",
@@ -1203,7 +1523,13 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "支付手續費"
+      ]
     },
     {
       "id": "tip_d2_chad_5",
@@ -1220,7 +1546,11 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d2_chad_6",
@@ -1237,7 +1567,11 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "阿勒泰",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d2_chad_7",
@@ -1254,7 +1588,11 @@
       "temp_range": "阿勒泰 2 月平均高 -5.7°C／低 -17.8°C（field report 氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-17)",
       "verified_date": "2026-12-17",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=2",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d3_outfit",
@@ -1271,7 +1609,11 @@
       "temp_range": "阿勒泰／禾木 2 月平均嚴寒低至 -15°C 以下（氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d3_chad_1",
@@ -1288,7 +1630,13 @@
       "temp_range": "阿勒泰／禾木 2 月平均嚴寒低至 -15°C 以下（氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     },
     {
       "id": "tip_d3_chad_2",
@@ -1305,7 +1653,11 @@
       "temp_range": "阿勒泰／禾木 2 月平均嚴寒低至 -15°C 以下（氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d3_chad_3",
@@ -1322,7 +1674,13 @@
       "temp_range": "阿勒泰／禾木 2 月平均嚴寒低至 -15°C 以下（氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "嚴寒／裝備"
+      ]
     },
     {
       "id": "tip_d3_chad_4",
@@ -1339,7 +1697,13 @@
       "temp_range": "阿勒泰／禾木 2 月平均嚴寒低至 -15°C 以下（氣候平均）；當日實際天氣待補",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=3",
+      "city": "禾木",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "證件／預約"
+      ]
     },
     {
       "id": "tip_d4_outfit",
@@ -1356,7 +1720,11 @@
       "temp_range": "零下 20 度左右（雪納瑞 2025–2026 冬季實況參考 -22°C 晴）",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d4_chad_1",
@@ -1373,7 +1741,11 @@
       "temp_range": "零下 20 度左右（雪納瑞 2025–2026 冬季實況參考 -22°C 晴）",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d4_chad_2",
@@ -1390,7 +1762,11 @@
       "temp_range": "零下 20 度左右（雪納瑞 2025–2026 冬季實況參考 -22°C 晴）",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=4",
+      "city": "禾木",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d5_outfit",
@@ -1407,7 +1783,11 @@
       "temp_range": "北疆冬季零下嚴寒",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d5_chad_1",
@@ -1424,7 +1804,11 @@
       "temp_range": "北疆冬季",
       "verified_status": "partial_tbd (checked 2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d5_chad_2",
@@ -1441,7 +1825,11 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-20)",
       "verified_date": "2026-12-20",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5",
+      "city": "喀納斯",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d6_outfit",
@@ -1458,7 +1846,11 @@
       "temp_range": "北疆冬季零下嚴寒",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     },
     {
       "id": "tip_d6_chad_1",
@@ -1475,7 +1867,13 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "冬季停業／休市"
+      ]
     },
     {
       "id": "tip_d6_chad_2",
@@ -1492,7 +1890,13 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "喀納斯",
+      "is_pitfall": true,
+      "pitfall_severity": "high",
+      "pitfall_tags": [
+        "踩雷／性價比"
+      ]
     },
     {
       "id": "tip_d6_chad_3",
@@ -1509,7 +1913,13 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "冬季交通／封路"
+      ]
     },
     {
       "id": "tip_d6_chad_4",
@@ -1526,7 +1936,13 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": true,
+      "pitfall_severity": "caution",
+      "pitfall_tags": [
+        "證件／預約"
+      ]
     },
     {
       "id": "tip_d6_chad_5",
@@ -1543,7 +1959,11 @@
       "temp_range": "北疆冬季",
       "verified_status": "verified (2026-12-24)",
       "verified_date": "2026-12-24",
-      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6"
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=6",
+      "city": "布爾津",
+      "is_pitfall": false,
+      "pitfall_severity": null,
+      "pitfall_tags": []
     }
   ]
 }

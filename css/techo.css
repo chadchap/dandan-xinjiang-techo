@@ -2496,5 +2496,127 @@ a {
   margin: 0 0 12px;
 }
 
+/* ---------- v4.2.1 Travel DB City Quick-Filters & Pitfall-Only Mode ---------- */
+.db-filter-group {
+  margin-bottom: 10px;
+}
+
+.db-filter-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.db-city-pill {
+  appearance: none;
+  border: 1px solid var(--line-hair);
+  background: var(--bg-washi);
+  color: var(--ink-charcoal);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.db-city-pill:hover {
+  border-color: var(--accent-pine);
+}
+
+.db-city-pill.is-active {
+  background: var(--accent-mist);
+  border-color: var(--accent-mist);
+  color: #FCF9F2;
+}
+
+.db-pitfall-pill {
+  appearance: none;
+  border: 1.5px solid rgba(196, 91, 77, 0.45);
+  background: rgba(196, 91, 77, 0.08);
+  color: var(--accent-terracotta);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.db-pitfall-pill.is-active {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #FCF9F2;
+}
+
+.db-pitfall-subpill {
+  appearance: none;
+  border: 1px dashed rgba(196, 91, 77, 0.45);
+  background: var(--bg-washi);
+  color: var(--accent-terracotta);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.db-pitfall-subpill.is-active {
+  background: rgba(196, 91, 77, 0.18);
+  border-style: solid;
+}
+
+.db-active-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--ink-charcoal);
+}
+
+.db-record-card--pitfall-high {
+  border-left: 4px solid var(--accent-terracotta);
+  background: #FAF3EE;
+}
+
+.db-record-card--pitfall-caution {
+  border-left: 4px solid var(--accent-mustard);
+}
+
+.db-pitfall-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 8px;
+}
+
+.db-pitfall-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(196, 91, 77, 0.13);
+  color: var(--accent-terracotta);
+}
+
+.db-pitfall-tag--caution {
+  background: rgba(200, 141, 50, 0.16);
+  color: #7D5411;
+}
+
+
 
 
