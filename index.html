@@ -28,11 +28,24 @@
       <div class="lang-switcher" id="lang-switcher" role="group" aria-label="語言切換"></div>
     </nav>
 
+    <!-- v4.0 Primary Mode Switch: Verbatim Diary vs Personal Travel Database -->
+    <div class="view-mode-bar" id="view-mode-bar" role="tablist" aria-label="手帳與個人旅遊資料庫切換">
+      <button type="button" class="view-mode-btn is-active" id="tab-mode-diary" data-view-mode="diary" role="tab" aria-selected="true">
+        📖 蛋蛋原汁原味手帳
+      </button>
+      <button type="button" class="view-mode-btn" id="tab-mode-travel-db" data-view-mode="travel-db" role="tab" aria-selected="false">
+        🗂️ Chad 個人旅遊 Database
+      </button>
+    </div>
+
     <!-- Continuous Day 1 -> Latest Switcher & Roadmap -->
     <section id="day-nav-root" aria-label="Day 1 起連續時間軸切換"></section>
 
+    <!-- Personal Travel Database View (shown when view=travel-db) -->
+    <section class="techo-sheet travel-db-sheet" id="travel-db-root" aria-label="個人旅遊資料庫" style="display:none;"></section>
+
     <!-- Main Soft Japanese Techo Notebook Sheet (Authentic Grok Bot Reading Order) -->
-    <section class="techo-sheet">
+    <section class="techo-sheet" id="diary-sheet-root">
       <div class="washi-tape-row">
         <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
         <span class="date-sync-pill" id="header-date-sync">更新 2026-12-24 · 查證 2026-12-24</span>

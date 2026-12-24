@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Automatic Structured Travel Database Extractor for DanDan (dandan_01) — v4.0 Final Architecture.
+
+Extracts structured travel records from verbatim Grok Bot archived Techo days (`data/days/day*.json`)
+into `data/travel-database.json` for Chad's Personal Travel Database & Travel App consumption.
+
+STRICT v4.0 RULES:
+- NEVER modifies Grok Bot original diary text (read-only extraction).
+- EXCLUDES pilot/trial days (`is_pilot: true`) by default so real travel DB stays 100% pure.
+- NEVER fabricates missing fields; preserves `待補` where unverified in source diary.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import re
+import sys
+from zoneinfo import ZoneInfo
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+DAYS_DIR = REPO_ROOT / "data" / "days"
+OUTPUT_PATH = REPO_ROOT / "data" / "travel-database.json"
+BKK_TZ = ZoneInfo("Asia/Bangkok")
+PERMANENT_BASE = "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01"
+
+FOOD_BADGES = {"早餐", "午餐", "下午茶", "晚餐", "宵夜", "美食", "餐廳", "咖啡", "甜品", "小食"}
+HOTEL_KEYWORDS = ("お宿", "酒店", "民宿", "木屋", "住宿", "hotel", "inn", "resort")
+ATTRACTION_BADGES = {"冬季奇觀", "雪村慢行", "景點", "打卡", "博物館", "公園", "觀景", "雪景", "自然景觀"}
+
+
+def memo_map(entry: dict) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for item in entry.get("memo") or []:
+        k = str(item.get("k", "")).strip()
+        v = str(item.get("v", "")).strip()
+        if k:
+            out[k] = v
+    return out
+
+
+def infer_region(day_data: dict) -> str:
+    meta = day_data.get("meta", {})
+    place = meta.get("stamp_place") or ""
+    route = meta.get("route_summary") or ""
+    if place:
+        return f"新疆・{place}"
+    return route.split("→")[-1].strip() or "待補"
+
+
+def classify_entry(entry: dict) -> str:
+    badge = str(entry.get("badge", "")).strip()
+    title = str(entry.get("title", "")).lower()
+    eid = str(entry.get("id", "")).lower()
+    m = memo_map(entry)
+    if badge in FOOD_BADGES or any(w in badge for w in ("餐", "茶", "食", "飲", "啡")):
+        return "restaurant"
+    if (
+        "hotel" in eid
+        or "お宿" in badge
+        or "住宿" in badge
+        or "酒店" in badge
+        or "房型" in m
+        or "暖氣" in m
+        or ("入住" in str(entry.get("time", "")))
+    ):
+        return "hotel"
+    if badge in ATTRACTION_BADGES or any(w in badge for w in ("景", "湖", "村", "行", "觀", "雪道", "橋", "灘")):
+        return "attraction"
+    if any(kw in title for kw in ("酒店", "hotel", "inn", "resort")):
+        return "hotel"
+    return "attraction"
+
+
+def extract_from_day(day_data: dict) -> dict[str, list[dict]]:
+    day_num = int(day_data["day"])
+    meta = day_data.get("meta", {})
+    region = infer_region(day_data)
+    verified = meta.get("verified_date") or meta.get("updated_date") or "待補"
+    source_ref = f"{PERMANENT_BASE}&day={day_num}"
+    day_label = meta.get("book_badge") or f"Day {day_num}"
+
+    destinations: list[dict] = []
+    restaurants: list[dict] = []
+    hotels: list[dict] = []
+    attractions: list[dict] = []
+    packing_and_tips: list[dict] = []
+
+    # 1. Destinations / Route record
+    route_map = day_data.get("route_map") or {}
+    destinations.append({
+        "id": f"dest_day{day_num:02d}",
+        "day": day_num,
+        "day_label": day_label,
+        "region": region,
+        "route": meta.get("route_summary") or "待補",
+        "road_and_transport": route_map.get("road_label") or "待補",
+        "route_summary": route_map.get("summary") or meta.get("headline") or "",
+        "weather": meta.get("weather") or "待補",
+        "stops": [s.get("name") for s in (route_map.get("stops") or []) if s.get("name")],
+        "verified_date": verified,
+        "source_day_ref": source_ref,
+    })
+
+    # 2. Entries -> restaurants / hotels / attractions
+    for entry in day_data.get("entries") or []:
+        kind = classify_entry(entry)
+        m = memo_map(entry)
+        eid = entry.get("id") or f"d{day_num}_{len(restaurants)+len(hotels)+len(attractions)+1}"
+        title = entry.get("title") or "待補"
+
+        if kind == "restaurant":
+            restaurants.append({
+                "id": f"rest_{eid}",
+                "day": day_num,
+                "day_label": day_label,
+                "meal_type": entry.get("badge") or "餐飲",
+                "name": title,
+                "region": region,
+                "signature_dishes": m.get("叫咗") or "待補",
+                "price": m.get("價錢") or "待補",
+                "hours": m.get("時間") or "待補",
+                "avoid_pitfalls": m.get("避開") or "待補",
+                "transport": m.get("交通") or "待補",
+                "rating_or_award": m.get("獎項") or m.get("評分/獎項") or (f"{entry['stars']}★" if entry.get("stars") else "待補"),
+                "honest_verdict": m.get("老實講") or entry.get("speech") or "待補",
+                "tips_for_chad": m.get("寫俾你") or m.get("寫俾你｜啱你因為") or entry.get("secret_tip") or "",
+                "verified_date": verified,
+                "source_day_ref": source_ref,
+            })
+        elif kind == "hotel":
+            hotels.append({
+                "id": f"hotel_{eid}",
+                "day": day_num,
+                "day_label": day_label,
+                "name": title,
+                "region": region,
+                "room_type": m.get("房型") or "待補",
+                "price": m.get("價錢") or "待補",
+                "heating_and_facilities": m.get("暖氣") or m.get("設施") or "待補",
+                "pros": entry.get("speech") or "待補",
+                "cons_and_avoid": m.get("避開") or "待補",
+                "honest_verdict": m.get("老實講") or "待補",
+                "tips_for_chad": m.get("寫俾你") or m.get("寫俾你｜啱你因為") or entry.get("secret_tip") or "",
+                "stars": entry.get("stars"),
+                "verified_date": verified,
+                "source_day_ref": source_ref,
+            })
+        else:
+            # Extract ticket mention if present in body/memo
+            body_text = str(entry.get("body") or "")
+            ticket_match = re.search(r"(\d+\s*元[^\s，。；）]*)", body_text)
+            attractions.append({
+                "id": f"attr_{eid}",
+                "day": day_num,
+                "day_label": day_label,
+                "category": entry.get("badge") or "景點",
+                "name": title,
+                "region": region,
+                "ticket_price": m.get("門票") or (ticket_match.group(1) if ticket_match else "待補"),
+                "best_time": entry.get("time") or "待補",
+                "transport": m.get("交通") or meta.get("route_summary") or "待補",
+                "field_tips": entry.get("speech") or "",
+                "secret_tip": entry.get("secret_tip") or "",
+                "verified_date": verified,
+                "source_day_ref": source_ref,
+            })
+
+    # 3. Bonus pocket cards (candidate restaurants / cultural experiences)
+    for idx, bonus in enumerate(day_data.get("bonus_cards") or [], start=1):
+        b_title = str(bonus.get("title") or "")
+        b_badge = str(bonus.get("badge") or "")
+        if any(w in b_title or w in b_badge for w in ("餐廳", "魚", "食", "必吃", "美食")):
+            restaurants.append({
+                "id": f"rest_d{day_num}_bonus_{idx}",
+                "day": day_num,
+                "day_label": day_label,
+                "meal_type": f"口袋名單｜{b_badge}",
+                "name": b_title,
+                "region": region,
+                "signature_dishes": "候選備選（見備註）",
+                "price": bonus.get("note") or "待補",
+                "hours": "待補",
+                "avoid_pitfalls": "冬季出發前需致電或經酒店確認有否開檔",
+                "transport": region,
+                "rating_or_award": b_badge or "待補",
+                "honest_verdict": bonus.get("desc") or "",
+                "tips_for_chad": bonus.get("note") or "",
+                "verified_date": verified,
+                "source_day_ref": source_ref,
+            })
+        else:
+            attractions.append({
+                "id": f"attr_d{day_num}_bonus_{idx}",
+                "day": day_num,
+                "day_label": day_label,
+                "category": f"口袋名單｜{b_badge}",
+                "name": b_title,
+                "region": region,
+                "ticket_price": bonus.get("note") or "待補",
+                "best_time": "夜間／彈性行程",
+                "transport": region,
+                "field_tips": bonus.get("desc") or "",
+                "secret_tip": bonus.get("note") or "",
+                "verified_date": verified,
+                "source_day_ref": source_ref,
+            })
+
+    # 4. Packing, outfit temp delta, and practical tips
+    outfit = day_data.get("outfit_editorial") or {}
+    if outfit.get("outdoor_tip") or outfit.get("indoor_tip"):
+        packing_and_tips.append({
+            "id": f"tip_d{day_num}_outfit",
+            "day": day_num,
+            "day_label": day_label,
+            "region": region,
+            "category": "穿搭溫差",
+            "title": outfit.get("title") or f"Day {day_num} 冬季穿搭貼士",
+            "detail": f"戶外：{outfit.get('outdoor_tip', '待補')}｜室內：{outfit.get('indoor_tip', '待補')}",
+            "temp_range": meta.get("weather") or "待補",
+            "verified_date": verified,
+            "source_day_ref": source_ref,
+        })
+
+    for idx, tip in enumerate(day_data.get("winter_tips") or [], start=1):
+        packing_and_tips.append({
+            "id": f"tip_d{day_num}_w{idx}",
+            "day": day_num,
+            "day_label": day_label,
+            "region": region,
+            "category": tip.get("k") or "實戰貼士",
+            "title": f"{region} · {tip.get('k', '貼士')}",
+            "detail": tip.get("v") or "",
+            "temp_range": meta.get("weather") or "待補",
+            "verified_date": verified,
+            "source_day_ref": source_ref,
+        })
+
+    return {
+        "destinations": destinations,
+        "restaurants": restaurants,
+        "hotels": hotels,
+        "attractions": attractions,
+        "packing_and_tips": packing_and_tips,
+    }
+
+
+def build_database(include_pilot: bool = False) -> dict:
+    now_bkk = dt.datetime.now(BKK_TZ).strftime("%Y-%m-%d %H:%M")
+    db: dict = {
+        "schema_version": "4.0.0",
+        "architecture": "DANDAN_ARCHITECTURE_v4_FINAL",
+        "character_id": "dandan_01",
+        "owner": "Chad",
+        "generated_at_bkk": now_bkk,
+        "policy": {
+            "verbatim_source_only": True,
+            "excludes_pilot_demo": not include_pilot,
+            "note": "自動由 Grok Bot 蛋蛋實寫歸檔手帳結構化抽取，絕不修改原文，亦不混入試運行／試驗版資料。"
+        },
+        "source_coverage": {
+            "included_grok_days": [],
+            "excluded_pilot_days": [],
+        },
+        "stats": {},
+        "destinations": [],
+        "restaurants": [],
+        "hotels": [],
+        "attractions": [],
+        "packing_and_tips": [],
+    }
+
+    for path in sorted(DAYS_DIR.glob("day*.json")):
+        day_data = json.loads(path.read_text(encoding="utf-8"))
+        day_num = int(day_data.get("day", 0))
+        is_pilot = bool(day_data.get("is_pilot", False))
+
+        if is_pilot and not include_pilot:
+            db["source_coverage"]["excluded_pilot_days"].append({
+                "day": day_num,
+                "file": path.name,
+                "reason": "is_pilot: true（試驗版不納入真實個人旅遊 Database，待 Grok Bot 真實原稿覆蓋後自動收錄）",
+            })
+            continue
+
+        db["source_coverage"]["included_grok_days"].append({
+            "day": day_num,
+            "file": path.name,
+            "author_source": day_data.get("author_source", "grok_bot_dandan"),
+            "verified_date": day_data.get("meta", {}).get("verified_date", "待補"),
+        })
+        extracted = extract_from_day(day_data)
+        for key in ("destinations", "restaurants", "hotels", "attractions", "packing_and_tips"):
+            db[key].extend(extracted[key])
+
+    db["stats"] = {
+        "total_records": sum(
+            len(db[k]) for k in ("destinations", "restaurants", "hotels", "attractions", "packing_and_tips")
+        ),
+        "destinations": len(db["destinations"]),
+        "restaurants": len(db["restaurants"]),
+        "hotels": len(db["hotels"]),
+        "attractions": len(db["attractions"]),
+        "packing_and_tips": len(db["packing_and_tips"]),
+    }
+    return db
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Extract Chad's Personal Travel Database from archived Grok Bot Techo days.")
+    parser.add_argument("--include-pilot", action="store_true", help="Include is_pilot days (NOT recommended for production DB)")
+    args = parser.parse_args()
+
+    db = build_database(include_pilot=args.include_pilot)
+    OUTPUT_PATH.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": "ok",
+        "output": str(OUTPUT_PATH),
+        "generated_at_bkk": db["generated_at_bkk"],
+        "source_coverage": db["source_coverage"],
+        "stats": db["stats"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

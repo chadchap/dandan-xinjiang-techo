@@ -1,6 +1,8 @@
 ---
-description: Permanent v3.2 Grok-Driven Closed-Loop Protocol for DanDan (dandan_01) Techo & Dual-Cloud Brain Sync.
+description: Superseded by dandan-v4-final-architecture.md (v4.0 Final Three-Engine Architecture). Kept for historical continuity.
 ---
+
+> **已升級至 v4.0**：本規則已全面併入並升級為 `.agent/rules/dandan-v4-final-architecture.md`（嚴禁修改原文歸檔＋自動抽取 `data/travel-database.json`＋Day 1–6 開機清場重建閘門）。
 
 # 永久閉環協議 v3.2｜Antigravity 後台整合與雙雲端同步規則
 

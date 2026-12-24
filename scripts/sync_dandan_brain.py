@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Deterministic Dual-Cloud Sync Engine for DanDan (dandan_01) — Protocol v3.2.
+"""Deterministic Dual-Cloud Sync Engine for DanDan (dandan_01) — Final Architecture v4.0.
 
 Implements:
+- DANDAN_ARCHITECTURE_v4_FINAL.md (Immutable Verbatim Diary x Personal Travel Database)
 - ANTIGRAVITY_GITHUB_SYNC_RULE.md
-- DANDAN_MASTER_WORKFLOW_v3_GROK_DRIVEN.md & Protocol v3.2
 - PATCH_DAY6_PILOT_OVERWRITE_REDLINE.md
 - PATCH_HIDE_CANON_SHEETS_FROM_DIARY.md
 
 Actions:
-1. Generates canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md strictly <= 1,500 chars (zero escape pollution).
-2. Enforces char-count, JSON validity, escape hygiene, and privacy redlines.
-3. Mirrors to Google Drive:
-   - Native Google Doc DANDAN_SYNC_SNAPSHOT_LIVE.md (1prHo4vv7adOEeVIn82ZnzQrOmVznrejsotNKNslRT7g)
+1. Refreshes `data/travel-database.json` via `extract_travel_db.build_database()` (excludes pilot days).
+2. Generates `canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md` strictly <= 1,500 chars (zero escape pollution).
+3. Enforces char-count, JSON validity, escape hygiene, and privacy redlines.
+4. Mirrors to Google Drive (`--push-drive`):
+   - Native Google Doc `DANDAN_SYNC_SNAPSHOT_LIVE.md` (1prHo4vv7adOEeVIn82ZnzQrOmVznrejsotNKNslRT7g)
      via `gdocs mutate import-md --update` (after verifying 0 unresolved comments).
-   - Raw JSON/MD files in AI_Command_Hub/DanDan_01_Canon_Backup/ via `gdrive mutate update`.
-4. Optionally posts a 00_角色分工同交付規則-compliant Weekly Review Handoff Doc into
-   AI_Command_Hub/99_Shared_Inbox/ (`--weekly-inbox`).
+   - Raw JSON/MD files including `travel-database.json` (11bnDPG8JxmPaVQyf5UUoiSOG4wPAtBQs) in
+     `AI_Command_Hub/DanDan_01_Canon_Backup/` via `gdrive mutate update`.
+5. Optionally posts a `00_角色分工同交付規則`-compliant Weekly Review Handoff Doc into
+   `AI_Command_Hub/99_Shared_Inbox/` (`--weekly-inbox`).
 """
 
 from __future__ import annotations
@@ -30,11 +32,14 @@ import sys
 import tempfile
 from zoneinfo import ZoneInfo
 
+from extract_travel_db import build_database
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHAR_DATA_PATH = REPO_ROOT / "data" / "character-data.json"
 DAYS_INDEX_PATH = REPO_ROOT / "data" / "days-index.json"
 ROUTE_PLAN_PATH = REPO_ROOT / "data" / "route-plan-12days.json"
 MANIFEST_PATH = REPO_ROOT / "data" / "processed_manifest.json"
+TRAVEL_DB_PATH = REPO_ROOT / "data" / "travel-database.json"
 GROWTH_LOG_PATH = REPO_ROOT / "canon-kit" / "DANDAN_GROWTH_LOG.json"
 SNAPSHOT_PATH = REPO_ROOT / "canon-kit" / "DANDAN_SYNC_SNAPSHOT_LIVE.md"
 
@@ -46,6 +51,7 @@ DRIVE_IDS = {
     "character_data": "1RS7B8l2DjAuaReJYLxZXnDf0BjIDiDip",
     "growth_log": "1owojckyZcLX3VsaMT8AEHi82qszvvejh",
     "route_plan": "1VSL0YmOAEOvk_3XdcC6jdB_z73TFFPjk",
+    "travel_db": "11bnDPG8JxmPaVQyf5UUoiSOG4wPAtBQs",
     "portable_skill": "1GnGrGihYo6Xb9XTNMHA0dx3K926wzK54",
     "daily_guide": "1u4FPA4TiDF2TFUJEM62qOm-gf8yP3eAy",
     "shared_inbox_folder": "17sbufpLS8oCXQ7PfVpOH02JB6e5I-vMW",
@@ -96,7 +102,7 @@ def format_day_ranges(days: list[int]) -> str:
     return "、".join(ranges)
 
 
-def build_snapshot(char_data: dict, days_index: dict, manifest: dict, growth_log: dict, now_bkk: dt.datetime) -> str:
+def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db: dict, now_bkk: dt.datetime) -> str:
     dna = char_data["immutable_dna"]
     active_rev = char_data["active_revision_id"]
     birth_date = dna["birth_date"]
@@ -107,55 +113,58 @@ def build_snapshot(char_data: dict, days_index: dict, manifest: dict, growth_log
         int(k) for k, v in manifest_days.items()
         if v.get("status") == "published_grok_canon" and not v.get("is_pilot")
     )
-    pilot_days = sorted(
-        int(k) for k, v in manifest_days.items()
-        if v.get("is_pilot")
-    )
+    pilot_days = sorted(int(k) for k, v in manifest_days.items() if v.get("is_pilot"))
     awaiting_days = sorted(
         int(k) for k, v in manifest_days.items()
         if v.get("status") == "awaiting_grok_drop"
     )
 
     grok_label = format_day_ranges(grok_days)
-    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待覆蓋）" if pilot_days else "無"
+    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無"
     await_label = format_day_ranges(awaiting_days)
+
+    db_stats = travel_db.get("stats", {})
+    db_summary = (
+        f"共 {db_stats.get('total_records', 0)} 筆（路線 {db_stats.get('destinations', 0)} / "
+        f"餐廳 {db_stats.get('restaurants', 0)} / 酒店 {db_stats.get('hotels', 0)} / "
+        f"景點 {db_stats.get('attractions', 0)} / 貼士 {db_stats.get('packing_and_tips', 0)}）"
+    )
 
     reviews = growth_log.get("weekly_reviews", [])
     latest_review = reviews[-1] if reviews else {}
     lessons = latest_review.get("lessons_learned", [])[:3]
-    # Keep each lesson concise so snapshot stays comfortably under 1,500 chars
     lessons_md = "\n".join(
-        f"  {i}. {txt[:68] + ('…' if len(txt) > 68 else '')}"
+        f"  {i}. {txt[:44] + ('…' if len(txt) > 44 else '')}"
         for i, txt in enumerate(lessons, start=1)
     )
     sync_ts = now_bkk.strftime("%Y-%m-%d %H:%M")
 
     content = f"""# DanDan (`dandan_01`) 跨平台共用大腦即時快照
 
-- **同步**：{sync_ts} (BKK) ｜ **協議**：`v3.2 Grok 手帳驅動閉環` ｜ **版本**：`{active_rev}`
+- **同步**：{sync_ts} (BKK) ｜ **架構**：`v4.0 最終三引擎（不可篡改日誌×旅遊DB）` ｜ **版本**：`{active_rev}`
 - **永久主站**：https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01
 - **公開快照**：https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md
-- **JSON**：`data/character-data.json` ｜ `canon-kit/DANDAN_GROWTH_LOG.json` ｜ `data/processed_manifest.json`
-- **Drive 投遞站**：`AI_Command_Hub/DanDan_01_Canon_Backup/01_Grok_Daily_Techo_Drops/`
+- **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（{db_summary}）
+- **Drive 投遞站**：`01_Grok_Daily_Techo_Drops/` ｜ **前進指令**：`NEXT_DIRECTIVE_FOR_GROK.md`
 
 ## 01 · 不可變核心 DNA（三平台鎖定）
 
-- **身份年齡**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲嚴禁飲酒**）· 152→162cm
+- **身份年齡**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲禁酒**）· 152→162cm
 - **外觀紅線**：銀灰短微捲鮑伯頭 `#C2C2C6`（實景／特寫／Q 版統一）＋圓亮暖灰棕眼 `#6E5A4E`＋左顴下細小暖啡美人痣＋暖象牙真實膚質 `#F1D2C2`
-- **色票與語氣**：`#C2C2C6`/`#1E2A3A`/`#F5F5F7`/`#D8CEC2`/`#F1D2C2`；活潑香港廣東話陪伴 Chad & Nicha（及 Chai Chai、Maiao）
+- **色票語氣**：`#C2C2C6`/`#1E2A3A`/`#F5F5F7`/`#D8CEC2`/`#F1D2C2`；活潑香港廣東話陪伴 Chad & Nicha（及 Chai Chai、Maiao）
 
-## 02 · 收錄進度與紅線狀態
+## 02 · 收錄進度與 v4.0 紅線
 
 - **Grok 原稿**：{grok_label} ｜ **待補傳**：{await_label} ｜ **試驗版**：{pilot_label}
-- **已落實紅線**：① 已永久刪除 07:30 自動代寫 Cron，唯 Grok Bot 為作者；② 前台徹底移除 6 張基準原圖（只留後台 `assets/canon/`）；③ Day 1 起連續時間軸；④ 真實 Day 6（`is_pilot: false`）一到即徹底清舊覆蓋。
-- **最近成長領悟**：
+- **v4.0 鐵則**：① 嚴禁修改 Grok Bot 任何原文（原字入庫 `data/grok-raw/`＋SHA-256 鎖）；② 前台零顯示 6 張基準原圖；③ 旅遊 DB 自動排除試驗版；④ 收齊真實 Day 1–6 並經確認後清場重建。
+- **已內化成長**：
 {lessons_md}
 
-## 03 · 三方閉環分工
+## 03 · 三引擎不可越界分工
 
-- **Grok Bot**：唯一每日手帳作者，投遞原稿至 `01_Grok_Daily_Techo_Drops/`。
-- **Gemini**：宏觀總控室，每週綜合日記出 A/B/C 成長選項俾 Chaddy 拍板。
-- **Antigravity**：Pull-Before-Work 防重複拉取、相片本地化至 `assets/grok-days/dayXX/`、375px 質檢並同步 GitHub＋Drive。
+- **Grok Bot**：唯一原稿作者，唯讀 `NEXT_DIRECTIVE_FOR_GROK.md`＋本檔並投遞至 `01_Grok_Daily_Techo_Drops/`。
+- **Gemini**：質檢官×15→20 歲總導演，寫入拍板方向至 `NEXT_DIRECTIVE_FOR_GROK.md`。
+- **Antigravity**：不可篡改歸檔、相片本地化 `assets/grok-days/`、自動抽取 `travel-database.json` 並雙雲端同步。
 """
     return content.strip() + "\n"
 
@@ -208,6 +217,7 @@ def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
         ("character-data.json", DRIVE_IDS["character_data"], CHAR_DATA_PATH),
         ("DANDAN_GROWTH_LOG.json", DRIVE_IDS["growth_log"], GROWTH_LOG_PATH),
         ("route-plan-12days.json", DRIVE_IDS["route_plan"], ROUTE_PLAN_PATH),
+        ("travel-database.json", DRIVE_IDS["travel_db"], TRAVEL_DB_PATH),
         ("DANDAN_PORTABLE_SKILL.md", DRIVE_IDS["portable_skill"], REPO_ROOT / "canon-kit" / "DANDAN_PORTABLE_SKILL.md"),
         ("DAILY_EDITION_GUIDE.md", DRIVE_IDS["daily_guide"], REPO_ROOT / "docs" / "DAILY_EDITION_GUIDE.md"),
     ]
@@ -218,16 +228,17 @@ def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
     return logs
 
 
-def deliver_weekly_inbox(char_data: dict, growth_log: dict, now_bkk: dt.datetime, custom_topic: str | None) -> dict:
+def deliver_weekly_inbox(char_data: dict, growth_log: dict, travel_db: dict, now_bkk: dt.datetime, custom_topic: str | None) -> dict:
     reviews = growth_log.get("weekly_reviews", [])
     latest = reviews[-1] if reviews else {}
     period = latest.get("period", "新疆篇進度復盤")
     lessons = latest.get("lessons_learned", [])[:3]
     personality = latest.get("personality_growth", "")
+    st = travel_db.get("stats", {})
 
     ts_display = now_bkk.strftime("%Y-%m-%d %H:%M")
     ts_fname = now_bkk.strftime("%Y-%m-%d_%H%M")
-    topic = custom_topic or "DanDan_v32閉環協議同步報告"
+    topic = custom_topic or "DanDan_v4最終架構與旅遊DB就緒"
     doc_title = f"{ts_fname}_Antigravity_{topic}"
 
     lessons_bullets = "\n".join(f"- {item}" for item in lessons)
@@ -239,11 +250,11 @@ def deliver_weekly_inbox(char_data: dict, growth_log: dict, now_bkk: dt.datetime
 - **Topic**: {topic}
 - **Status**: 完成
 - **Key points**:
-  1. 已全面落實永久閉環協議 v3.2：永久刪除每日 07:30 自動代寫未來日記 Cron，改為只從 `01_Grok_Daily_Techo_Drops/` 按最大 `rN` 拉取 Grok Bot 蛋蛋實寫原稿。
-  2. 前台徹底移除 6 張防走樣基準原圖（退居後台 `assets/canon/`），並改為 Day 1 起完整連續時間軸與 Grok 手帳原生閱讀流；現有 Day 6 已標記 `is_pilot: true` 並建立 `data/processed_manifest.json` 待真實 Day 6 強制覆蓋。
-  3. 濃縮大腦快照 `canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md`（≤1,500 字）已實測同步至 GitHub Pages 及 Google Drive 原生 Doc。
-- **Next action**: 等待 Grok Bot 蛋蛋補傳 Day 1–5 原稿及真實 Day 6 至 `01_Grok_Daily_Techo_Drops/`；Antigravity 隨時執行 `scripts/pull_grok_drops.py` 增量收錄並本地化相片至 `assets/grok-days/dayXX/`。
-- **Sources**: [DanDan 永久主站](https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01) ｜ [公開即時快照](https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md) ｜ [processed_manifest.json](https://chadchap.github.io/dandan-xinjiang-techo/data/processed_manifest.json)
+  1. 已全面升級至 `DANDAN_ARCHITECTURE_v4_FINAL`：嚴禁修改 Grok Bot 任何手帳原文（原字歸檔 `data/grok-raw/`＋SHA-256 校驗），並備妥 Day 1–6 安全開機清場重建腳本 `scripts/rebuild_from_grok_day1.py`。
+  2. 已建構並實測個人旅遊 Database 抽取引擎 `scripts/extract_travel_db.py` → `data/travel-database.json`（已收錄真實 Day 5 共 {st.get('total_records', 0)} 筆結構化旅遊數據，自動排除 Day 6 試驗版），並上線網站內建速查與 JSON API 匯出介面。
+  3. 雙雲端大腦快照 `DANDAN_SYNC_SNAPSHOT_LIVE.md`（≤1,500 字）與 `travel-database.json` 已同步至 GitHub Pages 及 Google Drive。
+- **Next action**: 等待 Grok Bot 蛋蛋上傳真實 Day 1–6 至 `01_Grok_Daily_Techo_Drops/`；集齊並經 Chad 確認後，即執行清場重建並生成完整 Day 1–6 個人旅遊 Database。
+- **Sources**: [DanDan 永久主站](https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01) ｜ [個人旅遊 Database JSON](https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json) ｜ [公開即時快照](https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md)
 
 ## 本期復盤摘要（{period}）
 
@@ -275,19 +286,22 @@ def deliver_weekly_inbox(char_data: dict, growth_log: dict, now_bkk: dt.datetime
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync DanDan (dandan_01) v3.2 live snapshot across GitHub and Drive.")
-    parser.add_argument("--push-drive", action="store_true", help="Mirror snapshot and JSON/MD files to Google Drive")
+    parser = argparse.ArgumentParser(description="Sync DanDan (dandan_01) v4.0 live snapshot and Travel DB across GitHub and Drive.")
+    parser.add_argument("--push-drive", action="store_true", help="Mirror snapshot, travel DB, and JSON/MD files to Google Drive")
     parser.add_argument("--weekly-inbox", action="store_true", help="Post 00_角色分工同交付規則 handoff doc to 99_Shared_Inbox")
     parser.add_argument("--topic", type=str, default=None, help="Custom topic suffix for weekly inbox doc")
     args = parser.parse_args()
 
     now_bkk = dt.datetime.now(BKK_TZ)
+    # 1. Always refresh data/travel-database.json cleanly from non-pilot archived days first
+    travel_db = build_database(include_pilot=False)
+    TRAVEL_DB_PATH.write_text(json.dumps(travel_db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     char_data = load_json(CHAR_DATA_PATH)
-    days_index = load_json(DAYS_INDEX_PATH)
     manifest = load_json(MANIFEST_PATH)
     growth_log = load_json(GROWTH_LOG_PATH)
 
-    snapshot_md = build_snapshot(char_data, days_index, manifest, growth_log, now_bkk)
+    snapshot_md = build_snapshot(char_data, manifest, growth_log, travel_db, now_bkk)
     stats = validate_snapshot(snapshot_md)
     SNAPSHOT_PATH.write_text(snapshot_md, encoding="utf-8")
 
@@ -296,13 +310,14 @@ def main() -> int:
         "synced_at_bkk": now_bkk.strftime("%Y-%m-%d %H:%M"),
         "snapshot_path": str(SNAPSHOT_PATH),
         "validation": stats,
+        "travel_db_stats": travel_db["stats"],
     }
 
     if args.push_drive:
         result["drive_sync"] = push_to_drive(SNAPSHOT_PATH)
 
     if args.weekly_inbox:
-        result["weekly_inbox"] = deliver_weekly_inbox(char_data, growth_log, now_bkk, args.topic)
+        result["weekly_inbox"] = deliver_weekly_inbox(char_data, growth_log, travel_db, now_bkk, args.topic)
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

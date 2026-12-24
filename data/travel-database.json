@@ -1,0 +1,293 @@
+{
+  "schema_version": "4.0.0",
+  "architecture": "DANDAN_ARCHITECTURE_v4_FINAL",
+  "character_id": "dandan_01",
+  "owner": "Chad",
+  "generated_at_bkk": "2026-12-24 10:27",
+  "policy": {
+    "verbatim_source_only": true,
+    "excludes_pilot_demo": true,
+    "note": "自動由 Grok Bot 蛋蛋實寫歸檔手帳結構化抽取，絕不修改原文，亦不混入試運行／試驗版資料。"
+  },
+  "source_coverage": {
+    "included_grok_days": [
+      {
+        "day": 5,
+        "file": "day05.json",
+        "author_source": "grok_bot_dandan",
+        "verified_date": "2026-12-20"
+      }
+    ],
+    "excluded_pilot_days": [
+      {
+        "day": 6,
+        "file": "day06.json",
+        "reason": "is_pilot: true（試驗版不納入真實個人旅遊 Database，待 Grok Bot 真實原稿覆蓋後自動收錄）"
+      }
+    ]
+  },
+  "stats": {
+    "total_records": 16,
+    "destinations": 1,
+    "restaurants": 5,
+    "hotels": 1,
+    "attractions": 4,
+    "packing_and_tips": 5
+  },
+  "destinations": [
+    {
+      "id": "dest_day05",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "route": "禾木 → 賈登峪 → 喀納斯（住喀納斯村）",
+      "road_and_transport": "禾喀雪路（經賈登峪 · 2–3 小時）",
+      "route_summary": "由禾木老村乘四驅雪地胎包車經賈登峪進喀納斯景區，中午到冰湖同老村食晏，下午行三灣＋木屋區，晚上喺新村食羊肉燉湯再返喀納斯村木屋。",
+      "weather": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "stops": [
+        "禾木老村",
+        "賈登峪",
+        "喀納斯湖",
+        "三灣雪景",
+        "喀納斯村"
+      ],
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "rest_d5_breakfast",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "meal_type": "早餐",
+      "name": "禾木老村木屋民宿自製早餐（民宿名待補）",
+      "region": "新疆・喀納斯",
+      "signature_dishes": "圖瓦鹹奶茶＋包爾薩克＋熱粥、烚蛋（民宿自製早餐）",
+      "price": "民宿含早免額外收費；老村小店單點參考 15–35 元／套（新浪 2026-12）",
+      "hours": "實際供應時間待補（一般約 08:00–09:30，建議訂房時確認）",
+      "avoid_pitfalls": "太遲食會拖慢 09:30 出發，冬天過彎一定要早出門",
+      "transport": "住客屋內直接用餐，食完執齊行李上四驅車",
+      "rating_or_award": "民宿含早",
+      "honest_verdict": "近期食評未見；具體民宿名及供應時間待補。",
+      "tips_for_chad": "訂禾木／喀納斯木屋時問一句「早餐係咪自家製」，通常包早又地道，唔使清晨冒 -20°C 出街搵食。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "rest_d5_lunch",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "meal_type": "午餐",
+      "name": "贊納餐廳（喀納斯老村・等你未央內）",
+      "region": "新疆・喀納斯",
+      "signature_dishes": "過油肉拌麵＋熱茶（單點）",
+      "price": "老村拌麵參考 40–60 元／碗（新浪 2026-11）；該店最新單品價錢待補",
+      "hours": "週一至週日 08:30–23:00（永安旅遊 2026；冬季供應以現場為準）",
+      "avoid_pitfalls": "正午 12:00–13:00 團客／散客集中，13:30 後較鬆動",
+      "transport": "喀納斯老村內步行可達（等你・未央 設計師美宿內）",
+      "rating_or_award": "營業時間長（08:30–23:00）",
+      "honest_verdict": "近期食評未見；餐牌單品實價及冬季每日開檔情況待補。",
+      "tips_for_chad": "呢間餐廳係老村內少數標明 08:30–23:00 營業嘅餐飲點，亦提供素食選項，Chad 同 Nicha 唔怕落車冇熱飯食。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "rest_d5_afternoon_tea",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "meal_type": "下午茶",
+      "name": "喀納斯老村圖瓦木屋茶座（舖名待補）",
+      "region": "新疆・喀納斯",
+      "signature_dishes": "圖瓦熱鹹奶茶 1 壺＋包爾薩克小份",
+      "price": "老村茶座參考 20–35 元／人（新浪 2026-11）；該店實價待補",
+      "hours": "待補（一般日間營業至日落前後）",
+      "avoid_pitfalls": "天黑 18:00 後村內小路照明少，天黑前飲完好返去",
+      "transport": "老村木屋區步行可達",
+      "rating_or_award": "4★",
+      "honest_verdict": "近期食評未見；具體舖名、門牌及冬季開放時間待補。",
+      "tips_for_chad": "老村好多圖瓦人家都兼做家訪同茶座，想單純飲茶定加聽冬不拉表演，入座前先問清楚收費（家訪一般人均 100–150 元）。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "rest_d5_dinner",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "meal_type": "晚餐",
+      "name": "喀納斯悠然山莊植物展示主題餐廳（喀納斯新村 67 號）",
+      "region": "新疆・喀納斯",
+      "signature_dishes": "熱燉羊肉鍋＋烤羊肉＋熱奶（無酒精；蛋蛋 15 歲唔飲酒）",
+      "price": "喀納斯村燉肉正餐參考人均 70–120 元（新浪 2026-12）；該店最新單品價錢待補",
+      "hours": "冬季具體營業時間待補（電話 +8618997784237，永安旅遊 2026 核實地址與 4 分評級）",
+      "avoid_pitfalls": "未提前致電確認容易撲空；天黑後村間道路極凍，唔好徒步來回老村與新村",
+      "transport": "喀納斯新村 67 號（1 號站和 2 號站中間），建議請包車師傅接送",
+      "rating_or_award": "永安旅遊 4 分",
+      "honest_verdict": "近期食評未見；冬季實際開檔時間及餐牌實價待補。",
+      "tips_for_chad": "呢間餐廳位置喺新村 1、2 號站之間，有真實電話 (+8618997784237)；如果冬季改喺老村用餐，亦可回流贊納餐廳或民宿熱鍋。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "rest_d5_bonus_1",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "meal_type": "口袋名單｜寫俾你｜必吃榜候選",
+      "name": "泰加餐廳（喀納斯）",
+      "region": "新疆・喀納斯",
+      "signature_dishes": "候選備選（見備註）",
+      "price": "食評：大眾點評 2026 必吃榜｜地址、冬季營業、價錢待補。",
+      "hours": "待補",
+      "avoid_pitfalls": "冬季出發前需致電或經酒店確認有否開檔",
+      "transport": "新疆・喀納斯",
+      "rating_or_award": "寫俾你｜必吃榜候選",
+      "honest_verdict": "大眾點評 2026 必吃榜收錄喀納斯店舖，但網上暫未搵到確切門牌、冬季開門時間同最新價目；如果你哋 2027-02 去之前搵到電話或酒店代問有開，可以優先試！",
+      "tips_for_chad": "食評：大眾點評 2026 必吃榜｜地址、冬季營業、價錢待補。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    }
+  ],
+  "hotels": [
+    {
+      "id": "hotel_d5_hotel",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "name": "喀納斯老村地暖木屋民宿（等你・未央同區木屋群）",
+      "region": "新疆・喀納斯",
+      "room_type": "原木地暖雙床／大床木屋（獨立衛浴＋24 小時熱水）",
+      "price": "冬季淡季參考 450–850 元／晚（視節假日浮動；具體訂房實價待補）",
+      "heating_and_facilities": "全屋水暖地暖＋電暖輔熱，室外 -20°C 室內維持約 22°C",
+      "pros": "住老村最大優勢係明朝 08:30 步行就落到神仙灣睇晨霧，唔使一早喺村外塞檢票！",
+      "cons_and_avoid": "切勿貪平揀冇寫明「冬季營業＋24H 獨立電熱水器」嘅舊木屋，半夜凍醒好難頂",
+      "honest_verdict": "景區內木屋隔音普遍一般，但勝在地點無敵，早起睇神仙灣晨霧省返 1 小時車程。",
+      "tips_for_chad": "Chad & Nicha 訂老村木屋時，優先問清楚「門口可唔可以停四驅包車」同「早餐幾點開始」。",
+      "stars": 4,
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    }
+  ],
+  "attractions": [
+    {
+      "id": "attr_d5_forest_drive",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "category": "四驅雪道",
+      "name": "四驅車穿雪林：禾木 → 賈登峪 → 喀納斯",
+      "region": "新疆・喀納斯",
+      "ticket_price": "待補",
+      "best_time": "09:30",
+      "transport": "禾木 → 賈登峪 → 喀納斯（住喀納斯村）",
+      "field_tips": "切忌 15:00 後先由禾木開去喀納斯，18:00 天黑前過唔完彎道！",
+      "secret_tip": "蛋蛋偷偷話：上車前將保溫杯裝滿 70°C 溫水放前座杯架，過賈登峪安檢排隊時飲啖暖水超救命，仲可以順手抹下起霧嘅相機鏡！",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "attr_d5_kanas_lake",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "category": "冬季奇觀",
+      "name": "初見冬季喀納斯冰湖！白雪 × 深藍出水口",
+      "region": "新疆・喀納斯",
+      "ticket_price": "100 元／人",
+      "best_time": "12:30",
+      "transport": "禾木 → 賈登峪 → 喀納斯（住喀納斯村）",
+      "field_tips": "湖邊風好勁，手機電量跌得超快，影完即刻入袋貼暖包！",
+      "secret_tip": "蛋蛋偷偷話：影冰湖藍水反差，將手機曝光拉低 -0.3EV，雪面唔會爆白，深藍出水口層次會靚一倍！",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "attr_d5_three_bays",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "category": "雪村慢行",
+      "name": "三灣雪景 × 喀納斯老村木屋慢行",
+      "region": "新疆・喀納斯",
+      "ticket_price": "待補",
+      "best_time": "15:30",
+      "transport": "禾木 → 賈登峪 → 喀納斯（住喀納斯村）",
+      "field_tips": "日落前一個鐘光線最溫柔，影雪村唔會反光到白晒！",
+      "secret_tip": "蛋蛋偷偷話：三灣木棧道冬天有暗冰，記得著鞋底深紋防水雪靴，影完月亮灣即刻返木屋唔好拖到天黑！",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "attr_d5_bonus_2",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "category": "口袋名單｜寫俾你｜圖瓦文化夜飲",
+      "name": "喀納斯老村圖瓦家訪體驗（蛋蛋唔飲酒，留俾你哋試）",
+      "region": "新疆・喀納斯",
+      "ticket_price": "參考人均 100–150 元（新浪 2026-12）；入座前講清包啲乜。",
+      "best_time": "夜間／彈性行程",
+      "transport": "新疆・喀納斯",
+      "field_tips": "老村圖瓦人家可以預約家訪聽楚吾爾同冬不拉，仲有當地傳統馬奶酒／奶酒配熱奶茶同風乾肉。蛋蛋 15 歲未夠秤唔飲酒，呢 part 留返俾 Chad 同 Nicha 晚上圍爐歎！",
+      "secret_tip": "參考人均 100–150 元（新浪 2026-12）；入座前講清包啲乜。",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    }
+  ],
+  "packing_and_tips": [
+    {
+      "id": "tip_d5_outfit",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "category": "穿搭溫差",
+      "title": "レモンイエロー × チャコール冬（檸檬黃 × 炭灰冬日雪村）",
+      "detail": "戶外：戶外 -18°C 必備：抽繩短羽絨拉緊下擺防灌風＋冷帽遮耳＋暖包貼背同手機殼。｜室內：入地暖木屋／餐廳即除檸檬黃羽絨，單着米白粗針高領毛衣清爽又唔會焗出汗！",
+      "temp_range": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "tip_d5_w1",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "category": "交通",
+      "title": "新疆・喀納斯 · 交通",
+      "detail": "冬季景區區間車停運，禾木↔喀納斯無公交，必須用四驅＋雪地胎包車（單程約 2–3 小時，往返參考約 1,200 元／車估算）；切勿 15:00 後進山，18:00 天黑前一定要落定腳。",
+      "temp_range": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "tip_d5_w2",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "category": "門票與預約",
+      "title": "新疆・喀納斯 · 門票與預約",
+      "detail": "大喀納斯冬季全域通票 100 元／人（3 日有效，包喀納斯／禾木／白哈巴），須於「原行網」實名預約；冬季開放約 10:00–18:00。",
+      "temp_range": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "tip_d5_w3",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "category": "證件與付款",
+      "title": "新疆・喀納斯 · 證件與付款",
+      "detail": "帶齊護照／回鄉證供景區同交管檢查站核驗；村內小店普遍收微信／支付寶，備少量人民幣現金以防山區斷訊。",
+      "temp_range": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    },
+    {
+      "id": "tip_d5_w4",
+      "day": 5,
+      "day_label": "Day 5 · 2/23",
+      "region": "新疆・喀納斯",
+      "category": "禦寒與防封路",
+      "title": "新疆・喀納斯 · 禦寒與防封路",
+      "detail": "湖邊風大可低見 -20°C，手機貼暖包防關機；每日出發前必查「原行網」同阿勒泰交管公眾號有冇暴雪交通管制。",
+      "temp_range": "微陰轉晴 · -20°C ~ -9°C · 粉雪厚積",
+      "verified_date": "2026-12-20",
+      "source_day_ref": "https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01&day=5"
+    }
+  ]
+}

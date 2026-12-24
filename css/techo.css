@@ -2126,3 +2126,141 @@ a {
   color: var(--ink-muted);
 }
 
+/* ---------- v4.0 Mode Switch Bar & Personal Travel Database ---------- */
+.view-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.view-mode-btn {
+  appearance: none;
+  border: 1px solid var(--line-hair);
+  background: var(--bg-washi);
+  color: var(--ink-muted);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.view-mode-btn.is-active {
+  background: var(--accent-pine);
+  border-color: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 14px;
+}
+
+.db-search-input {
+  flex: 1 1 210px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-hair);
+  background: var(--surface-paper);
+  font-size: 0.86rem;
+  color: var(--ink-charcoal);
+}
+
+.db-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.db-filter-pill {
+  appearance: none;
+  border: 1px solid var(--line-hair);
+  background: var(--card-oat);
+  color: var(--ink-charcoal);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.db-filter-pill.is-active {
+  background: var(--accent-pine);
+  border-color: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.db-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.db-record-card {
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+}
+
+.db-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.db-record-title {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: var(--ink-charcoal);
+  word-break: break-word;
+}
+
+.db-kv-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  font-size: 0.81rem;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: 9px;
+  padding: 10px 11px;
+}
+
+.db-kv-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.db-kv-k {
+  font-weight: 700;
+  color: var(--accent-pine);
+  flex: 0 0 auto;
+  min-width: 58px;
+}
+
+.db-kv-v {
+  color: var(--ink-charcoal);
+  flex: 1 1 180px;
+  min-width: 0;
+  word-break: break-word;
+}
+
+

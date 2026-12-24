@@ -1543,8 +1543,225 @@
     }
   }
 
+  function renderViewModeBar() {
+    const diarySheet = document.getElementById('diary-sheet-root');
+    const dayNav = document.getElementById('day-nav-root');
+    const dbRoot = document.getElementById('travel-db-root');
+    const isDb = state.viewMode === 'travel-db';
+
+    document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+      const active = btn.dataset.viewMode === state.viewMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (diarySheet) diarySheet.style.display = isDb ? 'none' : '';
+    if (dayNav) dayNav.style.display = isDb ? 'none' : '';
+    if (dbRoot) dbRoot.style.display = isDb ? '' : 'none';
+  }
+
+  function renderTravelDatabase() {
+    const root = document.getElementById('travel-db-root');
+    if (!root) return;
+    const db = state.travelDb;
+    if (!db) {
+      root.innerHTML = `<div class="disclaimer-box">暫時未能讀取 <code>data/travel-database.json</code>。</div>`;
+      return;
+    }
+
+    const cats = [
+      { key: 'all', label: `全部 (${db.stats?.total_records || 0})` },
+      { key: 'destinations', label: `🗺️ 地區路線 (${db.stats?.destinations || 0})` },
+      { key: 'restaurants', label: `🍜 餐廳美食 (${db.stats?.restaurants || 0})` },
+      { key: 'hotels', label: `🏨 酒店住宿 (${db.stats?.hotels || 0})` },
+      { key: 'attractions', label: `🏔️ 景點貼士 (${db.stats?.attractions || 0})` },
+      { key: 'packing_and_tips', label: `🎒 穿搭避雷 (${db.stats?.packing_and_tips || 0})` }
+    ];
+
+    const q = String(state.dbQuery || '').trim().toLowerCase();
+    const activeCat = state.dbCategory || 'all';
+    const includedDays = (db.source_coverage?.included_grok_days || []).map((d) => `Day ${d.day}`).join('、') || '暫無';
+    const excludedPilots = (db.source_coverage?.excluded_pilot_days || []).map((d) => `Day ${d.day} 試演繹`).join('、');
+
+    const recordSets = [
+      { cat: 'destinations', badge: '地區路線', tone: 'mist', items: db.destinations || [] },
+      { cat: 'restaurants', badge: '餐廳美食', tone: 'terracotta', items: db.restaurants || [] },
+      { cat: 'hotels', badge: '酒店住宿', tone: 'pine', items: db.hotels || [] },
+      { cat: 'attractions', badge: '景點實景', tone: 'moss', items: db.attractions || [] },
+      { cat: 'packing_and_tips', badge: '穿搭避雷', tone: 'mustard', items: db.packing_and_tips || [] }
+    ];
+
+    const cards = [];
+    recordSets.forEach((group) => {
+      if (activeCat !== 'all' && activeCat !== group.cat) return;
+      group.items.forEach((rec) => {
+        const hay = JSON.stringify(rec).toLowerCase();
+        if (q && !hay.includes(q)) return;
+
+        let title = rec.name || rec.title || rec.route || rec.id;
+        let rows = [];
+        if (group.cat === 'destinations') {
+          rows = [
+            ['地區', rec.region],
+            ['路線', rec.route],
+            ['交通', rec.road_and_transport],
+            ['天氣', rec.weather],
+            ['摘要', rec.route_summary]
+          ];
+        } else if (group.cat === 'restaurants') {
+          rows = [
+            ['餐別', `${rec.meal_type || ''} · ${rec.region || ''}`],
+            ['招牌菜', rec.signature_dishes],
+            ['價錢', rec.price],
+            ['時間', rec.hours],
+            ['避雷', rec.avoid_pitfalls],
+            ['老實講', rec.honest_verdict],
+            ['貼士', rec.tips_for_chad]
+          ];
+        } else if (group.cat === 'hotels') {
+          rows = [
+            ['地區', rec.region],
+            ['房型', rec.room_type],
+            ['價錢', rec.price],
+            ['暖氣設施', rec.heating_and_facilities],
+            ['優點', rec.pros],
+            ['避雷', rec.cons_and_avoid],
+            ['實測', rec.honest_verdict]
+          ];
+        } else if (group.cat === 'attractions') {
+          rows = [
+            ['類別', `${rec.category || ''} · ${rec.region || ''}`],
+            ['門票', rec.ticket_price],
+            ['時段', rec.best_time],
+            ['交通', rec.transport],
+            ['實景貼士', rec.field_tips],
+            ['隱藏秘技', rec.secret_tip]
+          ];
+        } else {
+          rows = [
+            ['分類', `${rec.category || ''} · ${rec.region || ''}`],
+            ['氣溫', rec.temp_range],
+            ['詳情', rec.detail]
+          ];
+        }
+
+        const kvHtml = rows
+          .filter((r) => r[1] && String(r[1]).trim())
+          .map(
+            (r) => `
+            <div class="db-kv-row">
+              <span class="db-kv-k">${esc(r[0])}</span>
+              <span class="db-kv-v">${esc(r[1])}</span>
+            </div>`
+          )
+          .join('');
+
+        cards.push(`
+          <article class="db-record-card">
+            <div class="db-record-head">
+              <span class="diary-badge diary-badge--${group.tone}">${esc(group.badge)}</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="status-badge status-badge--mist">${esc(rec.day_label || `Day ${rec.day}`)}</span>
+                <button type="button" class="btn btn--sm" data-db-jump-day="${rec.day}">睇原文 Day ${rec.day}</button>
+              </div>
+            </div>
+            <h3 class="db-record-title">${esc(title)}</h3>
+            <div class="db-kv-list">${kvHtml}</div>
+          </article>
+        `);
+      });
+    });
+
+    root.innerHTML = `
+      <div class="washi-tape-row">
+        <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
+        <span class="date-sync-pill">v4.0 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
+        <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
+      </div>
+
+      <div class="section-eyebrow">PERSONAL TRAVEL DATABASE · CHAD'S VERIFIED ARCHIVE</div>
+      <h2 class="section-title">
+        <span>Chad 個人旅遊 Database</span>
+        <span class="status-badge status-badge--moss">純真實原稿（已收錄 ${esc(includedDays)}）</span>
+      </h2>
+
+      <div class="disclaimer-box">
+        本資料庫由 <strong>Grok Bot 蛋蛋</strong>不可篡改歸檔原稿自動結構化抽取（<code>data/travel-database.json</code>），可直接接駁個人旅遊 App。
+        ${excludedPilots ? `已自動排除試驗版（${esc(excludedPilots)}）以防污染真實旅遊數據。` : ''}
+      </div>
+
+      <div class="db-toolbar">
+        <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋地區、餐廳、招牌菜、酒店、價錢、貼士（例：拌麵、地暖、原行網）…" />
+        <a class="btn btn--sm" href="./data/travel-database.json" target="_blank" rel="noopener noreferrer">開啟 JSON API</a>
+        <button type="button" class="btn btn--sm btn--primary" id="btn-export-travel-db">匯出 JSON</button>
+      </div>
+
+      <div class="db-filter-row" role="group" aria-label="資料庫分類篩選">
+        ${cats
+          .map(
+            (c) => `
+            <button type="button" class="db-filter-pill ${activeCat === c.key ? 'is-active' : ''}" data-db-cat="${c.key}">
+              ${esc(c.label)}
+            </button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="db-card-grid">
+        ${cards.length ? cards.join('') : '<div class="awaiting-drop-card">未找到符合關鍵字嘅旅遊紀錄，試下清空搜尋詞或切換「全部」分類。</div>'}
+      </div>
+    `;
+
+    const searchInput = document.getElementById('db-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.dbQuery = e.target.value;
+        renderTravelDatabase();
+        const nextInput = document.getElementById('db-search-input');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+        }
+      });
+    }
+
+    root.querySelectorAll('[data-db-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.dbCategory = btn.dataset.dbCat;
+        renderTravelDatabase();
+      });
+    });
+
+    root.querySelectorAll('[data-db-jump-day]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const td = Number(btn.dataset.dbJumpDay);
+        state.viewMode = 'diary';
+        await loadDayData(td);
+        state.engine.updateBrowserUrl({ day: td, includeRev: false });
+        renderAll();
+      });
+    });
+
+    const expBtn = document.getElementById('btn-export-travel-db');
+    if (expBtn) {
+      expBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dandan_travel_database.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已匯出 dandan_travel_database.json');
+      });
+    }
+  }
+
   function renderAll() {
     renderLanguageSwitcher();
+    renderViewModeBar();
     renderMultiDayNavigator();
     renderHeader();
     renderCharacterStudio();
@@ -1553,33 +1770,49 @@
     renderTimelineSection();
     renderRouteMapSection();
     renderDiaryEntries();
+    renderTravelDatabase();
     renderFooter();
   }
 
   async function init() {
     try {
-      const [charData, daysIndex, routePlan, growthLog] = await Promise.all([
+      const [charData, daysIndex, routePlan, growthLog, travelDb] = await Promise.all([
         window.DanDanEngine.loadJsonResource('./data/character-data.json', 'CHARACTER_DATA'),
         window.DanDanEngine.loadJsonResource('./data/days-index.json', 'DAYS_INDEX'),
         window.DanDanEngine.loadJsonResource('./data/route-plan-12days.json', 'ROUTE_PLAN'),
-        window.DanDanEngine.loadJsonResource('./canon-kit/DANDAN_GROWTH_LOG.json', 'GROWTH_LOG').catch(() => null)
+        window.DanDanEngine.loadJsonResource('./canon-kit/DANDAN_GROWTH_LOG.json', 'GROWTH_LOG').catch(() => null),
+        window.DanDanEngine.loadJsonResource('./data/travel-database.json', 'TRAVEL_DATABASE').catch(() => null)
       ]);
 
       state.daysIndex = daysIndex;
       state.routePlan = routePlan;
       state.growthLog = growthLog;
+      state.travelDb = travelDb;
+      state.dbCategory = 'all';
+      state.dbQuery = '';
       state.engine = new window.DanDanEngine.CharacterEvolutionEngine(charData);
       state.selectedMilestoneAge = state.engine.getLivingAge().appearanceAge;
 
       const params = new URLSearchParams(window.location.search);
+      state.viewMode = params.get('view') === 'travel-db' ? 'travel-db' : 'diary';
       const requestedDay = Number(params.get('day')) || daysIndex.default_day;
       await loadDayData(requestedDay);
       state.diffAfterId = state.engine.getCurrentRevision().revision_id;
 
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.viewMode;
+          renderViewModeBar();
+          if (state.viewMode === 'travel-db') renderTravelDatabase();
+        });
+      });
+
       window.__DANDAN_APP__ = {
         get engine() { return state.engine; },
         get data() { return state.engine.data; },
+        get travelDb() { return state.travelDb; },
         get currentDay() { return state.currentDayNum; },
+        get viewMode() { return state.viewMode; },
         loadDayData,
         renderAll
       };
