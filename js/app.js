@@ -1,19 +1,107 @@
 /**
- * app.js
- * Pure data-driven UI renderer for 《蛋蛋ちゃん の 手帳 · 新疆篇》.
- * All character outfits, revisions, palettes, DNA, and diary entries come
- * exclusively from CHARACTER_DATA and DIARY_DATA JSON.
+ * app.js (v2.0)
+ * Multi-Day Data-Driven Interactive Techo Renderer for 《蛋蛋ちゃん の 手帳・新疆篇》
+ * Supports Day 5 (full Grok preservation + upgrades) through Day 12 -> Bangkok Arc,
+ * Real-Time Nov 2 Birthday Growth Engine (15 -> 20 lock), 7-Point Facial Micro-Features,
+ * Outdoor/Indoor Coat Toggle, Travel Stamp Passport, Secret Tips, Photo Lightbox,
+ * and Portable Cross-Platform Cloud Sync Kit (Grok Bot / Gemini / Claude / Antigravity).
  */
 (function () {
   'use strict';
 
+  const I18N = {
+    zh: {
+      lang_name: '中文',
+      char_studio_eyebrow: '01 · 永久人物 ID × 實時成長演進系統',
+      char_studio_title: '蛋蛋ちゃん 漸進精修・實時成長與 Canon 防走樣鎖',
+      perm_link_label: '永久主連結（升版／跨日永不變動）',
+      preview_link_label: '版本／指定日預覽連結',
+      copy_btn: '複製連結',
+      rollback_v1_btn: '一鍵回滾 v1.0',
+      add_rev_btn: '+ 新增改進版',
+      test_fallback_btn: '測試破圖降級',
+      export_json_btn: '匯出 JSON',
+      import_json_btn: '匯入 JSON',
+      reset_local_btn: '重置本機記錄',
+      dna_section_title: 'LOCKED CANON DNA（嚴禁走樣紅線）',
+      expr_section_title: '官方 6 格表情同步（點擊即時切換 Q 版表情）',
+      diff_section_title: 'Before / After 版本欄位對比',
+      outfit_card_title: '今日のコーデ · 實景穿搭＋室內外切換',
+      closeup_title: '每日面部微特徵特寫成長檔（點擊放大檢視細節）',
+      timeline_title: '今日のタイムライン',
+      map_title: '行過嘅路',
+      diary_title: '02 · 實景互動行程手記（含美食與實住評測）',
+      tips_title: '寫俾 Chad & Nicha｜今日冬季實戰貼士',
+      reflection_title: '今日の反省',
+      footer_sync_label: '頁首／頁尾統一更新日期'
+    },
+    jp: {
+      lang_name: '日本語',
+      char_studio_eyebrow: '01 · 固定ID × リアルタイム成長システム',
+      char_studio_title: '蛋蛋ちゃん 段階ブラッシュアップ＆公式DNAロック',
+      perm_link_label: '永久固定リンク（更新しても不変）',
+      preview_link_label: 'バージョン・日付プレビュー',
+      copy_btn: 'コピー',
+      rollback_v1_btn: 'v1.0へロールバック',
+      add_rev_btn: '+ 改良版を追加',
+      test_fallback_btn: '画像エラー退避テスト',
+      export_json_btn: 'JSON書出',
+      import_json_btn: 'JSON読込',
+      reset_local_btn: '保存を初期化',
+      dna_section_title: 'LOCKED CANON DNA（崩れ防止ルール）',
+      expr_section_title: '公式6表情シート連動（クリックでミニキャラ切替）',
+      diff_section_title: 'Before / After バージョン差分比較',
+      outfit_card_title: '今日のコーデ · 屋外／室内モード切替',
+      closeup_title: '毎日の顔パーツ微細成長ポートレート',
+      timeline_title: '今日のタイムライン',
+      map_title: '歩いたルート（行過嘅路）',
+      diary_title: '02 · リアル写真＋AI合成ダイアリー',
+      tips_title: 'Chad & Nicha への冬旅実践メモ',
+      reflection_title: '今日の反省',
+      footer_sync_label: 'ヘッダー・フッター統一更新日'
+    },
+    th: {
+      lang_name: 'ไทย',
+      char_studio_eyebrow: '01 · ระบบ ID ตัวละครถาวร & การเติบโตตามเวลาจริง',
+      char_studio_title: 'DanDan ระบบล็อก Canon DNA และอัปเกรดรายละเอียดใบหน้า',
+      perm_link_label: 'ลิงก์ถาวรหลัก (ไม่เปลี่ยนเมื่ออัปเวอร์ชัน)',
+      preview_link_label: 'ลิงก์พรีวิวเวอร์ชันและวัน',
+      copy_btn: 'คัดลอก',
+      rollback_v1_btn: 'ย้อนกลับ v1.0',
+      add_rev_btn: '+ เพิ่มเวอร์ชันใหม่',
+      test_fallback_btn: 'ทดสอบรูปลิงก์เสีย',
+      export_json_btn: 'ส่งออก JSON',
+      import_json_btn: 'นำเข้า JSON',
+      reset_local_btn: 'รีเซ็ตข้อมูลเครื่อง',
+      dna_section_title: 'LOCKED CANON DNA (ห้ามเพี้ยนจากต้นฉบับ)',
+      expr_section_title: 'สีหน้ามาตรฐาน 6 แบบ (คลิกเพื่อเปลี่ยนตัวจิบิ)',
+      diff_section_title: 'เปรียบเทียบ Before / After ระหว่างเวอร์ชัน',
+      outfit_card_title: 'ชุดวันนี้ (今日のコーデ) · สลับโหมดในร่ม/กลางแจ้ง',
+      closeup_title: 'ภาพโคลสอัปรายละเอียดใบหน้าประจำวัน',
+      timeline_title: 'ไทม์ไลน์วันนี้ (今日のタイムライン)',
+      map_title: 'เส้นทางวันนี้ (行過嘅路)',
+      diary_title: '02 · บันทึกการเดินทาง ภาพจริง อาหาร & รีวิวโรงแรม',
+      tips_title: 'ทิปส์ฤดูหนาวสำหรับ Chad & Nicha',
+      reflection_title: 'บันทึกทบทวนวันนี้ (今日の反省)',
+      footer_sync_label: 'วันที่อัปเดตตรงกันทั้งหัวและท้ายหน้า'
+    }
+  };
+
   const state = {
     engine: null,
+    daysIndex: null,
+    routePlan: null,
+    growthLog: null,
+    dayCache: {},
+    currentDayNum: 6,
     diary: null,
     lang: 'zh',
     diffBeforeId: 'v1.0',
     diffAfterId: null,
-    viewingCanonSheetId: null
+    viewingCanonSheetId: null,
+    selectedMilestoneAge: 15,
+    indoorMode: false,
+    roadmapOpen: false
   };
 
   function esc(str) {
@@ -25,8 +113,7 @@
   }
 
   function t(key) {
-    const dict = state.diary?.i18n?.[state.lang] || state.diary?.i18n?.zh || {};
-    return dict[key] || key;
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
   }
 
   let toastTimer = null;
@@ -36,7 +123,7 @@
     el.textContent = msg;
     el.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2900);
   }
 
   async function copyText(text, okMsg) {
@@ -55,8 +142,19 @@
       }
       showToast(okMsg || '已複製到剪貼簿');
     } catch (_err) {
-      showToast('請手動選取並複製連結');
+      showToast('請手動選取並複製');
     }
+  }
+
+  function openLightbox(src, caption) {
+    const box = document.getElementById('photo-lightbox');
+    const img = document.getElementById('lightbox-img');
+    const cap = document.getElementById('lightbox-caption');
+    if (!box || !img) return;
+    img.src = src;
+    img.alt = caption || 'DanDan Photo Preview';
+    cap.textContent = caption || '';
+    box.classList.add('is-open');
   }
 
   function timelineIconSvg(kind) {
@@ -74,9 +172,27 @@
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"><ellipse cx="9" cy="10" rx="2.5" ry="4"/><ellipse cx="15.5" cy="14" rx="2.5" ry="4"/></svg>`;
       case 'cup':
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"><path d="M7 8h10l-1.2 12H8.2L7 8Z"/><path d="M12 8 14 4"/></svg>`;
+      case 'hotel':
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 14h18"/><circle cx="8" cy="9" r="2"/></svg>`;
       case 'moon':
       default:
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></svg>`;
+    }
+  }
+
+  async function loadDayData(dayNum) {
+    const entry = state.daysIndex.published_days.find((d) => d.day === Number(dayNum)) || state.daysIndex.published_days[state.daysIndex.published_days.length - 1];
+    if (!state.dayCache[entry.day]) {
+      state.dayCache[entry.day] = await window.DanDanEngine.loadJsonResource(entry.data_file, `DAY_${entry.day}_DATA`);
+    }
+    state.currentDayNum = entry.day;
+    state.diary = state.dayCache[entry.day];
+    state.indoorMode = false;
+    // Sync displayed character revision to that day's outfit if user isn't explicitly overriding ?rev=
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('rev') && entry.revision_id && state.engine.findRevision(entry.revision_id)) {
+      state.engine.previewRevisionId = entry.revision_id === state.engine.data.active_revision_id ? null : entry.revision_id;
+      state.diffAfterId = entry.revision_id;
     }
   }
 
@@ -110,17 +226,106 @@
     });
   }
 
+  function renderMultiDayNavigator() {
+    const root = document.getElementById('day-nav-root');
+    if (!root || !state.daysIndex || !state.routePlan) return;
+
+    const publishedCount = state.routePlan.days.filter((d) => d.status === 'published' || d.status === 'book1_archive').length;
+    const stampsCount = Object.keys(state.engine.collectedStamps || {}).length;
+
+    root.innerHTML = `
+      <div class="day-nav-card">
+        <div class="day-tabs-row">
+          ${state.daysIndex.published_days
+            .map(
+              (d) => `
+              <button type="button"
+                      class="day-tab-btn ${d.day === state.currentDayNum ? 'is-active' : ''}"
+                      data-switch-day="${d.day}">
+                <span>${esc(d.badge)}</span>
+                <span class="day-tab-sub">${esc(d.short_label)}</span>
+              </button>`
+            )
+            .join('')}
+          <button type="button" class="btn btn--sm" id="btn-toggle-roadmap">
+            ${state.roadmapOpen ? '收起' : '展開'} 12 日新疆→曼谷大環線 (${publishedCount}/12)
+          </button>
+          <span class="status-badge status-badge--mustard" id="passport-stamp-count">集章護照 ${stampsCount}/12</span>
+        </div>
+
+        <div class="roadmap-summary-bar">
+          <span>不重複順路路線：烏魯木齊 → 禾木 → 喀納斯 → 布爾津 → 魔鬼城 → 賽里木湖 → 伊寧／天鵝泉 → 飛返烏魯木齊 → <strong>Day 12 飛返曼谷開啟網紅打卡日常</strong></span>
+          <span>每朝 07:30 BKK 自動更新 1 日</span>
+        </div>
+
+        ${
+          state.roadmapOpen
+            ? `
+          <div class="roadmap-grid">
+            ${state.routePlan.days
+              .map((d) => {
+                const isPub = d.status === 'published';
+                const isCur = d.day === state.currentDayNum;
+                const badgeClass = isCur
+                  ? 'status-badge--moss'
+                  : isPub
+                  ? 'status-badge--mist'
+                  : d.status === 'book1_archive'
+                  ? 'status-badge--mustard'
+                  : '';
+                const statusText = isCur
+                  ? '正在閱讀'
+                  : isPub
+                  ? '已發佈・點擊閱讀'
+                  : d.status === 'book1_archive'
+                  ? '第 1 本已保留'
+                  : `預定 ${d.publish_bkk_date || '每日 07:30'} 發佈`;
+                return `
+                  <div class="roadmap-item ${isPub ? 'is-published' : ''} ${isCur ? 'is-current' : ''}" ${isPub ? `data-jump-day="${d.day}" style="cursor:pointer;"` : ''}>
+                    <div class="roadmap-item-head">
+                      <span>Day ${d.day} · ${esc(d.date.slice(5))} (${esc(d.weekday)})</span>
+                      <span class="status-badge ${badgeClass}">${esc(statusText)}</span>
+                    </div>
+                    <div style="font-weight:700;color:var(--ink-charcoal);margin-bottom:2px;">${esc(d.route)}</div>
+                    <div style="color:var(--ink-muted);font-size:0.73rem;">住：${esc(d.stay)}</div>
+                  </div>`;
+              })
+              .join('')}
+          </div>`
+            : ''
+        }
+      </div>
+    `;
+
+    root.querySelectorAll('[data-switch-day], [data-jump-day]').forEach((el) => {
+      el.addEventListener('click', async () => {
+        const targetDay = Number(el.dataset.switchDay || el.dataset.jumpDay);
+        if (targetDay === state.currentDayNum) return;
+        await loadDayData(targetDay);
+        state.engine.updateBrowserUrl({ day: targetDay, includeRev: false });
+        renderAll();
+        showToast(`已切換至 Day ${targetDay}（永久人物主連結 ?id=dandan_01 不變）`);
+      });
+    });
+
+    document.getElementById('btn-toggle-roadmap').addEventListener('click', () => {
+      state.roadmapOpen = !state.roadmapOpen;
+      renderMultiDayNavigator();
+    });
+  }
+
   function renderHeader() {
     const m = state.diary.meta;
     const engine = state.engine;
     const curRev = engine.getCurrentRevision();
     const dna = engine.data.immutable_dna;
+    const isStamped = Boolean(engine.collectedStamps[`day_${state.currentDayNum}`]);
 
     const bookTab = document.getElementById('book-tab');
     if (bookTab) bookTab.textContent = m.book_badge;
 
     const prevBook = document.getElementById('prev-book-chip');
-    if (prevBook) prevBook.textContent = `${t('nav_book1')} · ${dna.id}`;
+    if (prevBook) prevBook.textContent = `${m.prev_book_label} · ${dna.id}`;
 
     const headerDate = document.getElementById('header-date-sync');
     if (headerDate) {
@@ -133,12 +338,13 @@
           <div class="series-pill">${esc(m.series_title)}</div>
           <h1 class="hero-title">${esc(m.headline)}</h1>
           <div class="hero-meta-line">${esc(m.route_summary)}</div>
-          <div class="hero-meta-line">${esc(m.wake_sleep)}</div>
+          <div class="hero-meta-line">${esc(m.wake_sleep)}${m.weather ? ` · ${esc(m.weather)}` : ''}</div>
         </div>
-        <div class="stamp-seal" aria-label="Kanas Stamp">
+        <button type="button" class="stamp-seal ${isStamped ? 'is-stamped' : ''}" id="btn-day-stamp" title="點擊幫蛋蛋蓋旅行印章">
           <span class="stamp-date">${esc(m.stamp_month_day)}</span>
           <span class="stamp-place">${esc(m.stamp_place)}</span>
-        </div>
+          <span class="stamp-hint">${isStamped ? '✓ 已集章' : '點我集章'}</span>
+        </button>
       </div>
 
       <div class="disclaimer-box">${esc(m.disclaimer)}</div>
@@ -159,6 +365,13 @@
         <p>${esc(m.intro_bubble)}</p>
       </div>
     `;
+
+    document.getElementById('btn-day-stamp').addEventListener('click', () => {
+      const added = engine.toggleStamp(state.currentDayNum, `${m.stamp_month_day} ${m.stamp_place}`);
+      renderHeader();
+      renderMultiDayNavigator();
+      showToast(added ? `已蓋上 Day ${state.currentDayNum}「${m.stamp_place}」紀念章！` : `已取消 Day ${state.currentDayNum} 印章`);
+    });
   }
 
   function renderCharacterStudio() {
@@ -166,9 +379,10 @@
     const data = engine.data;
     const dna = data.immutable_dna;
     const curRev = engine.getCurrentRevision();
+    const ageInfo = engine.getLivingAge();
     const isPreviewingOther = Boolean(engine.previewRevisionId && engine.previewRevisionId !== data.active_revision_id);
     const permanentUrl = engine.getPermanentUrl();
-    const previewUrl = engine.getRevisionPreviewUrl(curRev.revision_id);
+    const previewUrl = engine.getRevisionPreviewUrl(curRev.revision_id, state.currentDayNum);
 
     if (!state.diffAfterId || !engine.findRevision(state.diffAfterId)) {
       state.diffAfterId = curRev.revision_id;
@@ -181,6 +395,9 @@
     const viewingSheet = state.viewingCanonSheetId
       ? dna.canon_reference_sheets.find((s) => s.id === state.viewingCanonSheetId)
       : null;
+    const activeMilestone =
+      (data.growth_milestones || []).find((m) => m.age === state.selectedMilestoneAge) ||
+      (data.growth_milestones || [])[0];
 
     const root = document.getElementById('character-studio-root');
     root.innerHTML = `
@@ -189,7 +406,7 @@
         <span>${esc(t('char_studio_title'))}</span>
         <span class="status-badge status-badge--moss">ID: ${esc(data.character_id)}</span>
         <span class="status-badge status-badge--mist">${esc(curRev.revision_id)}</span>
-        ${engine.hasLocalOverride ? '<span class="status-badge status-badge--mustard">localStorage 已同步</span>' : ''}
+        <span class="status-badge status-badge--mustard">實時 ${esc(ageInfo.displayAgeText)}</span>
       </h2>
 
       <div class="studio-card">
@@ -218,11 +435,49 @@
           </div>
         </div>
 
+        <!-- Real-Time Living Age Growth Axis (Nov 2 Birthday: Age 15 -> 20 Maturity Lock) -->
+        <div class="growth-panel">
+          <div class="growth-header">
+            <span class="axis-title">真實時間成長引擎（11 月 2 日生日 · 15 歲 → 20 歲外貌定型）</span>
+            <span class="status-badge status-badge--moss">
+              ${ageInfo.isMaturityLocked ? '已達 20 歲成熟定型' : `距滿 ${ageInfo.nextAge} 歲尚餘 ${ageInfo.daysToNextBday} 日`}
+            </span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--ink-muted);">
+            出生基準：<strong>${esc(dna.birth_date)}（${esc(dna.birthday_display)}）</strong> · 當前實時年齡：<strong>${esc(ageInfo.displayAgeText)}</strong> ·
+            ${ageInfo.alcoholRestricted ? '<strong style="color:var(--accent-terracotta);">未滿 18 歲嚴格唔飲酒</strong>' : '已成年'}
+          </div>
+          <div class="growth-bar-track" aria-label="15 to 20 growth progress">
+            <div class="growth-bar-fill" style="width:${Math.max(8, ageInfo.growthProgressPct)}%"></div>
+          </div>
+          <div class="growth-milestones-row">
+            ${(data.growth_milestones || [])
+              .map(
+                (ms) => `
+                <button type="button"
+                        class="milestone-chip ${ms.age === state.selectedMilestoneAge ? 'is-active' : ''}"
+                        data-milestone-age="${ms.age}">
+                  <div style="font-weight:800;">${ms.age} 歲${ms.age === 20 ? '定型' : ''}</div>
+                  <div style="font-size:0.66rem;opacity:0.84;">${ms.height_cm}cm</div>
+                </button>`
+              )
+              .join('')}
+          </div>
+          ${
+            activeMilestone
+              ? `<div class="milestone-detail-box">
+                   <strong>${activeMilestone.age} 歲｜${esc(activeMilestone.school_stage)}（${esc(activeMilestone.year_label)} · 約 ${activeMilestone.height_cm}cm）</strong><br/>
+                   ${esc(activeMilestone.face_body_evolution)}
+                 </div>`
+              : ''
+          }
+        </div>
+
         <!-- Version Evolution Axis -->
         <div class="evolution-axis-wrap">
           <div class="axis-header">
-            <span class="axis-title">版本演進軸（Stage 1 → Stage 2 → Stage 3+ 漸進美化）</span>
-            <span style="font-size:0.75rem;color:var(--ink-muted);">目前主版本：<strong>${esc(data.active_revision_id)}</strong>${isPreviewingOther ? `（正預覽 ${esc(curRev.revision_id)}）` : ''}</span>
+            <span class="axis-title">版本演進軸（Stage 1 → Stage 2 → Stage 3 → Stage 4+ 漸進美化）</span>
+            <span style="font-size:0.75rem;color:var(--ink-muted);">主版本：<strong>${esc(data.active_revision_id)}</strong>${isPreviewingOther ? `（正預覽 ${esc(curRev.revision_id)}）` : ''}</span>
           </div>
 
           <div class="axis-track" id="version-axis-track">
@@ -259,6 +514,7 @@
             <button type="button" class="btn btn--sm" id="btn-test-fallback">${esc(t('test_fallback_btn'))}</button>
             <button type="button" class="btn btn--sm" id="btn-export-json">${esc(t('export_json_btn'))}</button>
             <button type="button" class="btn btn--sm" id="btn-import-json">${esc(t('import_json_btn'))}</button>
+            <button type="button" class="btn btn--sm btn--primary" id="btn-open-cloud-kit">Grok / 跨平台接管套件</button>
             <button type="button" class="btn btn--danger btn--sm" id="btn-reset-local">${esc(t('reset_local_btn'))}</button>
           </div>
         </div>
@@ -266,7 +522,7 @@
         <!-- Main Showcase: Portrait + Locked Canon DNA -->
         <div class="showcase-grid">
           <div class="portrait-card">
-            <div class="portrait-frame ${viewingSheet || curRev.revision_id === 'v1.0' ? 'portrait-frame--sheet' : ''}">
+            <div class="portrait-frame ${viewingSheet || curRev.revision_id === 'v1.0' ? 'portrait-frame--sheet' : ''}" id="portrait-frame-clickable" style="cursor:zoom-in;">
               <span class="portrait-stage-badge" id="portrait-stage-badge">
                 ${viewingSheet ? `官方基準 ${esc(viewingSheet.code)}` : `${esc(curRev.revision_id)} · ${esc(curRev.stage_label)}`}
               </span>
@@ -294,7 +550,7 @@
                           class="canon-thumb ${state.viewingCanonSheetId === sheet.id ? 'is-viewing' : ''}"
                           data-sheet-id="${esc(sheet.id)}"
                           title="${esc(sheet.label)}">
-                    <img src="${esc(sheet.src)}" alt="${esc(sheet.label)}" loading="lazy" />
+                    <img src="${esc(sheet.src)}" alt="${esc(sheet.label)}" />
                     <span>${esc(sheet.code)} · ${esc(sheet.label)}</span>
                   </button>`
                 )
@@ -314,8 +570,8 @@
                 <span class="dna-val"><strong>${esc(dna.name_en)}（${esc(dna.name_zh)}／${esc(dna.name_jp)}）</strong> · ID <code>${esc(dna.id)}</code></span>
               </li>
               <li class="dna-item">
-                <span class="dna-key">年齡體型</span>
-                <span class="dna-val">${esc(dna.age)} 歲（${esc(dna.grade)} · ${esc(dna.height_cm)}cm）· <strong>唔飲酒</strong></span>
+                <span class="dna-key">生日成長</span>
+                <span class="dna-val">${esc(dna.birthday_display)} · 實時 <strong>${esc(ageInfo.displayAgeText)}</strong>（15→20 歲定型）· <strong>唔飲酒</strong></span>
               </li>
               <li class="dna-item">
                 <span class="dna-key">鎖定髮色</span>
@@ -326,7 +582,7 @@
                 <span class="dna-val"><span class="swatch-dot" style="background:${esc(dna.eyes.color_hex)}"></span>${esc(dna.eyes.style)}・${esc(dna.eyes.tone)}</span>
               </li>
               <li class="dna-item">
-                <span class="dna-key">五官特徵</span>
+                <span class="dna-key">美人痣</span>
                 <span class="dna-val">${esc(dna.face_detail.beauty_mark)}</span>
               </li>
             </ul>
@@ -346,11 +602,11 @@
 
             <div class="chibi-sync-box">
               <div class="chibi-stage-svg" id="studio-chibi-svg">
-                ${window.DanDanChibi.renderFullChibi(dna, curRev, engine.selectedExpressionId)}
+                ${window.DanDanChibi.renderFullChibi(dna, curRev, engine.selectedExpressionId, { indoorMode: state.indoorMode })}
               </div>
               <div class="chibi-sync-info">
                 <h4>Q 版同步驗證（${esc(curRev.revision_id)}）</h4>
-                <p>髮色實時綁定 <code>${esc(dna.hair.color_hex)}</code>，穿搭隨 <code>CHARACTER_DATA</code> 版本切換同步更新。</p>
+                <p>髮色實時綁定 <code>${esc(dna.hair.color_hex)}</code>，並保留左臉頰美人痣與當前版本穿搭。</p>
                 <p style="margin-top:4px;color:var(--accent-pine);font-weight:600;">${esc(curRev.title)}</p>
               </div>
             </div>
@@ -401,12 +657,12 @@
           <div class="diff-list">
             <div class="diff-row">
               <div class="diff-row-head">
-                <span class="diff-field-label">LOCKED CANON DNA（主連結・銀灰髮 #C2C2C6・暖灰棕眼・15歲唔飲酒）</span>
+                <span class="diff-field-label">LOCKED CANON DNA（主連結・銀灰髮 #C2C2C6・左臉頰美人痣・11/2 生日）</span>
                 <span class="status-badge status-badge--moss">LOCKED · 零走樣</span>
               </div>
               <div class="diff-cols">
-                <div class="diff-cell"><span class="diff-cell-tag">${esc(diffResult.baseRev.revision_id)}</span><code>?id=${esc(data.character_id)}</code> · 銀灰短微捲鮑伯頭 (${esc(dna.hair.color_hex)})</div>
-                <div class="diff-cell"><span class="diff-cell-tag">${esc(diffResult.targetRev.revision_id)}</span><code>?id=${esc(data.character_id)}</code> · 銀灰短微捲鮑伯頭 (${esc(dna.hair.color_hex)})</div>
+                <div class="diff-cell"><span class="diff-cell-tag">${esc(diffResult.baseRev.revision_id)}</span><code>?id=${esc(data.character_id)}</code> · 銀灰鮑伯頭 (${esc(dna.hair.color_hex)})</div>
+                <div class="diff-cell"><span class="diff-cell-tag">${esc(diffResult.targetRev.revision_id)}</span><code>?id=${esc(data.character_id)}</code> · 銀灰鮑伯頭 (${esc(dna.hair.color_hex)})</div>
               </div>
             </div>
             ${diffResult.rows
@@ -429,12 +685,15 @@
       </div>
     `;
 
-    // Bind Portrait Image with Canon Fallback
+    // Bind Portrait Image with Canon Fallback + Lightbox
     const portraitImg = document.getElementById('active-character-portrait');
     const fallbackBanner = document.getElementById('portrait-fallback-banner');
     const targetSrc = viewingSheet ? viewingSheet.src : curRev.portrait_url;
     const targetAlt = viewingSheet ? viewingSheet.label : `${dna.name_en} ${curRev.revision_id} ${curRev.title}`;
     engine.applyImageWithCanonFallback(portraitImg, fallbackBanner, targetSrc, targetAlt);
+    document.getElementById('portrait-frame-clickable').addEventListener('click', () => {
+      openLightbox(portraitImg.src, targetAlt);
+    });
 
     // Wire Copy Buttons
     document.getElementById('btn-copy-permanent').addEventListener('click', () => {
@@ -442,6 +701,14 @@
     });
     document.getElementById('btn-copy-preview').addEventListener('click', () => {
       copyText(previewUrl, `已複製 ${curRev.revision_id} 預覽連結`);
+    });
+
+    // Wire Growth Milestones
+    root.querySelectorAll('[data-milestone-age]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedMilestoneAge = Number(btn.dataset.milestoneAge);
+        renderCharacterStudio();
+      });
     });
 
     // Wire Revision Axis Nodes
@@ -497,6 +764,7 @@
     });
 
     document.getElementById('btn-import-json').addEventListener('click', openJsonModal);
+    document.getElementById('btn-open-cloud-kit').addEventListener('click', openCloudKitModal);
 
     document.getElementById('btn-reset-local').addEventListener('click', () => {
       state.viewingCanonSheetId = null;
@@ -507,7 +775,6 @@
       showToast('已重置本機 localStorage，恢復官方出廠 CHARACTER_DATA');
     });
 
-    // Wire Canon Sheet Thumbnails
     root.querySelectorAll('.canon-thumb').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sid = btn.dataset.sheetId;
@@ -524,15 +791,12 @@
       });
     }
 
-    // Wire Palette Swatch Copy
     root.querySelectorAll('.palette-swatch-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const hex = btn.dataset.copyHex;
-        copyText(hex, `已複製官方色碼 ${hex}`);
+        copyText(btn.dataset.copyHex, `已複製官方色碼 ${btn.dataset.copyHex}`);
       });
     });
 
-    // Wire Expression Switcher
     root.querySelectorAll('.expr-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         engine.selectedExpressionId = btn.dataset.exprId;
@@ -540,7 +804,6 @@
       });
     });
 
-    // Wire Diff Selectors
     document.getElementById('diff-before-select').addEventListener('change', (e) => {
       state.diffBeforeId = e.target.value;
       renderCharacterStudio();
@@ -548,6 +811,90 @@
     document.getElementById('diff-after-select').addEventListener('change', (e) => {
       state.diffAfterId = e.target.value;
       renderCharacterStudio();
+    });
+  }
+
+  function renderCloseupFeatureSection() {
+    const root = document.getElementById('closeup-root');
+    const study = state.diary.closeup_study;
+    const features = state.engine.data.micro_features_profile || [];
+    if (!root || !study) return;
+
+    const focusSet = new Set(study.focus_features || []);
+
+    root.innerHTML = `
+      <div class="pill-heading pill-heading--pine">${esc(t('closeup_title'))}</div>
+      <div class="closeup-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="status-badge status-badge--moss">${esc(study.badge)}</span>
+          <button type="button" class="btn btn--sm" id="btn-copy-tweak-notes">複製微調意見給下一版</button>
+        </div>
+        <h3 style="margin:0 0 10px;font-size:1.02rem;color:var(--ink-charcoal);">${esc(study.title)}</h3>
+
+        <div class="closeup-grid">
+          <div>
+            <div class="closeup-photo-wrap" id="closeup-photo-btn">
+              <img src="${esc(study.src)}" alt="${esc(study.title)}" />
+            </div>
+            <p class="portrait-caption">${esc(study.caption)}</p>
+          </div>
+          <div style="min-width:0;">
+            <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);">${esc(study.photographer_note)}</p>
+            <div class="micro-grid">
+              ${features
+                .map((feat) => {
+                  const isFocused = focusSet.has(feat.id);
+                  const savedFb = state.engine.featureFeedback[feat.id];
+                  return `
+                    <div class="micro-item ${isFocused ? 'is-focused' : ''}">
+                      <div class="micro-item-head">
+                        <strong style="color:var(--ink-charcoal);">${esc(feat.label)}</strong>
+                        <span class="status-badge ${feat.locked_core ? 'status-badge--moss' : 'status-badge--mist'}">${feat.locked_core ? '核心鎖定' : '漸進細化'}</span>
+                      </div>
+                      <div style="color:var(--ink-muted);font-size:0.75rem;line-height:1.45;margin-bottom:6px;">${esc(feat.current_spec)}</div>
+                      ${
+                        savedFb
+                          ? `<div style="font-size:0.72rem;color:var(--accent-terracotta);margin-bottom:5px;">你的微調備註：${esc(savedFb.note)}</div>`
+                          : ''
+                      }
+                      <button type="button" class="btn btn--sm" data-tweak-feature="${esc(feat.id)}" data-tweak-label="${esc(feat.label)}">
+                        ${savedFb ? '修改微調意見' : '標記微調意見'}
+                      </button>
+                    </div>`;
+                })
+                .join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('closeup-photo-btn').addEventListener('click', () => {
+      openLightbox(study.src, study.caption);
+    });
+
+    root.querySelectorAll('[data-tweak-feature]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.tweakFeature;
+        const flabel = btn.dataset.tweakLabel;
+        const existing = state.engine.featureFeedback[fid]?.note || '';
+        const input = window.prompt(`請輸入對「${flabel}」嘅微調意見（留空即清除）：`, existing);
+        if (input === null) return;
+        state.engine.setFeatureFeedback(fid, input);
+        renderCloseupFeatureSection();
+        showToast(input.trim() ? `已記錄「${flabel}」微調意見至 localStorage` : `已清除「${flabel}」微調備註`);
+      });
+    });
+
+    document.getElementById('btn-copy-tweak-notes').addEventListener('click', () => {
+      const fb = state.engine.featureFeedback || {};
+      const keys = Object.keys(fb);
+      if (!keys.length) {
+        copyText(`DanDan (dandan_01) Day ${state.currentDayNum} 特寫外觀 OK，保持現有美人痣／眉眼／肌理方向！`, '未有標記微調，已複製「維持現有方向」確認句');
+        return;
+      }
+      const lines = keys.map((k) => `- ${k}: ${fb[k].note}`);
+      copyText(`DanDan (dandan_01) Day ${state.currentDayNum} 面部微特徵微調意見：\n${lines.join('\n')}`, '已複製全部微調意見，可直接貼俾 Agent 下一版跟進！');
     });
   }
 
@@ -567,18 +914,34 @@
     document.getElementById('outfit-root').innerHTML = `
       <div class="pill-heading pill-heading--pine">${esc(t('outfit_card_title'))} · ${esc(curRev.revision_id)}</div>
       <div class="outfit-card">
+        <div class="outfit-mode-toggle" role="group" aria-label="室內外穿搭模式切換">
+          <button type="button" class="mode-pill-btn ${!state.indoorMode ? 'is-active' : ''}" data-outfit-mode="outdoor">戶外雪地（著外套＋帽）</button>
+          <button type="button" class="mode-pill-btn ${state.indoorMode ? 'is-active' : ''}" data-outfit-mode="indoor">室內暖氣（除外套・高領）</button>
+        </div>
+
         <div class="outfit-grid">
-          <div class="outfit-chibi-col">
-            <div style="width:96px;">
-              ${window.DanDanChibi.renderFullChibi(dna, curRev, engine.selectedExpressionId)}
+          <div class="outfit-visuals-col">
+            <div class="outfit-chibi-col" style="width:100%;">
+              <div style="width:96px;">
+                ${window.DanDanChibi.renderFullChibi(dna, curRev, engine.selectedExpressionId, { indoorMode: state.indoorMode })}
+              </div>
+              <span style="font-size:0.7rem;color:var(--accent-pine);font-weight:700;margin-top:4px;">
+                ${state.indoorMode ? '室內除大衣模式' : '戶外保暖模式'} · ${esc(dna.hair.color_hex)}
+              </span>
             </div>
-            <span style="font-size:0.7rem;color:var(--accent-pine);font-weight:700;margin-top:4px;">銀灰髮鎖定 ${esc(dna.hair.color_hex)}</span>
+            <div class="outfit-lookbook-thumb" id="outfit-lookbook-zoom" title="點擊放大今日穿搭全身圖">
+              <img src="${esc(curRev.portrait_url)}" alt="${esc(curRev.title)}" />
+            </div>
           </div>
+
           <div style="min-width:0;">
-            <h3 style="margin:0 0 8px;font-size:1rem;color:var(--ink-charcoal);">${esc(curRev.title)}</h3>
+            <h3 style="margin:0 0 8px;font-size:1rem;color:var(--ink-charcoal);">${esc(editorial.title || curRev.title)}</h3>
             <ul class="outfit-list">
               ${outfitItems.map((item) => `<li>${esc(item)}</li>`).join('')}
             </ul>
+            <div style="padding:8px 10px;border-radius:8px;background:var(--bg-washi);border:1px solid var(--line-hair);font-size:0.8rem;margin:8px 0;">
+              <strong>${state.indoorMode ? '室內貼士' : '戶外貼士'}：</strong>${esc(state.indoorMode ? editorial.indoor_tip : editorial.outdoor_tip)}
+            </div>
             <div class="stage-swatch-row">
               ${(curRev.stage_palette || [])
                 .map(
@@ -600,6 +963,19 @@
         </div>
       </div>
     `;
+
+    document.querySelectorAll('[data-outfit-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.indoorMode = btn.dataset.outfitMode === 'indoor';
+        renderOutfitSection();
+        renderCharacterStudio();
+      });
+    });
+
+    const zoomBox = document.getElementById('outfit-lookbook-zoom');
+    if (zoomBox) {
+      zoomBox.addEventListener('click', () => openLightbox(curRev.portrait_url, curRev.portrait_caption));
+    }
   }
 
   function renderTimelineSection() {
@@ -627,78 +1003,132 @@
 
   function renderRouteMapSection() {
     const rm = state.diary.route_map;
-    // Generous viewBox="0 0 580 286" with strictly separated coordinates for markers 1, Gate, 2, 3, 4 & labels
+    const stops = rm.stops || [];
+    const s1 = stops[0];
+    const sg = stops[1];
+    const s2 = stops[2];
+    const s3 = stops[3];
+    const s4 = stops[4];
+    const isDay6 = state.currentDayNum === 6;
+
+    // Strictly non-overlapping layout coordinates verified via bounding-box QA for every day
+    const svgInner = isDay6
+      ? `
+        <path d="M 118 102 L 234 156 L 352 198 L 436 122 L 516 198" fill="none" stroke="#F3DF8B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+        <path d="M 118 102 L 234 156 L 352 198 L 436 122 L 516 198" fill="none" stroke="#C45B4D" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="148" y="244" width="278" height="24" rx="12" fill="#F4EFE6" stroke="#E6DFD3" stroke-width="1.2"/>
+        <text id="map-label-road" x="287" y="260" font-size="11" font-weight="700" fill="#5D554B" text-anchor="middle">${esc(rm.road_label)}</text>
+
+        <g id="map-stop-1">
+          <text id="map-label-1" x="118" y="64" font-size="12.5" font-weight="800" fill="#2C302E" text-anchor="middle">${esc(s1.name)}</text>
+          <text x="118" y="79" font-size="10.2" fill="#6E736F" text-anchor="middle">${esc(s1.sub)}</text>
+          <circle cx="118" cy="102" r="14" fill="#A9CBB7" stroke="#2C302E" stroke-width="2"/>
+          <text x="118" y="107" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">1</text>
+        </g>
+
+        <g id="map-stop-gate">
+          <rect x="225" y="142" width="18" height="24" rx="3" fill="#D8B68A" stroke="#2C302E" stroke-width="1.7"/>
+          <text id="map-label-gate" x="234" y="128" font-size="12" font-weight="700" fill="#2C302E" text-anchor="middle">${esc(sg.name)}</text>
+        </g>
+
+        <g id="map-stop-2">
+          <circle cx="352" cy="198" r="14" fill="#F3DF8B" stroke="#2C302E" stroke-width="2"/>
+          <text x="352" y="203" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">2</text>
+          <text id="map-label-2" x="352" y="232" font-size="12" font-weight="800" fill="#2C302E" text-anchor="middle">${esc(s2.name)}</text>
+        </g>
+
+        <g id="map-stop-3">
+          <text id="map-label-3" x="436" y="84" font-size="12.5" font-weight="800" fill="#3A5F4B" text-anchor="middle">${esc(s3.name)}</text>
+          <text x="436" y="99" font-size="10.2" fill="#6E736F" text-anchor="middle">${esc(s3.sub)}</text>
+          <circle cx="436" cy="122" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
+          <text x="436" y="127" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">3</text>
+        </g>
+
+        <g id="map-stop-4">
+          <path d="M 502 164 L 516 151 L 530 164 Z" fill="#C45B4D" stroke="#2C302E" stroke-width="1.5"/>
+          <rect x="506" y="164" width="20" height="11" fill="#FCF9F2" stroke="#2C302E" stroke-width="1.4"/>
+          <circle cx="516" cy="198" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
+          <text x="516" y="203" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">4</text>
+          <text id="map-label-4" x="516" y="232" font-size="12.5" font-weight="800" fill="#2C302E" text-anchor="middle">${esc(s4.name)}</text>
+        </g>
+      `
+      : `
+        <path d="M 118 206 L 234 162 L 352 94" fill="none" stroke="#F3DF8B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+        <path d="M 118 206 L 234 162 L 352 94 L 434 156 L 516 206"
+              fill="none" stroke="#C45B4D" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="164" y="218" width="218" height="26" rx="13" fill="#F4EFE6" stroke="#E6DFD3" stroke-width="1.2"/>
+        <text id="map-label-road" x="273" y="235" font-size="11.5" font-weight="700" fill="#5D554B" text-anchor="middle">${esc(rm.road_label)}</text>
+
+        <g id="map-stop-1">
+          <path d="M 106 176 L 118 167 L 130 176 Z" fill="#C45B4D" stroke="#2C302E" stroke-width="1.4"/>
+          <rect x="109" y="176" width="18" height="10" fill="#D8CEC2" stroke="#2C302E" stroke-width="1.4"/>
+          <circle cx="118" cy="206" r="14" fill="#F3DF8B" stroke="#2C302E" stroke-width="2"/>
+          <text x="118" y="211" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">1</text>
+          <text id="map-label-1" x="118" y="242" font-size="12.5" font-weight="700" fill="#2C302E" text-anchor="middle">${esc(s1.name)}</text>
+          <text x="118" y="258" font-size="10.5" fill="#6E736F" text-anchor="middle">${esc(s1.sub)}</text>
+        </g>
+
+        <g id="map-stop-gate">
+          <rect x="225" y="142" width="18" height="26" rx="2" fill="#D8B68A" stroke="#2C302E" stroke-width="1.7"/>
+          <path d="M 221 144 Q 234 134 247 144" fill="none" stroke="#2C302E" stroke-width="2" stroke-linecap="round"/>
+          <text id="map-label-gate" x="234" y="126" font-size="12.5" font-weight="700" fill="#2C302E" text-anchor="middle">${esc(sg.name)}</text>
+        </g>
+
+        <g id="map-stop-2">
+          <path d="M 336 60 Q 352 48 368 60 Z" fill="#C88D32" stroke="#2C302E" stroke-width="1.5"/>
+          <path d="M 343 60 V 68 M 352 60 V 68 M 361 60 V 68" stroke="#2C302E" stroke-width="1.6"/>
+          <text id="map-label-2" x="352" y="34" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">${esc(s2.name)}</text>
+          <circle cx="352" cy="94" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
+          <text x="352" y="99" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">2</text>
+        </g>
+
+        <g id="map-stop-3">
+          <text id="map-label-3" x="434" y="130" font-size="12" font-weight="700" fill="#3A5F4B" text-anchor="middle">${esc(s3.name)}</text>
+          <circle cx="434" cy="156" r="14" fill="#A9CBB7" stroke="#2C302E" stroke-width="2"/>
+          <text x="434" y="161" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">3</text>
+        </g>
+
+        <g id="map-stop-4">
+          <path d="M 500 172 L 516 158 L 532 172 Z" fill="#C45B4D" stroke="#2C302E" stroke-width="1.6"/>
+          <rect x="504" y="172" width="24" height="12" fill="#FCF9F2" stroke="#2C302E" stroke-width="1.5"/>
+          <circle cx="516" cy="206" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
+          <text x="516" y="211" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">4</text>
+          <text id="map-label-4" x="516" y="242" font-size="12.5" font-weight="800" fill="#2C302E" text-anchor="middle">${esc(s4.name)}</text>
+          <text x="516" y="258" font-size="10.5" fill="#6E736F" text-anchor="middle">${esc(s4.sub)}</text>
+        </g>
+      `;
+
     document.getElementById('map-root').innerHTML = `
-      <div class="pill-heading pill-heading--mist">${esc(t('map_title'))}</div>
+      <div class="pill-heading pill-heading--mist">${esc(t('map_title'))} · Day ${state.currentDayNum}</div>
       <div class="route-map-card">
         <div class="route-svg-wrap">
-          <svg id="route-map-svg" viewBox="0 0 580 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禾木至喀納斯路線圖">
-            <!-- Soft background dot accent -->
+          <svg id="route-map-svg" viewBox="0 0 580 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day ${state.currentDayNum} 路線圖">
             <rect width="580" height="286" rx="10" fill="#FCF9F2"/>
-
-            <!-- Kanas River (West bank, clear of all stops) -->
             <path d="M 46 18 C 60 88, 34 176, 52 268" fill="none" stroke="#B7D0E1" stroke-width="24" stroke-linecap="round"/>
             <path d="M 46 18 C 60 88, 34 176, 52 268" fill="none" stroke="#5B7A94" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
             <text id="map-label-river" x="20" y="142" font-size="11.5" font-weight="600" fill="#39556C"
                   transform="rotate(-90 20 142)" text-anchor="middle">${esc(rm.river_label)}</text>
-
-            <!-- Soft snow road highlight path (1 -> Gate -> 2 -> 3 -> 4) -->
-            <path d="M 118 206 L 234 162 L 352 94" fill="none" stroke="#F3DF8B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
-            <path d="M 118 206 L 234 162 L 352 94 L 434 156 L 516 206"
-                  fill="none" stroke="#C45B4D" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Dedicated non-overlapping Road Label Pill placed cleanly below route -->
-            <rect x="164" y="218" width="218" height="26" rx="13" fill="#F4EFE6" stroke="#E6DFD3" stroke-width="1.2"/>
-            <text id="map-label-road" x="273" y="235" font-size="11.5" font-weight="700" fill="#5D554B" text-anchor="middle">${esc(rm.road_label)}</text>
-
-            <!-- Stop 1: Hemu Old Village -->
-            <g id="map-stop-1">
-              <!-- Tiny wooden gate icon above marker 1 -->
-              <path d="M 106 176 L 118 167 L 130 176 Z" fill="#C45B4D" stroke="#2C302E" stroke-width="1.4"/>
-              <rect x="109" y="176" width="18" height="10" fill="#D8CEC2" stroke="#2C302E" stroke-width="1.4"/>
-              <circle cx="118" cy="206" r="14" fill="#F3DF8B" stroke="#2C302E" stroke-width="2"/>
-              <text x="118" y="211" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">1</text>
-              <text id="map-label-1" x="118" y="242" font-size="12.5" font-weight="700" fill="#2C302E" text-anchor="middle">禾木老村</text>
-              <text x="118" y="258" font-size="10.5" fill="#6E736F" text-anchor="middle">08:15 出發</text>
-            </g>
-
-            <!-- Waypoint: Jiadengyu Gate -->
-            <g id="map-stop-gate">
-              <rect x="225" y="142" width="18" height="26" rx="2" fill="#D8B68A" stroke="#2C302E" stroke-width="1.7"/>
-              <path d="M 221 144 Q 234 134 247 144" fill="none" stroke="#2C302E" stroke-width="2" stroke-linecap="round"/>
-              <text id="map-label-gate" x="234" y="126" font-size="12.5" font-weight="700" fill="#2C302E" text-anchor="middle">賈登峪</text>
-            </g>
-
-            <!-- Stop 2: Kanas Lake (clear spacing above road & left of 3) -->
-            <g id="map-stop-2">
-              <!-- Pavilion icon cleanly above circle 2 -->
-              <path d="M 336 60 Q 352 48 368 60 Z" fill="#C88D32" stroke="#2C302E" stroke-width="1.5"/>
-              <path d="M 343 60 V 68 M 352 60 V 68 M 361 60 V 68" stroke="#2C302E" stroke-width="1.6"/>
-              <text id="map-label-2" x="352" y="34" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">喀納斯湖</text>
-              <circle cx="352" cy="94" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
-              <text x="352" y="99" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">2</text>
-            </g>
-
-            <!-- Stop 3: Three Bays (cleanly spaced between 2 and 4) -->
-            <g id="map-stop-3">
-              <text id="map-label-3" x="434" y="130" font-size="12" font-weight="700" fill="#3A5F4B" text-anchor="middle">三灣雪景</text>
-              <circle cx="434" cy="156" r="14" fill="#A9CBB7" stroke="#2C302E" stroke-width="2"/>
-              <text x="434" y="161" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">3</text>
-            </g>
-
-            <!-- Stop 4: Kanas Village (icon above, text cleanly below circle 4) -->
-            <g id="map-stop-4">
-              <!-- Red-roofed cabin icon cleanly separated above circle 4 -->
-              <path d="M 500 172 L 516 158 L 532 172 Z" fill="#C45B4D" stroke="#2C302E" stroke-width="1.6"/>
-              <rect x="504" y="172" width="24" height="12" fill="#FCF9F2" stroke="#2C302E" stroke-width="1.5"/>
-              <circle cx="516" cy="206" r="14" fill="#EBB4B0" stroke="#2C302E" stroke-width="2"/>
-              <text x="516" y="211" font-size="13" font-weight="800" fill="#2C302E" text-anchor="middle">4</text>
-              <text id="map-label-4" x="516" y="242" font-size="12.5" font-weight="800" fill="#2C302E" text-anchor="middle">喀納斯村</text>
-              <text x="516" y="258" font-size="10.5" fill="#6E736F" text-anchor="middle">地暖木屋</text>
-            </g>
+            ${svgInner}
           </svg>
         </div>
         <p class="route-summary">${esc(rm.summary)}</p>
+      </div>
+    `;
+  }
+
+  function renderPhotoCard(photo) {
+    if (!photo) return '';
+    const tagClass = photo.is_composite ? 'photo-tag--composite' : 'photo-tag--real';
+    return `
+      <div class="photo-polaroid">
+        <span class="photo-tag ${tagClass}">${esc(photo.tag)}</span>
+        <img src="${esc(photo.src)}" alt="${esc(photo.caption)}" data-lightbox-src="${esc(photo.src)}" data-lightbox-cap="${esc(photo.caption)}" />
+        <p class="photo-caption">${esc(photo.caption)}</p>
+        <p class="photo-credit">${
+          photo.source_url && photo.source_url.startsWith('http')
+            ? `<a href="${esc(photo.source_url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit)}</a>`
+            : esc(photo.credit)
+        }</p>
       </div>
     `;
   }
@@ -718,13 +1148,18 @@
              </div>`
           : '';
 
-        const photoHtml = entry.photo
-          ? `<div class="photo-polaroid">
-               <span class="photo-tag">${esc(entry.photo.tag)}</span>
-               <img src="${esc(entry.photo.src)}" alt="${esc(entry.photo.caption)}" />
-               <p class="photo-caption">${esc(entry.photo.caption)}</p>
-               <p class="photo-credit">Wikimedia Commons · <a href="${esc(entry.photo.source_url)}" target="_blank" rel="noopener noreferrer">${esc(entry.photo.credit)}</a></p>
-             </div>`
+        const spotArtHtml =
+          entry.spot_art && window.DanDanSpotArt
+            ? `<div class="spot-art-box">${window.DanDanSpotArt.render(entry.spot_art)}</div>`
+            : '';
+
+        const secretTipHtml = entry.secret_tip
+          ? `
+            <button type="button" class="secret-tip-btn" data-toggle-secret="secret-${esc(entry.id)}">
+              ✨ 點我睇蛋蛋偷偷話
+            </button>
+            <div class="secret-tip-box" id="secret-${esc(entry.id)}">${esc(entry.secret_tip)}</div>
+          `
           : '';
 
         const memoHtml =
@@ -748,8 +1183,13 @@
               <span class="diary-badge diary-badge--${esc(entry.badge_tone)}">${esc(entry.badge)}</span>
               <span class="diary-time">${esc(entry.time)}</span>
             </div>
-            <h3 class="diary-title">${esc(entry.title)}</h3>
-            ${starsHtml}
+            <div class="diary-title-row">
+              <div style="min-width:0;flex:1 1 0;">
+                <h3 class="diary-title">${esc(entry.title)}</h3>
+                ${starsHtml}
+              </div>
+              ${spotArtHtml}
+            </div>
             <p class="diary-body">${esc(entry.body)}</p>
             <div class="speech-bubble-row">
               <div class="speech-bubble">${esc(entry.speech)}</div>
@@ -757,7 +1197,9 @@
                 ${window.DanDanChibi.renderMiniAvatar(dna, curRev, entry.expression || 'happy')}
               </div>
             </div>
-            ${photoHtml}
+            ${secretTipHtml}
+            ${renderPhotoCard(entry.photo)}
+            ${renderPhotoCard(entry.second_photo)}
             ${memoHtml}
           </article>
         `;
@@ -791,6 +1233,19 @@
       </div>
     `;
 
+    const weeklyReview = state.growthLog?.weekly_reviews?.[0];
+    const weeklyReviewHtml = weeklyReview
+      ? `
+        <div class="review-card">
+          <div class="pill-heading pill-heading--pine" style="margin-bottom:8px;">本週日記成長復盤（${esc(weeklyReview.period)}）</div>
+          <ul style="margin:0 0 10px;padding-left:18px;font-size:0.84rem;">
+            ${weeklyReview.lessons_learned.map((l) => `<li style="margin-bottom:5px;">${esc(l)}</li>`).join('')}
+          </ul>
+          <p style="margin:0;font-size:0.82rem;color:var(--accent-pine);font-weight:600;">性格歷練成長：${esc(weeklyReview.personality_growth)}</p>
+        </div>
+      `
+      : '';
+
     const reflectionHtml = `
       <div class="diary-card" style="margin-top:16px;">
         <div class="pill-heading pill-heading--mustard">${esc(t('reflection_title'))}</div>
@@ -816,15 +1271,15 @@
         </div>
         <div class="bedtime-wrap">
           ${window.DanDanChibi.renderSleepingChibi(dna, curRev)}
-          <span style="font-size:0.74rem;color:var(--ink-muted);">淡薰衣草紫珊瑚絨睡衣 (#D9CCE8) · 鎖定銀灰鮑伯頭 (${esc(dna.hair.color_hex)})</span>
+          <span style="font-size:0.74rem;color:var(--ink-muted);">${esc(d.bedtime.pajama_label || '睡衣晚安')} · 鎖定銀灰鮑伯頭 (${esc(dna.hair.color_hex)})</span>
         </div>
       </article>
     `;
 
     const tomorrowHtml = `
       <div class="sticky-card" style="margin-top:16px;">
-        <div class="pill-heading pill-heading--terracotta" style="background:rgba(196,91,77,0.14);border-color:rgba(196,91,77,0.34);color:var(--accent-terracotta);margin-bottom:8px;">
-          ${esc(t('tomorrow_title'))}
+        <div class="pill-heading" style="background:rgba(196,91,77,0.14);border-color:rgba(196,91,77,0.34);color:var(--accent-terracotta);margin-bottom:8px;">
+          ${esc(d.tomorrow_preview.title)}
         </div>
         <p style="margin:0 0 8px;font-size:0.84rem;font-weight:700;color:var(--accent-terracotta);">${esc(d.tomorrow_preview.warning)}</p>
         <ul>
@@ -834,33 +1289,46 @@
       </div>
     `;
 
-    document.getElementById('diary-root').innerHTML = `
-      <div class="section-eyebrow">DAY 5 · KANAS WINTER LOG</div>
+    const diaryRoot = document.getElementById('diary-root');
+    diaryRoot.innerHTML = `
+      <div class="section-eyebrow">DAY ${state.currentDayNum} · XINJIANG 12-DAY WINTER LOG</div>
       <h2 class="section-title">${esc(t('diary_title'))}</h2>
       <div class="diary-stack">${entriesHtml}</div>
       <div style="margin-top:16px;">${tipsHtml}</div>
       ${bonusHtml}
+      ${weeklyReviewHtml}
       ${reflectionHtml}
       ${bedtimeHtml}
       ${tomorrowHtml}
     `;
+
+    // Wire Secret Tip Toggles & Photo Lightbox
+    diaryRoot.querySelectorAll('[data-toggle-secret]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.dataset.toggleSecret);
+        if (box) box.classList.toggle('is-open');
+      });
+    });
+
+    diaryRoot.querySelectorAll('[data-lightbox-src]').forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img.dataset.lightboxSrc, img.dataset.lightboxCap));
+    });
   }
 
   function renderFooter() {
     const m = state.diary.meta;
     const dna = state.engine.data.immutable_dna;
+    const ageInfo = state.engine.getLivingAge();
     document.getElementById('footer-root').innerHTML = `
       <div class="footer-sync-bar">
         <span class="status-badge status-badge--moss" id="footer-date-sync">${esc(t('footer_sync_label'))}：${esc(m.updated_date)}</span>
         <span class="status-badge status-badge--mist">資料實景查證：${esc(m.verified_date)}</span>
-        <span class="status-badge status-badge--mustard">永久人物 ID：?id=${esc(dna.id)}</span>
+        <span class="status-badge status-badge--mustard">永久人物 ID：?id=${esc(dna.id)} · ${esc(ageInfo.displayAgeText)}</span>
       </div>
       <p style="margin:0;">
-        蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創角色（${esc(dna.age)} 歲，高一新生，唔飲酒）；呢本係按真實資料設計嘅模擬自由行日記。
-        實景底相經 Wikimedia Commons 核實 CC 授權（2026-12-20）：① Snowy Forest Road (38738265944).jpg（Tony Webster，CC BY 2.0）；
-        ② Kanas Lake Winter.jpg（Pazakui，CC BY 4.0）；③ Mixed noodles with sautéed lamb and chili at Bayingolin Jinsite, Beijing (20210408172244).jpg（N509FZ，CC BY-SA 4.0）；
-        ④ Winter in village Mga.jpg（Petr Savchenko，CC BY 3.0）；⑤ Yerevan, Lamb and mutton curry, Armenian cuisine, Armenia.jpg（Vyacheslav Argenberg，CC BY 4.0）。
-        服裝參考：non-no web（2027 年 1・2 月合併號）。
+        蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創成長型角色（11 月 2 日出生，現齡 ${esc(ageInfo.displayAgeText)}，未滿 18 歲唔飲酒，隨真實時間成長至 20 歲定型）。
+        所有實景底相均經 Wikimedia Commons 核實 CC 授權，標註「真實相片＋AI 合成蛋蛋」者保留真實底景並以官方 6 張基準原圖合成蛋蛋人像；
+        跨平台雲端接管檔（Grok Bot / Gemini / Claude 通用）同步備份於本倉庫 <code>canon-kit/</code> 及 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
       </p>
     `;
   }
@@ -871,7 +1339,7 @@
     const nextId = engine.suggestNextRevisionId();
     const cur = engine.getCurrentRevision();
     document.getElementById('input-rev-id').value = nextId;
-    document.getElementById('input-rev-title').value = `${nextId} 後期光影與配件微調版`;
+    document.getElementById('input-rev-title').value = `${nextId} 後期光影與微特徵精修版`;
     document.getElementById('input-rev-url').value = '';
     document.getElementById('input-rev-outer').value = cur.outfit.outerwear;
     document.getElementById('input-rev-top').value = cur.outfit.top;
@@ -887,8 +1355,20 @@
     document.getElementById('modal-json').classList.add('is-open');
   }
 
+  async function openCloudKitModal() {
+    const modal = document.getElementById('modal-cloud-kit');
+    const pre = document.getElementById('cloud-skill-preview');
+    modal.classList.add('is-open');
+    try {
+      const res = await fetch('./canon-kit/DANDAN_PORTABLE_SKILL.md', { cache: 'no-store' });
+      pre.value = res.ok ? await res.text() : '請前往 GitHub canon-kit/DANDAN_PORTABLE_SKILL.md 檢視完整內容。';
+    } catch (_e) {
+      pre.value = '請前往 https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_PORTABLE_SKILL.md';
+    }
+  }
+
   function closeModals() {
-    document.querySelectorAll('.modal-backdrop').forEach((el) => el.classList.remove('is-open'));
+    document.querySelectorAll('.modal-backdrop, .lightbox-backdrop').forEach((el) => el.classList.remove('is-open'));
   }
 
   function bindGlobalModals() {
@@ -896,8 +1376,15 @@
       btn.addEventListener('click', closeModals);
     });
 
+    const lightbox = document.getElementById('photo-lightbox');
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeModals();
+      });
+    }
+
     document.getElementById('btn-fill-broken-url').addEventListener('click', () => {
-      document.getElementById('input-rev-url').value = 'https://invalid-asset-test.example/dandan-v21-broken.jpg';
+      document.getElementById('input-rev-url').value = 'https://invalid-asset-test.example/dandan-v22-broken.jpg';
     });
 
     document.getElementById('form-add-rev').addEventListener('submit', (e) => {
@@ -948,12 +1435,22 @@
       };
       reader.readAsText(file, 'utf-8');
     });
+
+    const copySkillBtn = document.getElementById('btn-copy-portable-skill');
+    if (copySkillBtn) {
+      copySkillBtn.addEventListener('click', () => {
+        const val = document.getElementById('cloud-skill-preview').value;
+        copyText(val, '已複製 DANDAN_PORTABLE_SKILL.md，可直接貼入 Grok Bot / Gemini / Claude！');
+      });
+    }
   }
 
   function renderAll() {
     renderLanguageSwitcher();
+    renderMultiDayNavigator();
     renderHeader();
     renderCharacterStudio();
+    renderCloseupFeatureSection();
     renderOutfitSection();
     renderTimelineSection();
     renderRouteMapSection();
@@ -963,19 +1460,29 @@
 
   async function init() {
     try {
-      const [charData, diaryData] = await Promise.all([
+      const [charData, daysIndex, routePlan, growthLog] = await Promise.all([
         window.DanDanEngine.loadJsonResource('./data/character-data.json', 'CHARACTER_DATA'),
-        window.DanDanEngine.loadJsonResource('./data/diary-day5.json', 'DIARY_DATA')
+        window.DanDanEngine.loadJsonResource('./data/days-index.json', 'DAYS_INDEX'),
+        window.DanDanEngine.loadJsonResource('./data/route-plan-12days.json', 'ROUTE_PLAN'),
+        window.DanDanEngine.loadJsonResource('./canon-kit/DANDAN_GROWTH_LOG.json', 'GROWTH_LOG').catch(() => null)
       ]);
 
-      state.diary = diaryData;
+      state.daysIndex = daysIndex;
+      state.routePlan = routePlan;
+      state.growthLog = growthLog;
       state.engine = new window.DanDanEngine.CharacterEvolutionEngine(charData);
+      state.selectedMilestoneAge = state.engine.getLivingAge().appearanceAge;
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedDay = Number(params.get('day')) || daysIndex.default_day;
+      await loadDayData(requestedDay);
       state.diffAfterId = state.engine.getCurrentRevision().revision_id;
 
-      // Expose clean read/test handle on window for automation & console inspection
       window.__DANDAN_APP__ = {
         get engine() { return state.engine; },
         get data() { return state.engine.data; },
+        get currentDay() { return state.currentDayNum; },
+        loadDayData,
         renderAll
       };
 
@@ -984,7 +1491,7 @@
     } catch (err) {
       document.getElementById('header-root').innerHTML = `
         <div class="disclaimer-box" style="color:var(--accent-terracotta);">
-          載入 JSON 資料失敗：${esc(err.message)}。請以 HTTP 伺服器開啟或使用單檔預覽版。
+          載入 JSON 資料失敗：${esc(err.message)}
         </div>
       `;
     }

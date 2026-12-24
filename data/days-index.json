@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（第 2 本 · 12 日完整大環線）",
+  "character_id": "dandan_01",
+  "default_day": 6,
+  "updated_date": "2026-12-24",
+  "verified_date": "2026-12-24",
+  "published_days": [
+    {
+      "day": 5,
+      "badge": "Day 5 · 2/23",
+      "short_label": "喀納斯冰湖",
+      "date": "2027-02-23",
+      "weekday": "二",
+      "revision_id": "v1.1",
+      "data_file": "./data/days/day05.json"
+    },
+    {
+      "day": 6,
+      "badge": "Day 6 · 2/24",
+      "short_label": "布爾津烤狗魚",
+      "date": "2027-02-24",
+      "weekday": "三",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day06.json"
+    }
+  ]
+}

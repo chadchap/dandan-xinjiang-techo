@@ -1,19 +1,23 @@
 /**
- * character-engine.js
+ * character-engine.js (v2.0)
  * Manages Immutable Permanent Character ID (?id=dandan_01),
- * optional revision preview (?id=dandan_01&rev=v2.0),
- * DATA/UI decoupling, localStorage persistence, Before/After diffs,
- * 1-click rollback, JSON import/export, and broken-image Canon fallback.
+ * optional revision preview (&rev=v2.1) & day navigation (&day=6),
+ * real-time biological age growth engine (Nov 2, 2011 -> age 15 to 20 lock),
+ * facial micro-feature feedback notes, travel stamp passport,
+ * localStorage persistence, Before/After diffs, 1-click rollback,
+ * JSON import/export, and broken-image Canon fallback.
  */
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'dandan_techo_char_state_v1';
+  const STORAGE_KEY = 'dandan_techo_char_state_v2';
+  const FEEDBACK_KEY = 'dandan_techo_micro_feedback_v1';
+  const STAMPS_KEY = 'dandan_techo_passport_stamps_v1';
   const LOCKED_CANON_HAIR = '#C2C2C6';
   const LOCKED_CANON_EYE = '#6E5A4E';
   const LOCKED_CHARACTER_ID = 'dandan_01';
+  const LOCKED_BIRTH_DATE = '2011-11-02';
 
-  // Emergency inline SVG fallback if even local asset fails (zero broken icon ever)
   const EMERGENCY_SVG_FALLBACK =
     'data:image/svg+xml;charset=UTF-8,' +
     encodeURIComponent(
@@ -24,7 +28,7 @@
         <circle cx="180" cy="182" r="42" fill="#F1D2C2" stroke="#2C302E" stroke-width="2.5"/>
         <circle cx="165" cy="180" r="6" fill="#6E5A4E"/>
         <circle cx="195" cy="180" r="6" fill="#6E5A4E"/>
-        <circle cx="196" cy="194" r="2" fill="#5A453D"/>
+        <circle cx="196" cy="194" r="2.4" fill="#5A453D"/>
         <text x="180" y="295" text-anchor="middle" font-size="20" font-weight="700" fill="#2C302E">DanDan (dandan_01)</text>
         <text x="180" y="325" text-anchor="middle" font-size="14" fill="#3A5F4B">Canon Baseline Fallback · #C2C2C6</text>
       </svg>`
@@ -35,9 +39,43 @@
   }
 
   /**
-   * Enforces Canon DNA Redlines so imported or custom edits can never drift
-   * DanDan's permanent ID, age/no-alcohol rule, silver-gray hair, or warm gray-brown eyes.
+   * Real-time biological age calculator anchored on Nov 2, 2011 birthday.
+   * Ages naturally 1 year every Nov 2 until visual maturity locks at age 20.
    */
+  function computeLivingAge(birthDateStr, nowDate) {
+    const birth = new Date((birthDateStr || LOCKED_BIRTH_DATE) + 'T00:00:00Z');
+    const now = nowDate ? new Date(nowDate) : new Date();
+    let years = now.getUTCFullYear() - birth.getUTCFullYear();
+    let months = now.getUTCMonth() - birth.getUTCMonth();
+    const dayDiff = now.getUTCDate() - birth.getUTCDate();
+    if (dayDiff < 0) months -= 1;
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    const safeYears = Math.max(15, years);
+    // Next Nov 2 birthday countdown
+    let nextBday = new Date(Date.UTC(now.getUTCFullYear(), birth.getUTCMonth(), birth.getUTCDate()));
+    if (nextBday <= now) {
+      nextBday = new Date(Date.UTC(now.getUTCFullYear() + 1, birth.getUTCMonth(), birth.getUTCDate()));
+    }
+    const daysToNextBday = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+    const appearanceAge = Math.min(20, safeYears);
+    const growthProgressPct = Math.min(100, Math.max(0, Math.round(((Math.min(20, safeYears + months / 12) - 15) / 5) * 100)));
+
+    return {
+      years: safeYears,
+      months: Math.max(0, months),
+      appearanceAge,
+      isMaturityLocked: safeYears >= 20,
+      alcoholRestricted: safeYears < 18,
+      daysToNextBday,
+      nextAge: safeYears + 1,
+      growthProgressPct,
+      displayAgeText: `${safeYears} 歲 ${Math.max(0, months)} 個月`
+    };
+  }
+
   function enforceCanonGuardrails(data, baselineData) {
     const warnings = [];
     const safe = deepClone(data);
@@ -60,10 +98,10 @@
       warnings.push(`眼神色調已自動鎖回官方暖灰棕 ${LOCKED_CANON_EYE}。`);
       safe.immutable_dna.eyes = deepClone(baseDna.eyes);
     }
-    if (safe.immutable_dna.age !== 15) {
-      warnings.push('年齡與高一唔飲酒設定已鎖定（15 歲）。');
-      safe.immutable_dna.age = 15;
-      safe.immutable_dna.alcohol_policy = baseDna.alcohol_policy;
+    if (safe.immutable_dna.birth_date !== LOCKED_BIRTH_DATE) {
+      warnings.push(`生日基準已鎖定為 ${LOCKED_BIRTH_DATE}（11 月 2 日實時成長基準）。`);
+      safe.immutable_dna.birth_date = LOCKED_BIRTH_DATE;
+      safe.immutable_dna.birthday_display = baseDna.birthday_display;
     }
     if (!safe.immutable_dna.canon_fallback_image) {
       safe.immutable_dna.canon_fallback_image = baseDna.canon_fallback_image;
@@ -73,6 +111,12 @@
     }
     if (!Array.isArray(safe.immutable_dna.expressions_canon) || safe.immutable_dna.expressions_canon.length === 0) {
       safe.immutable_dna.expressions_canon = deepClone(baseDna.expressions_canon);
+    }
+    if (!Array.isArray(safe.micro_features_profile) || safe.micro_features_profile.length === 0) {
+      safe.micro_features_profile = deepClone(baselineData.micro_features_profile || []);
+    }
+    if (!Array.isArray(safe.growth_milestones) || safe.growth_milestones.length === 0) {
+      safe.growth_milestones = deepClone(baselineData.growth_milestones || []);
     }
     if (!Array.isArray(safe.color_palette) || safe.color_palette.length < 5) {
       safe.color_palette = deepClone(baselineData.color_palette);
@@ -88,22 +132,20 @@
   }
 
   async function loadJsonResource(url, inlineScriptId) {
-    const inlineEl = document.getElementById(inlineScriptId);
+    const inlineEl = inlineScriptId ? document.getElementById(inlineScriptId) : null;
     const hasHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
     if (hasHttp) {
       try {
         const res = await fetch(url, { cache: 'no-store' });
-        if (res.ok) {
-          return await res.json();
-        }
+        if (res.ok) return await res.json();
       } catch (_err) {
-        // Fall through to embedded JSON script
+        // Fallback to inline script
       }
     }
     if (inlineEl && inlineEl.textContent.trim()) {
       return JSON.parse(inlineEl.textContent);
     }
-    throw new Error(`Unable to load JSON data from ${url} or #${inlineScriptId}`);
+    throw new Error(`Unable to load JSON data from ${url}`);
   }
 
   class CharacterEvolutionEngine {
@@ -113,8 +155,51 @@
       this.previewRevisionId = null;
       this.selectedExpressionId = 'happy';
       this.hasLocalOverride = false;
+      this.featureFeedback = this.loadMap(FEEDBACK_KEY);
+      this.collectedStamps = this.loadMap(STAMPS_KEY);
       this.loadFromLocalStorage();
       this.syncFromUrlQuery();
+    }
+
+    loadMap(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    saveMap(key, map) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(map));
+      } catch (_e) {}
+    }
+
+    setFeatureFeedback(featureId, note) {
+      const trimmed = String(note || '').trim();
+      if (!trimmed) {
+        delete this.featureFeedback[featureId];
+      } else {
+        this.featureFeedback[featureId] = { note: trimmed, updated_at: new Date().toISOString().slice(0, 10) };
+      }
+      this.saveMap(FEEDBACK_KEY, this.featureFeedback);
+    }
+
+    toggleStamp(dayNum, placeLabel) {
+      const k = `day_${dayNum}`;
+      if (this.collectedStamps[k]) {
+        delete this.collectedStamps[k];
+        this.saveMap(STAMPS_KEY, this.collectedStamps);
+        return false;
+      }
+      this.collectedStamps[k] = { place: placeLabel, stamped_at: new Date().toISOString().slice(0, 10) };
+      this.saveMap(STAMPS_KEY, this.collectedStamps);
+      return true;
+    }
+
+    getLivingAge() {
+      return computeLivingAge(this.data.immutable_dna.birth_date);
     }
 
     loadFromLocalStorage() {
@@ -127,30 +212,24 @@
           this.data = guarded.data;
           this.hasLocalOverride = true;
         }
-      } catch (_err) {
-        // Ignore malformed storage
-      }
+      } catch (_err) {}
     }
 
     saveToLocalStorage() {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
         this.hasLocalOverride = true;
-      } catch (_err) {
-        // Storage unavailable (private mode or quota)
-      }
+      } catch (_err) {}
     }
 
     resetToFactory() {
       try {
         window.localStorage.removeItem(STORAGE_KEY);
-      } catch (_err) {
-        // Ignore
-      }
+      } catch (_err) {}
       this.data = deepClone(this.baselineData);
       this.previewRevisionId = null;
       this.hasLocalOverride = false;
-      this.updateBrowserUrl(false);
+      this.updateBrowserUrl({ includeRev: false });
     }
 
     getBaseCleanUrl() {
@@ -161,18 +240,16 @@
     }
 
     /**
-     * IMMUTABLE PERMANENT LINK: Always ?id=dandan_01 regardless of version upgrades or v2.1 additions.
+     * IMMUTABLE PERMANENT LINK: Always ?id=dandan_01 regardless of version upgrades or daily editions.
      */
     getPermanentUrl() {
       return `${this.getBaseCleanUrl()}?id=${this.data.character_id}`;
     }
 
-    /**
-     * Optional version preview link: ?id=dandan_01&rev=v2.0
-     */
-    getRevisionPreviewUrl(revId) {
+    getRevisionPreviewUrl(revId, dayNum) {
       const target = revId || this.getCurrentRevision().revision_id;
-      return `${this.getBaseCleanUrl()}?id=${this.data.character_id}&rev=${encodeURIComponent(target)}`;
+      const dayPart = dayNum ? `&day=${encodeURIComponent(dayNum)}` : '';
+      return `${this.getBaseCleanUrl()}?id=${this.data.character_id}&rev=${encodeURIComponent(target)}${dayPart}`;
     }
 
     syncFromUrlQuery() {
@@ -183,28 +260,30 @@
       } else {
         this.previewRevisionId = null;
       }
-      // Normalize missing ?id=dandan_01 in URL bar without reloading
       if (params.get('id') !== this.data.character_id) {
-        this.updateBrowserUrl(Boolean(this.previewRevisionId));
+        this.updateBrowserUrl({ includeRev: Boolean(this.previewRevisionId) });
       }
     }
 
-    updateBrowserUrl(includeRevParam) {
+    updateBrowserUrl(options) {
+      const opts = typeof options === 'boolean' ? { includeRev: options } : (options || {});
       try {
         const params = new URLSearchParams(window.location.search);
         params.set('id', this.data.character_id);
-        if (includeRevParam && this.previewRevisionId) {
+        if (opts.includeRev && this.previewRevisionId) {
           params.set('rev', this.previewRevisionId);
-        } else {
+        } else if (opts.includeRev === false) {
           params.delete('rev');
+        }
+        if (opts.day !== undefined) {
+          if (opts.day === null) params.delete('day');
+          else params.set('day', String(opts.day));
         }
         const nextUrl = `?${params.toString()}${window.location.hash || ''}`;
         if (window.history && typeof window.history.replaceState === 'function') {
           window.history.replaceState(null, '', nextUrl);
         }
-      } catch (_err) {
-        // Sandboxed srcdoc / file:// restrictions safely ignored
-      }
+      } catch (_err) {}
     }
 
     findRevision(revId) {
@@ -222,11 +301,10 @@
         this.data.active_revision_id = revId;
         this.previewRevisionId = null;
         this.saveToLocalStorage();
-        // Keep main URL clean as ?id=dandan_01!
-        this.updateBrowserUrl(false);
+        this.updateBrowserUrl({ includeRev: false });
       } else {
         this.previewRevisionId = revId;
-        this.updateBrowserUrl(revId !== this.data.active_revision_id);
+        this.updateBrowserUrl({ includeRev: revId !== this.data.active_revision_id });
       }
       return true;
     }
@@ -237,8 +315,7 @@
       this.data.active_revision_id = target.revision_id;
       this.previewRevisionId = null;
       this.saveToLocalStorage();
-      // Permanent link ?id=dandan_01 never changes!
-      this.updateBrowserUrl(false);
+      this.updateBrowserUrl({ includeRev: false });
       return true;
     }
 
@@ -247,7 +324,7 @@
         const m = String(r.revision_id).match(/^v(\d+)\.(\d+)$/i);
         return m ? { major: Number(m[1]), minor: Number(m[2]) } : null;
       }).filter(Boolean);
-      if (!nums.length) return 'v2.1';
+      if (!nums.length) return 'v2.2';
       const max = nums.reduce((acc, cur) =>
         cur.major > acc.major || (cur.major === acc.major && cur.minor > acc.minor) ? cur : acc
       );
@@ -266,7 +343,7 @@
         release_date: payload.release_date || new Date().toISOString().slice(0, 10),
         status: 'custom_evolution',
         is_builtin: false,
-        summary: payload.summary || '基於官方 Canon DNA 持續細化光影、材質與手帳配件，主連結 ?id=dandan_01 維持不變。',
+        summary: payload.summary || '基於官方 Canon DNA 持續細化光影、五官微特徵與手帳配件，主連結 ?id=dandan_01 維持不變。',
         portrait_url: (payload.portrait_url || '').trim(),
         portrait_caption: payload.portrait_caption || `${revId} 自訂精修預覽（若網址失效自動降級官方 Canon 基準圖）`,
         outfit: {
@@ -284,41 +361,22 @@
           techo_props: payload.techo_props || latest.rendering_craft.techo_props
         },
         stage_palette: deepClone(latest.stage_palette || this.data.color_palette.slice(0, 4).map((p) => ({ label: p.name, hex: p.hex }))),
-        chibi_theme: deepClone(latest.chibi_theme || {
-          outfit_type: 'xinjiang_refined',
-          outer_color: '#F3DF8B',
-          inner_color: '#FAF6EE',
-          trim_color: '#3A5F4B',
-          bottom_color: '#3B3E44',
-          shoe_color: '#323438',
-          hat_color: '#4A4D52',
-          scarf_color: '#4A4D52',
-          has_beanie: false,
-          has_scarf: true,
-          has_racket: false,
-          has_techo: true,
-          pajama_color: '#D9CCE8',
-          lighting_tier: 3
-        }),
+        chibi_theme: deepClone(latest.chibi_theme),
         changelog: [
           payload.summary || `新增漸進改進版 ${revId}`,
           '永久主連結 ?id=dandan_01 保持不變',
-          `繼承鎖定銀灰鮑伯頭 (${LOCKED_CANON_HAIR}) 與暖灰棕眼神 (${LOCKED_CANON_EYE})`
+          `繼承鎖定銀灰鮑伯頭 (${LOCKED_CANON_HAIR}) 與左臉頰美人痣`
         ]
       };
 
       const existingIdx = this.data.revisions.findIndex((r) => r.revision_id === revId);
-      if (existingIdx >= 0) {
-        this.data.revisions[existingIdx] = newRev;
-      } else {
-        this.data.revisions.push(newRev);
-      }
+      if (existingIdx >= 0) this.data.revisions[existingIdx] = newRev;
+      else this.data.revisions.push(newRev);
 
       this.data.active_revision_id = revId;
       this.previewRevisionId = null;
       this.saveToLocalStorage();
-      // Keep main permanent URL ?id=dandan_01 untouched!
-      this.updateBrowserUrl(false);
+      this.updateBrowserUrl({ includeRev: false });
       return newRev;
     }
 
@@ -332,7 +390,7 @@
       this.data = guarded.data;
       this.previewRevisionId = null;
       this.saveToLocalStorage();
-      this.updateBrowserUrl(false);
+      this.updateBrowserUrl({ includeRev: false });
       return guarded;
     }
 
@@ -357,22 +415,11 @@
         rows: fields.map((f) => {
           const beforeVal = f.get(baseRev);
           const afterVal = f.get(targetRev);
-          return {
-            key: f.key,
-            label: f.label,
-            before: beforeVal,
-            after: afterVal,
-            changed: beforeVal !== afterVal
-          };
+          return { key: f.key, label: f.label, before: beforeVal, after: afterVal, changed: beforeVal !== afterVal };
         })
       };
     }
 
-    /**
-     * Loads a revision image URL safely; if URL is empty or fails to load,
-     * falls back cleanly to official Canon baseline image (dandan-ep01-outfit-sheet.jpg)
-     * with zero broken icon and shows the fallback alert banner.
-     */
     applyImageWithCanonFallback(imgEl, bannerEl, requestedUrl, altText) {
       const canonFallback = this.data.immutable_dna.canon_fallback_image;
       imgEl.alt = altText || 'DanDan Character Portrait';
@@ -393,7 +440,8 @@
           imgEl.parentElement.classList.add('portrait-frame--sheet');
         }
         if (bannerEl) {
-          bannerEl.textContent = reasonText ||
+          bannerEl.textContent =
+            reasonText ||
             '自訂圖片網址失效或未能載入，已自動降級顯示官方 Canon 基準圖（Ep01 設定全圖），主連結 ?id=dandan_01 不受影響。';
           bannerEl.classList.add('is-visible');
         }
@@ -425,6 +473,8 @@
     LOCKED_CANON_HAIR,
     LOCKED_CANON_EYE,
     LOCKED_CHARACTER_ID,
+    LOCKED_BIRTH_DATE,
+    computeLivingAge,
     loadJsonResource,
     CharacterEvolutionEngine
   };

@@ -1573,3 +1573,441 @@ a {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ==========================================================================
+   v2.0 Multi-Day Book Tabs, 12-Day Roadmap, Living Age Growth Axis,
+   Close-Up Micro-Feature Studio, Interactive Coat Toggle & Lightbox
+   ========================================================================== */
+
+.day-nav-card {
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.day-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.day-tab-btn {
+  appearance: none;
+  border: 1.5px solid var(--line-hair);
+  background: var(--bg-washi);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-charcoal);
+  transition: all 0.16s ease;
+}
+
+.day-tab-btn:hover {
+  border-color: var(--accent-pine);
+}
+
+.day-tab-btn.is-active {
+  background: var(--accent-pine);
+  border-color: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.day-tab-sub {
+  font-size: 0.72rem;
+  opacity: 0.82;
+  font-weight: 500;
+}
+
+.roadmap-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (min-width: 560px) {
+  .roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.roadmap-item {
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.78rem;
+  min-width: 0;
+}
+
+.roadmap-item.is-published {
+  border-color: rgba(58, 95, 75, 0.36);
+}
+
+.roadmap-item.is-current {
+  background: rgba(58, 95, 75, 0.08);
+  border-color: var(--accent-pine);
+}
+
+.roadmap-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* Interactive Travel Stamp */
+.stamp-seal {
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stamp-seal:hover {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.stamp-seal.is-stamped {
+  background: rgba(196, 91, 77, 0.13);
+  box-shadow: 0 0 0 3px rgba(196, 91, 77, 0.16);
+}
+
+.stamp-hint {
+  font-size: 0.62rem;
+  font-weight: 700;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+/* Real-Time Living Age & 15->20 Growth Axis */
+.growth-panel {
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.growth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.growth-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+
+.growth-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-pine), var(--accent-moss));
+  border-radius: 999px;
+}
+
+.growth-milestones-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 600px) {
+  .growth-milestones-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.milestone-chip {
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: 8px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.milestone-chip.is-active {
+  background: var(--accent-pine);
+  border-color: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.milestone-detail-box {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  font-size: 0.78rem;
+  color: var(--ink-charcoal);
+}
+
+/* 7-Point Facial Micro-Features Grid */
+.micro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (min-width: 600px) {
+  .micro-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.micro-item {
+  background: var(--surface-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: 10px;
+  padding: 10px 11px;
+  font-size: 0.78rem;
+  min-width: 0;
+}
+
+.micro-item.is-focused {
+  border-color: var(--accent-pine);
+  background: rgba(58, 95, 75, 0.05);
+}
+
+.micro-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+/* Daily Close-Up Feature Portrait Card */
+.closeup-card {
+  background: var(--card-oat);
+  border: 1.5px solid rgba(58, 95, 75, 0.34);
+  border-radius: var(--radius-md);
+  padding: 15px;
+}
+
+.closeup-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .closeup-grid {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+}
+
+.closeup-photo-wrap {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-hair);
+  background: var(--bg-washi);
+  cursor: zoom-in;
+}
+
+.closeup-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Interactive Outfit Mode Toggle & Lookbook Thumb */
+.outfit-mode-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.mode-pill-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.mode-pill-btn.is-active {
+  background: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.outfit-visuals-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.outfit-lookbook-thumb {
+  width: 100%;
+  max-width: 160px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-hair);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.outfit-lookbook-thumb img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Diary Card Spot Art & Secret Tip */
+.diary-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.spot-art-box {
+  flex: 0 0 auto;
+  opacity: 0.94;
+}
+
+.secret-tip-btn {
+  appearance: none;
+  border: 1px dashed rgba(58, 95, 75, 0.45);
+  background: rgba(58, 95, 75, 0.06);
+  color: var(--accent-pine);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.secret-tip-box {
+  display: none;
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(200, 141, 50, 0.12);
+  border: 1px solid rgba(200, 141, 50, 0.34);
+  font-size: 0.8rem;
+  color: #5E400C;
+}
+
+.secret-tip-box.is-open {
+  display: block;
+}
+
+.photo-polaroid img {
+  cursor: zoom-in;
+}
+
+.photo-tag--composite {
+  background: var(--accent-terracotta);
+}
+
+.photo-tag--real {
+  background: var(--accent-pine);
+}
+
+/* Weekly Review Card */
+.review-card {
+  background: var(--bg-washi);
+  border: 1.5px solid rgba(78, 126, 95, 0.35);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  margin-top: 16px;
+}
+
+/* Cloud Continuity Kit Strip */
+.cloud-kit-strip {
+  margin-top: 12px;
+  padding: 11px 12px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 27, 25, 0.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1400;
+}
+
+.lightbox-backdrop.is-open {
+  display: flex;
+}
+
+.lightbox-content {
+  max-width: min(92vw, 900px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-content img {
+  max-height: 76vh;
+  width: auto;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #1B1E1C;
+}
+
+.lightbox-caption {
+  color: #FCF9F2;
+  font-size: 0.84rem;
+  text-align: center;
+  max-width: 680px;
+}

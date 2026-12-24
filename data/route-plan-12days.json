@@ -1,0 +1,147 @@
+{
+  "series_id": "xinjiang-winter-12days",
+  "character_id": "dandan_01",
+  "total_days": 12,
+  "trip_start": "2027-02-19",
+  "trip_end": "2027-03-02",
+  "next_arc_after_day12": "bangkok-influencer-daily",
+  "route_principle": "北疆＋伊犁冬季不重複順路大環線（避開 2–3 月冬季封閉嘅獨庫公路），由阿勒泰／喀納斯一路順時針西向南下經布爾津 → 魔鬼城 → 賽里木湖 → 果子溝 → 伊寧／天鵝泉 → 內陸機返烏魯木齊 → Day 12 飛返曼谷 (BKK)。",
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-02-19",
+      "weekday": "五",
+      "book": 1,
+      "status": "book1_archive",
+      "route": "曼谷 (BKK) → 烏魯木齊 (URC)",
+      "stay": "烏魯木齊市區暖氣酒店",
+      "highlights": "飛抵北疆初見冬雪、適應乾燥低溫與採購暖包"
+    },
+    {
+      "day": 2,
+      "date": "2027-02-20",
+      "weekday": "六",
+      "book": 1,
+      "status": "book1_archive",
+      "route": "烏魯木齊 → S21 沙漠高速 → 阿勒泰雪都",
+      "stay": "阿勒泰市區暖氣酒店",
+      "highlights": "穿過古爾班通古特沙漠雪原、將軍山日落初探"
+    },
+    {
+      "day": 3,
+      "date": "2027-02-21",
+      "weekday": "日",
+      "book": 1,
+      "status": "book1_archive",
+      "route": "阿勒泰 → 禾木老村（啟用大喀納斯 3 日通票）",
+      "stay": "禾木老村地暖木屋（第 1 晚）",
+      "highlights": "進童話雪村禾木、哈登觀景台看炊煙雪屋"
+    },
+    {
+      "day": 4,
+      "date": "2027-02-22",
+      "weekday": "一",
+      "book": 1,
+      "status": "book1_archive",
+      "route": "禾木吉克普林粉雪滑雪＋雪村慢活",
+      "stay": "禾木老村地暖木屋（第 2 晚）",
+      "highlights": "粉霧藍滑雪服初試北疆粉雪、圍爐鹹奶茶"
+    },
+    {
+      "day": 5,
+      "date": "2027-02-23",
+      "weekday": "二",
+      "book": 2,
+      "status": "published",
+      "data_file": "./data/days/day05.json",
+      "route": "禾木 → 賈登峪 → 喀納斯冰湖＆三灣",
+      "stay": "喀納斯村地暖木屋",
+      "outfit_theme": "柔和檸檬黃抽繩短羽絨 (#F3DF8B) × 米白粗針高領 × 全套炭灰",
+      "highlights": "四驅雪道穿林、初見冬季冰封喀納斯湖、贊納過油肉拌麵、新村熱燉羊肉鍋"
+    },
+    {
+      "day": 6,
+      "date": "2027-02-24",
+      "weekday": "三",
+      "book": 2,
+      "status": "published",
+      "data_file": "./data/days/day06.json",
+      "route": "喀納斯神仙灣晨霧 → S232 省道 → 布爾津縣城",
+      "stay": "喆啡酒店（布爾津友誼峰路店）",
+      "outfit_theme": "柔霧奶杏毛領長派克羽絨 (#E8D9C5) × 燕麥高領 × 焦糖格紋頸巾",
+      "highlights": "清晨神仙灣霧凇河霧、沿 S232 盤山雪路落山、中俄老碼頭與五彩灘額爾齊斯河落日、花兒魚莊古法烤狗魚＋沙棘汁"
+    },
+    {
+      "day": 7,
+      "date": "2027-02-25",
+      "weekday": "四",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-25",
+      "route": "布爾津 → G217 → 烏爾禾世界魔鬼城 → 克拉瑪依／奎屯",
+      "stay": "奎屯／克拉瑪依暖氣設計酒店",
+      "outfit_theme": "酒紅復古燈芯絨羽絨背心＋焦糖羊絨毛衣＋炭灰防風大衣",
+      "highlights": "準噶爾西緣戈壁雪景、烏爾禾魔鬼城雪頂雅丹奇觀、克拉瑪依地道大盤雞與熱烤饢"
+    },
+    {
+      "day": 8,
+      "date": "2027-02-26",
+      "weekday": "五",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-26",
+      "route": "奎屯 → G30 連霍高速 → 賽里木湖冬季藍冰環湖",
+      "stay": "賽里木湖景區周邊星空暖氣民宿／博樂溫泉酒店",
+      "outfit_theme": "冰霧天藍短羽絨＋純白羊羔絨毛衣＋銀灰針織耳罩",
+      "highlights": "大西洋最後一滴眼淚藍冰氣泡與冰推、點將台與克勒湧珠觀天鵝、雪湖落日粉紫餘暉"
+    },
+    {
+      "day": 9,
+      "date": "2027-02-27",
+      "weekday": "六",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-27",
+      "route": "賽里木湖晨光 → 果子溝大橋 → 伊寧（喀贊其＆六星街）",
+      "stay": "伊寧市區藍白庭院設計酒店",
+      "outfit_theme": "鼠尾草松針綠毛呢短大衣＋米白絞花毛衣＋貝雷帽",
+      "highlights": "穿越雄偉果子溝雪橋、伊犁河谷回暖逛喀贊其藍門小巷與六星街手工雪糕、熱烤包子＆缸子肉"
+    },
+    {
+      "day": 10,
+      "date": "2027-02-28",
+      "weekday": "日",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-28",
+      "route": "伊寧 → 伊寧縣英塔木天鵝泉霧凇濕地 → 伊犁河落日＆漢人街夜市",
+      "stay": "伊寧市區設計酒店（續住免搬行李）",
+      "outfit_theme": "奶霜粉杏立領羽絨＋咖啡格紋長裙配厚絨褲襪＋毛毛雪靴",
+      "highlights": "清晨零下霧凇與野生疣鼻天鵝齊飛、伊犁老城手作陶藝／下午茶、漢人街夜市手抓飯＆手工酸奶粽子"
+    },
+    {
+      "day": 11,
+      "date": "2027-03-01",
+      "weekday": "一",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-29",
+      "route": "伊寧 (YIN) 內陸機直飛烏魯木齊 (URC) → 新疆博物館＆國際大巴扎＆領館巷",
+      "stay": "烏魯木齊友好／大巴扎商圈精品暖氣酒店",
+      "outfit_theme": "焦糖駝色雙面羊絨大衣＋奶白高領打底＋格紋圍巾",
+      "highlights": "避開冬季封路直飛回烏市（約 1h15m）、參觀新疆維吾爾自治區博物館、國際大巴扎打卡、領館巷饢坑肉與烤蛋"
+    },
+    {
+      "day": 12,
+      "date": "2027-03-02",
+      "weekday": "二",
+      "book": 2,
+      "status": "scheduled",
+      "publish_bkk_date": "2026-12-30",
+      "route": "烏魯木齊天山天池雪嶺早逛＆手信採買 → URC 搭機飛返曼谷 (BKK)",
+      "stay": "飛抵曼谷暖窩（新疆 12 日圓滿完結，預告開啟曼谷網紅景點打卡日常！）",
+      "outfit_theme": "輕暖洋蔥式機場穿搭：燕麥針織開衫＋白 Tee＋輕羽絨（落機即除適應曼谷 32°C）",
+      "highlights": "告別雪嶺買齊紅棗核桃奶疙瘩手信、機場寫完 12 日新疆大總結手帳、飛返曼谷準備啟動下一輯《蛋蛋ちゃん曼谷網紅打卡日常》"
+    }
+  ]
+}

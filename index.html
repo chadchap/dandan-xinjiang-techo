@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>蛋蛋ちゃん の 手帳・新疆篇（第 2 本 · Day 5）｜永久人物 ID 演進版</title>
-  <meta name="description" content="蛋蛋ちゃん（dandan_01）新疆喀納斯 Day 5 日式手帳，內建永久人物 ID 連結（?id=dandan_01）、DATA/UI 完全分離與 Canon 防走樣演進系統。" />
+  <title>蛋蛋ちゃん の 手帳・新疆篇（12 日完整大環線）｜永久人物 ID ?id=dandan_01</title>
+  <meta name="description" content="蛋蛋ちゃん（dandan_01）新疆 12 日順路大環線互動手帳（Day 5–6 已發佈，每朝 07:30 BKK 自動更新至 Day 12 飛返曼谷），內建 11/2 生日實時成長系統與 7 項面部微特徵成長檔。" />
   <meta name="robots" content="noindex, nofollow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="蛋蛋ちゃん の 手帳・新疆篇（Day 5）｜?id=dandan_01" />
-  <meta property="og:description" content="永久人物 ID 連結（?id=dandan_01）、DATA/UI 完全分離、6 張官方基準原圖鎖定與 375px 柔和日式手帳。" />
+  <meta property="og:title" content="蛋蛋ちゃん の 手帳・新疆篇（Day 5–6 已發佈）｜?id=dandan_01" />
+  <meta property="og:description" content="永久人物 ID（?id=dandan_01）、11/2 生日 15→20 歲實時成長引擎、真實景相＋AI 合成蛋蛋、每日面部微特徵特寫與跨平台雲端接管套件。" />
   <meta property="og:url" content="https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01" />
-  <meta property="og:image" content="https://chadchap.github.io/dandan-xinjiang-techo/assets/revisions/dandan-v1.1-xinjiang.jpg" />
+  <meta property="og:image" content="https://chadchap.github.io/dandan-xinjiang-techo/assets/revisions/dandan-day06-outfit.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -21,27 +21,33 @@
     <!-- Top Utility Bar -->
     <nav class="top-bar" aria-label="手帳導覽與語言切換">
       <div class="top-bar-left">
-        <span class="book-tab" id="book-tab">Day 5 · 2/23</span>
-        <span class="prev-book-chip" id="prev-book-chip">第 1 本 (Day 1–4)</span>
+        <span class="book-tab" id="book-tab">Day 6 · 2/24</span>
+        <span class="prev-book-chip" id="prev-book-chip">第 1 本 (Day 1–4) · dandan_01</span>
       </div>
       <div class="lang-switcher" id="lang-switcher" role="group" aria-label="語言切換"></div>
     </nav>
+
+    <!-- Multi-Day Switcher & 12-Day Xinjiang-to-Bangkok Roadmap -->
+    <section id="day-nav-root" aria-label="多日切換與 12 日總路線"></section>
 
     <!-- Main Soft Japanese Techo Notebook Sheet -->
     <section class="techo-sheet">
       <div class="washi-tape-row">
         <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
-        <span class="date-sync-pill" id="header-date-sync">更新 2026-12-23 · 查證 2026-12-20</span>
+        <span class="date-sync-pill" id="header-date-sync">更新 2026-12-24 · 查證 2026-12-24</span>
         <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
       </div>
 
-      <!-- Header & Intro -->
+      <!-- Header & Interactive Stamp -->
       <header id="header-root"></header>
 
-      <!-- 01 · Immutable Character ID Evolution Studio -->
-      <section class="section-block" id="character-studio-root" aria-label="永久人物 ID 演進系統"></section>
+      <!-- 01 · Immutable Character ID, Living Age 15->20 & Evolution Studio -->
+      <section class="section-block" id="character-studio-root" aria-label="永久人物 ID 與實時成長系統"></section>
 
-      <!-- Today's Outfit (Synced from CHARACTER_DATA) -->
+      <!-- Daily Facial Micro-Features Close-Up Study -->
+      <section class="section-block" id="closeup-root" aria-label="每日面部微特徵特寫成長檔"></section>
+
+      <!-- Today's Outfit (Interactive Outdoor/Indoor Toggle) -->
       <section class="section-block" id="outfit-root" aria-label="今日穿搭"></section>
 
       <!-- Fixed Responsive Timeline -->
@@ -50,15 +56,15 @@
       <!-- Fixed Non-Overlapping SVG Route Map -->
       <section class="section-block" id="map-root" aria-label="行過嘅路路線圖"></section>
 
-      <!-- 02 · Day 5 Xinjiang Diary Entries -->
-      <section class="section-block" id="diary-root" aria-label="新疆 Day 5 行程日記"></section>
+      <!-- 02 · Rich Real-Scene AI-Composited Diary Entries + Hotel Review -->
+      <section class="section-block" id="diary-root" aria-label="新疆行程實景日記"></section>
     </section>
 
     <!-- Synced Footer -->
     <footer class="techo-footer" id="footer-root"></footer>
   </main>
 
-  <!-- Modal: Add New Evolution Revision (v2.1+) -->
+  <!-- Modal: Add New Evolution Revision -->
   <div class="modal-backdrop" id="modal-add-rev" role="dialog" aria-modal="true" aria-labelledby="modal-add-rev-title">
     <div class="modal-dialog">
       <div class="modal-head">
@@ -68,7 +74,7 @@
       <form id="form-add-rev">
         <div class="form-grid form-grid--2col">
           <div class="field-group">
-            <label for="input-rev-id">版本號（例：v2.1）</label>
+            <label for="input-rev-id">版本號（例：v2.2）</label>
             <input class="field-input" id="input-rev-id" type="text" required />
           </div>
           <div class="field-group">
@@ -99,7 +105,7 @@
             <input class="field-input" id="input-rev-accessories" type="text" />
           </div>
           <div class="field-group">
-            <label for="input-rev-lighting">光影與畫質升級重點</label>
+            <label for="input-rev-lighting">光影與面部細節升級重點</label>
             <input class="field-input" id="input-rev-lighting" type="text" />
           </div>
         </div>
@@ -110,7 +116,7 @@
         </div>
 
         <p style="margin:10px 0 0;font-size:0.74rem;color:var(--accent-pine);">
-          Canon DNA 鎖定中：銀灰短微捲鮑伯頭 (#C2C2C6)、暖灰棕眼神 (#6E5A4E)、左臉頰美人痣、15 歲高一唔飲酒紅線將自動繼承，不可改走樣。
+          Canon DNA 鎖定中：銀灰短微捲鮑伯頭 (#C2C2C6)、暖灰棕眼神 (#6E5A4E)、左臉頰美人痣與 11 月 2 日實時成長基準將自動繼承。
         </p>
 
         <div class="modal-actions">
@@ -129,7 +135,7 @@
         <button type="button" class="btn btn--sm" data-close-modal aria-label="關閉">✕</button>
       </div>
       <p style="margin:0 0 8px;font-size:0.78rem;color:var(--ink-muted);">
-        DATA 與 UI 完全分離：直接修改以下 JSON 或匯入 <code>.json</code> 檔即可即時更新穿搭與版本，無需改動任何 UI 程式碼。
+        DATA 與 UI 完全分離：直接修改以下 JSON 或匯入 <code>.json</code> 檔即可即時更新穿搭、微特徵與版本，無需改動任何 UI 程式碼。
       </p>
       <div style="margin-bottom:8px;">
         <input type="file" id="input-json-file" accept=".json,application/json" style="font-size:0.8rem;" />
@@ -143,8 +149,41 @@
     </div>
   </div>
 
+  <!-- Modal: Portable Cross-Platform Cloud Sync Kit (Grok Bot / Gemini / Claude / Antigravity) -->
+  <div class="modal-backdrop" id="modal-cloud-kit" role="dialog" aria-modal="true" aria-labelledby="modal-cloud-kit-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-cloud-kit-title">跨平台雲端接管套件（Grok Bot / Gemini / Claude 通用）</h3>
+        <button type="button" class="btn btn--sm" data-close-modal aria-label="關閉">✕</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:0.78rem;color:var(--ink-muted);">
+        貼入任何 AI 平台嘅 Custom Instructions / Skill 即可 100% 繼承 <code>dandan_01</code> 嘅 11/2 生日實時成長（15→20 歲）、7 項面部微特徵同每週復盤進度；同時已備份於 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:0.76rem;">
+        <a class="btn btn--sm" href="./canon-kit/DANDAN_CHARACTER_BIBLE.md" target="_blank" rel="noopener noreferrer">開啟 Character Bible (.md)</a>
+        <a class="btn btn--sm" href="./canon-kit/DANDAN_GROWTH_LOG.json" target="_blank" rel="noopener noreferrer">開啟 Growth Log (.json)</a>
+        <a class="btn btn--sm" href="./data/character-data.json" target="_blank" rel="noopener noreferrer">開啟 CHARACTER_DATA (.json)</a>
+      </div>
+      <textarea class="field-textarea" id="cloud-skill-preview" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal>關閉</button>
+        <button type="button" class="btn btn--primary" id="btn-copy-portable-skill">一鍵複製 DANDAN_PORTABLE_SKILL.md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-backdrop" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="相片放大預覽">
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Zoomed photo" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <button type="button" class="btn btn--sm" data-close-modal>關閉放大預覽 ✕</button>
+    </div>
+  </div>
+
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
+  <script src="./js/spot-illustrations.js"></script>
   <script src="./js/chibi-renderer.js"></script>
   <script src="./js/character-engine.js"></script>
   <script src="./js/app.js"></script>
