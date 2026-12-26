@@ -1,11 +1,11 @@
 {
   "schema_version": "4.2.0",
   "workflow_mode": "grok_bot_verbatim_archive",
-  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 原汁原味收錄）",
+  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–8 原汁原味收錄）",
   "character_id": "dandan_01",
-  "default_day": 6,
-  "updated_date": "2026-12-24",
-  "verified_date": "2026-12-24",
+  "default_day": 8,
+  "updated_date": "2026-12-26",
+  "verified_date": "2026-12-26",
   "timeline_days": [
     {
       "day": 1,
@@ -100,6 +100,38 @@
       "revision_id": "v2.1",
       "data_file": "./data/days/day06.json",
       "raw_archive_path": "data/grok-raw/day06/Day06_2027-02-24_r2_蛋蛋_布爾津.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 7,
+      "badge": "Day 7 · 2/25",
+      "short_label": "魔鬼城·奎屯",
+      "date": "2027-02-25",
+      "weekday": "四",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day07.json",
+      "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 8,
+      "badge": "Day 8 · 2/26",
+      "short_label": "賽里木藍冰",
+      "date": "2027-02-26",
+      "weekday": "五",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day08.json",
+      "raw_archive_path": "data/grok-raw/day08/Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
       "photo_count": 4,
       "photo_sync_status": "localized_grok_photos"
     }
@@ -198,6 +230,38 @@
       "revision_id": "v2.1",
       "data_file": "./data/days/day06.json",
       "raw_archive_path": "data/grok-raw/day06/Day06_2027-02-24_r2_蛋蛋_布爾津.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 7,
+      "badge": "Day 7 · 2/25",
+      "short_label": "魔鬼城·奎屯",
+      "date": "2027-02-25",
+      "weekday": "四",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day07.json",
+      "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 8,
+      "badge": "Day 8 · 2/26",
+      "short_label": "賽里木藍冰",
+      "date": "2027-02-26",
+      "weekday": "五",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.1",
+      "data_file": "./data/days/day08.json",
+      "raw_archive_path": "data/grok-raw/day08/Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
       "photo_count": 4,
       "photo_sync_status": "localized_grok_photos"
     }

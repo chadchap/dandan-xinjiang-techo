@@ -1,9 +1,9 @@
 # DanDan (`dandan_01`) 跨平台共用大腦即時快照
 
-- **同步**：2026-12-24 21:07 (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`v2.1`
+- **同步**：2026-12-26 22:04 (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`v2.1`
 - **永久主站**：https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01
 - **公開快照**：https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md
-- **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（共 78 筆（路線 6 / 餐廳 21 / 酒店 6 / 景點 13 / 貼士 32））
+- **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（共 99 筆（路線 8 / 餐廳 32 / 酒店 9 / 景點 16 / 貼士 34））
 - **Drive 投遞**：`01_Grok_Daily_Techo_Drops/` ｜ **指令**：`NEXT_DIRECTIVE_FOR_GROK.md`
 
 ## 01 · 不可變核心 DNA（三平台鎖定）
@@ -14,7 +14,7 @@
 
 ## 02 · 收錄進度與 v4.2 紅線
 
-- **Grok 原稿**：Day 1–6（Day 6 `r2`＋4 真圖落地） ｜ **待收錄**：Day 7–12（Plan B 待 Grok 原稿） ｜ **試驗版**：無（Day 6 試演繹已清場覆蓋）
+- **Grok 原稿**：Day 1–8（最新 Day 8 `r1`＋4 真圖落地） ｜ **待收錄**：Day 9–12（Plan B 待 Grok 原稿） ｜ **試驗版**：無（試演繹已清場）
 - **v4.2 鐵則**：① 嚴禁改原文（`data/grok-raw/` SHA-256 鎖）；② 前台零顯示基準原圖；③ 旅遊 DB 純真稿零試演繹；④ 22:00 巡檢空跑秒退 `NO_NEW_DROPS`。
 - **已內化成長**：
   1. 行北疆雪山長途一定要早出門、跟足阿禾公路 10:00–14:00 放行窗…

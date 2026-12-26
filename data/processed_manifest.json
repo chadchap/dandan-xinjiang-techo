@@ -11,7 +11,7 @@
   "raw_verbatim_archive_root": "data/grok-raw/",
   "localized_assets_root": "assets/grok-days/",
   "travel_database_path": "data/travel-database.json",
-  "last_scanned_bkk": "2026-12-24 17:55",
+  "last_scanned_bkk": "2026-12-26 22:00",
   "clean_rebuild_gate": {
     "status": "completed_clean_rebuild_day1_to_day6",
     "required_real_days": [
@@ -151,6 +151,48 @@
       ],
       "photo_sync_status": "localized_grok_photos",
       "archived_at_bkk": "2026-12-24 17:41"
+    },
+    "7": {
+      "day_number": 7,
+      "status": "published_grok_canon",
+      "is_pilot": false,
+      "verbatim_locked": true,
+      "content_version": "r1",
+      "drive_file_id": "1FV8Bzs8e8AnMe3dnSo-yM0na_vmoRvaj",
+      "drive_file_name": "Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "modified_time": "2026-12-25T15:18:09.975Z",
+      "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "data_file": "./data/days/day07.json",
+      "sha256": "3429f17cc17b2e012b8e4ee045ec600ac2386e1852471e841e5bf37af9ef4ff0",
+      "localized_photos": [
+        "assets/grok-days/day07/xj7-01-ghostcity-selfie.jpg",
+        "assets/grok-days/day07/xj7-02-ghostcity-road-real.jpg",
+        "assets/grok-days/day07/xj7-03-ghostcity-backview-comp.jpg",
+        "assets/grok-days/day07/xj7-04-dapanji-real.jpg"
+      ],
+      "photo_sync_status": "localized_grok_photos",
+      "archived_at_bkk": "2026-12-26 22:02"
+    },
+    "8": {
+      "day_number": 8,
+      "status": "published_grok_canon",
+      "is_pilot": false,
+      "verbatim_locked": true,
+      "content_version": "r1",
+      "drive_file_id": "1i70RIEdiR73TJuYIwKb9cSxn92pWFLpD",
+      "drive_file_name": "Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
+      "modified_time": "2026-12-26T14:57:30.885Z",
+      "raw_archive_path": "data/grok-raw/day08/Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
+      "data_file": "./data/days/day08.json",
+      "sha256": "15b42453da5ad1c33e950141781d786abe69d2fa7419e3acd3c1d29433d3da81",
+      "localized_photos": [
+        "assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
+        "assets/grok-days/day08/xj8-02-sayram-icepush-real.jpg",
+        "assets/grok-days/day08/xj8-03-sayram-shore-backview-comp.jpg",
+        "assets/grok-days/day08/xj8-04-steamed-fish-real.jpg"
+      ],
+      "photo_sync_status": "localized_grok_photos",
+      "archived_at_bkk": "2026-12-26 22:02"
     }
   },
   "clean_rebuild_executed_at_bkk": "2026-12-24 17:41",

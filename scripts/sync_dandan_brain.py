@@ -120,8 +120,18 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
     )
 
     grok_label = format_day_ranges(grok_days)
-    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無（Day 6 試演繹已清場覆蓋）"
-    await_label = format_day_ranges(awaiting_days) if awaiting_days else "Day 7–12（Plan B 待 Grok 原稿）"
+    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無（試演繹已清場）"
+    route_plan = load_json(ROUTE_PLAN_PATH) if ROUTE_PLAN_PATH.exists() else {}
+    plan_awaiting = [
+        int(d["day"]) for d in route_plan.get("days", [])
+        if d.get("status") == "awaiting_grok_drop"
+    ]
+    all_awaiting = sorted(set(awaiting_days) | set(plan_awaiting))
+    await_label = f"{format_day_ranges(all_awaiting)}（Plan B 待 Grok 原稿）" if all_awaiting else "無"
+
+    latest_day_num = max(grok_days) if grok_days else 0
+    latest_day_ver = manifest_days.get(str(latest_day_num), {}).get("content_version", "r1")
+    latest_day_photos = len(manifest_days.get(str(latest_day_num), {}).get("localized_photos", []))
 
     db_stats = travel_db.get("stats", {})
     db_summary = (
@@ -155,7 +165,7 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
 
 ## 02 · 收錄進度與 v4.2 紅線
 
-- **Grok 原稿**：{grok_label}（Day 6 `r2`＋4 真圖落地） ｜ **待收錄**：{await_label} ｜ **試驗版**：{pilot_label}
+- **Grok 原稿**：{grok_label}（最新 Day {latest_day_num} `{latest_day_ver}`＋{latest_day_photos} 真圖落地） ｜ **待收錄**：{await_label} ｜ **試驗版**：{pilot_label}
 - **v4.2 鐵則**：① 嚴禁改原文（`data/grok-raw/` SHA-256 鎖）；② 前台零顯示基準原圖；③ 旅遊 DB 純真稿零試演繹；④ 22:00 巡檢空跑秒退 `NO_NEW_DROPS`。
 - **已內化成長**：
 {lessons_md}

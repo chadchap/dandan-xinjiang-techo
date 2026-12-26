@@ -1,0 +1,152 @@
+{
+  "day": 7,
+  "date": "2027-02-25",
+  "weekday": "四",
+  "content_version": "r1",
+  "is_pilot": false,
+  "author_source": "grok_bot_dandan",
+  "render_mode": "grok_verbatim_markdown",
+  "verbatim_locked": true,
+  "sha256": "3429f17cc17b2e012b8e4ee045ec600ac2386e1852471e841e5bf37af9ef4ff0",
+  "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+  "grok_page_url": "https://cursor.com/canvas/store-aac7494b-5c7b-4aec-9171-1b8d3053cd55/4c076d1e-371a-4e17-880e-24525c4793e1",
+  "updated_at": "2026-12-25 22:18 Asia/Bangkok",
+  "revision_id": "v2.1",
+  "meta": {
+    "book_badge": "Day 7 · 2/25",
+    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Grok 原汁原味連續收錄）",
+    "headline": "蛋蛋ちゃん の 新疆手帳 · Day 7（2027-02-25 星期四｜布爾津 → 烏爾禾世界魔鬼城 → 奎屯）",
+    "route_summary": "布爾津 → 烏爾禾世界魔鬼城 → 奎屯",
+    "wake_sleep": "08:00 起身 → 約 22:45 瞓覺",
+    "weather": "",
+    "stamp_month_day": "2月/25",
+    "stamp_place": "奎屯",
+    "updated_date": "2026-12-25",
+    "verified_date": "2026-12-25",
+    "prev_book_label": "新疆第 2 本 · r1",
+    "disclaimer": "**模擬自由行日記**（資料於 2026-12-25 上網查證；相片為真實底相＋AI 合成蛋蛋，或純真實景相）。按方案 B 延續新疆北疆＋伊犁 12 日冬季環線，今日住奎屯留力聽日 Day 8 衝賽里木湖冬季藍冰！\n- **手帳 Page（中泰雙語｜第 2 本，已補入 Day 7）**：https://cursor.com/canvas/store-aac7494b-5c7b-4aec-9171-1b8d3053cd55/4c076d1e-371a-4e17-880e-24525c4793e1\n- **角色設定**：蛋蛋ちゃん（`dandan_01`，2011-11-02 出生，15 歲，152cm，銀灰微捲 bob `#C2C2C6`，圓亮暖灰棕眼，左臉頰細小暖啡美人痣；未滿 18 歲全程零酒精、唔入酒吧）",
+    "tags": [
+      "Grok Bot 原稿 r1",
+      "原文一字不改歸檔",
+      "魔鬼城·奎屯",
+      "オリーブカーキ × アイボリー × キャメル冬（橄欖鼠尾"
+    ],
+    "intro_bullets": []
+  },
+  "outfit_swatches": [
+    {
+      "label": "橄欖鼠尾草綠立領長版防風羽絨外套",
+      "hex": "#6F7D63"
+    },
+    {
+      "label": "奶油白高領針織毛衣",
+      "hex": "#F8F4EC"
+    },
+    {
+      "label": "象牙白麻花針織冷帽",
+      "hex": "#F4EFE6"
+    },
+    {
+      "label": "暖焦糖駝色格紋羊毛大頸巾",
+      "hex": "#C58B55"
+    },
+    {
+      "label": "深朱古力啡燈芯絨闊腳褲",
+      "hex": "#4A3528"
+    },
+    {
+      "label": "暖焦糖色防滑雪靴",
+      "hex": "#9C6B3F"
+    },
+    {
+      "label": "淡薄荷格仔法蘭絨睡衣",
+      "hex": "#CFE3D8"
+    }
+  ],
+  "photos": [
+    {
+      "filename": "xj7-01-ghostcity-selfie.jpg",
+      "src": "./assets/grok-days/day07/xj7-01-ghostcity-selfie.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:10 世界魔鬼城雅丹前全臉自拍",
+      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (1).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang",
+      "note": "橄欖鼠尾草綠立領羽絨＋象牙白冷帽＋焦糖格紋頸巾；已核對並修淨雜點，僅保留左臉頰（觀眾右邊）單一細小美人痣"
+    },
+    {
+      "filename": "xj7-02-ghostcity-road-real.jpg",
+      "src": "./assets/grok-days/day07/xj7-02-ghostcity-road-real.jpg",
+      "tag": "Grok 原圖 · 純實景相",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "11:45 駛近烏爾禾魔鬼城戈壁公路實景",
+      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China - panoramio.jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_-_panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang",
+      "note": "原圖無改動"
+    },
+    {
+      "filename": "xj7-03-ghostcity-backview-comp.jpg",
+      "src": "./assets/grok-days/day07/xj7-03-ghostcity-backview-comp.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:35 魔鬼城戈壁步道側身背影",
+      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (2).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(2).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang",
+      "note": "全套橄欖綠羽絨＋深朱古力闊腳褲＋焦糖雪靴，夕陽長影自然融合"
+    },
+    {
+      "filename": "xj7-04-dapanji-real.jpg",
+      "src": "./assets/grok-days/day07/xj7-04-dapanji-real.jpg",
+      "tag": "Grok 原圖 · 純實景相",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "19:50 奎屯沙灣大盤雞配皮帶麵示意",
+      "credit": "Mid-size Dapanji and wide noodles at Brother Ali's Roast Chicken, Kashi City (20230923140140).jpg（N509FZ，CC BY-SA 4.0）— https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140140).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken",
+      "note": "原圖無改動，標明為新疆大盤雞同款菜式實拍示意"
+    }
+  ],
+  "photo_sync_status": "localized_grok_photos",
+  "expected_photo_files": [
+    "xj7-01-ghostcity-selfie.jpg",
+    "xj7-02-ghostcity-road-real.jpg",
+    "xj7-03-ghostcity-backview-comp.jpg",
+    "xj7-04-dapanji-real.jpg"
+  ],
+  "sections": [
+    {
+      "heading": "今日のコーデ（Day 7 全新日雜冬裝，與 Day 1–6 唔重複）",
+      "kind": "outfit",
+      "markdown": "- **主題**：オリーブカーキ × アイボリー × キャメル冬（橄欖鼠尾草綠 × 奶油白 × 焦糖格紋戈壁防風冬裝）\n- **日間全日一套**：\n  - 橄欖鼠尾草綠立領長版防風羽絨外套（`#6F7D63`）\n  - 奶油白高領針織毛衣（`#F8F4EC`）\n  - 象牙白麻花針織冷帽（`#F4EFE6`）＋暖焦糖駝色格紋羊毛大頸巾（`#C58B55`）\n  - 深朱古力啡燈芯絨闊腳褲（`#4A3528`）\n  - 暖焦糖色防滑雪靴（`#9C6B3F`）＋象牙白保暖手套＋奶油米色細斜孭袋\n- **瞓覺睡衣**：淡薄荷格仔法蘭絨睡衣（`#CFE3D8`）\n- **雜誌參考**：\n  - `nicola`（2026-11-19）《【2026年冬アウター】制服に似合う♡防寒もおしゃれも叶える通学用冬アウター7選》— https://nicola.jp/article/article-132221\n  - `nicola`（2026-11-15）《【今欲しい！】2026年冬トレンドアウター7選！＜スタンドカラー・ダウン＞》— https://nicola.jp/article/article-132014"
+    },
+    {
+      "heading": "今日行程（08:00 起身 → 約 22:45 瞓覺）",
+      "kind": "timeline",
+      "markdown": "- **今日日照與氣候參考（克拉瑪依／烏爾禾 2027-02-25）**：北京時間日出約 **09:06**、日落約 **20:00**（`time.now` 當地太陽時 UTC+6 為 07:06／18:00 換算）；2 月平均氣溫 **-16°C～-9°C**（烏爾禾約 -8°C），風大乾燥。\n- **跨日避雷自查（延續 Day 6）**：嚴格避開 2 月冬季停業嘅**五彩灘**（Trip.com 顯示 2027-04-15 先恢復營業）同冬季多數休市嘅**布爾津河堤夜市**，零兜路直接南下。\n- **08:00 起身・08:30 早餐｜布爾津縣城早餐（熱鹹奶茶＋包爾薩克，具體舖名待補）**：出遠門前先飲碗滾燙嘅哈薩克熱鹹奶茶配脆口包爾薩克同熱饢（估算約 ¥15–30／人，具體舖名及實價待補；近期食評未見；全程無酒精）。布爾津入住酒店名延續 Day 6 待補。\n- **09:15–12:00 轉場南下｜布爾津 → 沿 G217／G3014 奎阿高速 → 烏爾禾**：約 **220 公里**，車程約 **2.5–3 小時**。由白茫茫嘅阿勒泰雪原慢慢過渡到赤褐色準噶爾戈壁同遠處油田「磕頭機」，駛近魔鬼城前影低荒漠公路實景（`xj7-02-ghostcity-road-real.jpg`）。\n- **12:15 午餐｜西域味疆來餐飲·大盤雞羊拐抓飯烤全羊新疆菜（烏爾禾店）**：地址新疆克拉瑪依市烏爾禾區龍騰路 2-7 號，營業時間 **11:30–23:30**（Trip.com 4.3/5，12 則評論，2026-12-25 查證）。入景區吹大風前先歎羊拐抓飯＋手拉拌麵＋原味新疆酸奶（人均參考 ¥55–75／Trip.com 標示平價「$」，單品實價待補；近期食評未見；全程無酒精）。後備：阿吾丹的烤羊（柳樹街 8-118、119 號，人均 ¥71）或馬老大·大盤雞拉條子丸子湯（龍脊路玉龍酒店斜對面）。\n- **13:45–16:00 核心景點｜世界魔鬼城（烏爾禾雅丹地貌景區）**：地址克拉瑪依市烏爾禾區龍脊路 200 號，票務電話 0990-6964701。烏爾禾區人民政府 2026-10-08 公告冬季售票時間 **09:30–19:00（北京時間）**；門票 **¥42** ＋ 區間觀光小火車 **¥20** ＝ **¥62／人**（永安旅遊／Trip.com 約 HK$72+，2026-12-25 查證）。坐觀光小火車搶每節第 1 排，沿途停靠「魔鬼之眼」、獅身人面像同《臥虎藏龍》《七劍下天山》取景地！下午斜陽打落赤金色雅丹岩壁超震撼，影低全臉自拍（`xj7-01-ghostcity-selfie.jpg`）同戈壁步道側身背影（`xj7-03-ghostcity-backview-comp.jpg`）。不可攜帶寵物。\n- **16:15 下午茶｜魔鬼城景區出口熱飲補給（具體舖名待補）**：吹完兩個鐘戈壁大風，離園前買杯熱紅棗薑茶暖手並補滿保溫壺（估算約 ¥15–25／人，具體舖名待補；全程無酒精）。\n- **16:30–19:00 轉場｜烏爾禾 → G3014 奎阿高速 → 奎屯市**：約 **230 公里**，車程約 **2.5–3 小時**，於 20:00 日落前安抵奎屯！揀住奎屯而唔係克拉瑪依，係因為聽日 Day 8 去賽里木湖經 G30 連霍高速只需約 **300 公里／3.5 小時**（由克拉瑪依出發要約 450 公里／5–6 小時，住奎屯直接慳返約 140 公里／1.5 小時！）。\n- **19:15 入住涉外五星酒店｜奎屯金陵國際飯店（Kuitun Jinling International Hotel）**：地址新疆奎屯市阿克蘇西路以北、迎賓大道以西（西北側臨美美公園及美美休閒娛樂廣場），電話 **0992-6899999**。**2025 年新開業**五星標準（南京金陵酒店管理公司經營，269 間房），攜程酒店政策明確寫明「**接待來自任何國家／地區的客人**」（具涉外資質，外籍護照可入住！）。設施有充足中央暖氣、室內泳池、健身房、中西式自助早餐（07:30–10:30）。Trip.com 2026-12-25 查證每晚低至 **HK$276 起**（淡旺季約 HK$276–1,018，冬季平季參考約 **¥260–420／晚**）。\n- **19:50 晚餐｜徐記沙灣大盤雞·新疆菜燒烤**：地址奎屯市喀什東路 9-32 號（國貿北門），營業時間 **11:00–24:00**，人均 **¥58**（4.6 分，27 則點評，2026-12-25 查證；近期食評未見）。奎屯緊鄰沙灣大盤雞發源地，必點中份沙灣大盤雞配手工寬身皮帶麵（`xj7-04-dapanji-real.jpg`，同款菜式實拍示意）＋紅柳烤肉＋原味新疆酸奶（嚴守 15 歲零酒精原則，唔飲帶微量發酵度嘅卡瓦斯！）。後備：**儉寨大盤雞·小公雞·手抓肉新疆特色·燒烤（天北新區店）**（團結北街 38-2 號，11:30–23:30，電話 +86-992-3246789，Trip.com 4.9/5，31 則評論）。\n- **約 22:45 瞓覺**：返奎屯金陵國際飯店沖熱水涼，換淡薄荷格仔法蘭絨睡衣敷保濕面膜，補齊暖包同雪地墨鏡準備聽日 Day 8 賽里木湖冬季藍冰～"
+    },
+    {
+      "heading": "相片清單（selfies/xinjiang-d7/）",
+      "kind": "photos",
+      "markdown": "| 檔名 | 場景 | 類型 | 底相出處與授權 | 備註 |\n|---|---|---|---|---|\n| xj7-01-ghostcity-selfie.jpg | 15:10 世界魔鬼城雅丹前全臉自拍 | 真實相片＋AI 合成蛋蛋 | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (1).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1).jpg | 橄欖鼠尾草綠立領羽絨＋象牙白冷帽＋焦糖格紋頸巾；已核對並修淨雜點，僅保留左臉頰（觀眾右邊）單一細小美人痣 |\n| xj7-02-ghostcity-road-real.jpg | 11:45 駛近烏爾禾魔鬼城戈壁公路實景 | 純實景相（無人物） | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China - panoramio.jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_-_panoramio.jpg | 原圖無改動 |\n| xj7-03-ghostcity-backview-comp.jpg | 15:35 魔鬼城戈壁步道側身背影 | 真實相片＋AI 合成蛋蛋 | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (2).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(2).jpg | 全套橄欖綠羽絨＋深朱古力闊腳褲＋焦糖雪靴，夕陽長影自然融合 |\n| xj7-04-dapanji-real.jpg | 19:50 奎屯沙灣大盤雞配皮帶麵示意 | 純實景食物相（同款菜式示意） | Mid-size Dapanji and wide noodles at Brother Ali's Roast Chicken, Kashi City (20230923140140).jpg（N509FZ，CC BY-SA 4.0）— https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140140).jpg | 原圖無改動，標明為新疆大盤雞同款菜式實拍示意 |"
+    },
+    {
+      "heading": "旅遊資料庫欄位（系統整合摘要）",
+      "kind": "travel_db_summary",
+      "markdown": "| 類別 | 店名／地點 | 區域 | 大約價錢 | 營業時間 | 避雷／備註 |\n|---|---|---|---|---|---|\n| 景點 | 世界魔鬼城（烏爾禾雅丹地貌景區） | 克拉瑪依市烏爾禾區龍脊路 200 號 | 門票 ¥42 ＋ 區間小火車 ¥20 ＝ ¥62／人（永安旅遊約 HK$72+，2026-12-25 查證） | 冬季 09:30–19:00（19:00 停售門票及區間車票，烏爾禾區政府 2026-10-08 公告） | 必買區間小火車並搶每節第 1 排；2 月日均 -16°C～-9°C 風大乾燥；不可攜帶寵物；電話 0990-6964701 |\n| 交通 | 布爾津 → 烏爾禾 → 奎屯（G217／G3014 奎阿高速） | 阿勒泰地區 → 克拉瑪依市烏爾禾區 → 奎屯市 | 四驅包車／油費過路費實價待補 | 建議 09:06 日出後出發、20:00 日落前抵奎屯 | 全程約 450 km（布爾津→烏爾禾約 220 km/2.5–3h；烏爾禾→奎屯約 230 km/2.5–3h）；冬季保留雪地胎並防橫風；跳過冬季停業嘅五彩灘 |\n| 餐廳（早） | 布爾津縣城早餐舖（具體舖名待補） | 布爾津縣城 | 約 ¥15–30／人（估算，2026-12-25） | 約 08:00 起（待補） | 哈薩克熱鹹奶茶＋包爾薩克；近期食評未見；全程無酒精 |\n| 餐廳（午） | 西域味疆來餐飲·大盤雞羊拐抓飯烤全羊新疆菜（烏爾禾店） | 克拉瑪依市烏爾禾區龍騰路 2-7 號 | 人均約 ¥55–75 參考（Trip.com 標示「$」，單品實價待補，2026-12-25） | 11:30–23:30（Trip.com 2026-12-25 查證） | Trip.com 4.3/5（12 則評論）；離魔鬼城約 15 分鐘車程，建議食飽先入園；近期食評未見；全程無酒精 |\n| 餐廳（午・後備） | 阿吾丹的烤羊 | 克拉瑪依市烏爾禾區柳樹街 8-118、119 號 | 人均 ¥71（鹿線圖 2026-12-25 查證） | 待補 | 主打無膻味羊排、手抓飯；近期食評未見 |\n| 餐廳（茶） | 世界魔鬼城景區出口熱飲補給（具體舖名待補） | 烏爾禾區龍脊路 200 號景區出口 | 約 ¥15–25／人（估算，2026-12-25） | 配合景區約 09:30–19:00（待補） | 冬季部分戶外檔休市，建議自備保溫壺裝滿熱水 |\n| 餐廳（晚） | 徐記沙灣大盤雞·新疆菜燒烤 | 奎屯市喀什東路 9-32 號（國貿北門） | 人均 ¥58（2026-12-25 查證，單品實價待補） | 11:00–24:00（2026-12-25 查證） | 4.6 分（27 則點評）；2–3 人叫中份大盤雞加皮帶麵已夠食；近期食評未見；15 歲唔飲微發酵卡瓦斯，改飲原味酸奶 |\n| 餐廳（晚・後備） | 儉寨大盤雞·小公雞·手抓肉新疆特色·燒烤（天北新區店） | 奎屯市團結北街 38-2 號 | 平價「$」（Trip.com 2026-12-25，單品實價待補） | 11:30–23:30（Trip.com 2026-12-25 查證） | Trip.com 4.9/5（31 則評論）；電話 +86-992-3246789；晚市建議先致電問位；近期食評未見 |\n| 住宿 | 奎屯金陵國際飯店（Kuitun Jinling International Hotel） | 奎屯市阿克蘇西路以北、迎賓大道以西（近美美公園） | Trip.com 每晚低至 HK$276 起（淡旺季 HK$276–1,018；冬季平季約 ¥260–420／晚，2026-12-25 查證） | 24 小時前台；自助早餐 07:30–10:30 | **已查實具涉外資質**（攜程政策明確標示「接待來自任何國家／地區的客人」）；2025 年新開業五星標準，269 間房，中央暖氣充足、室內泳池、健身房；電話 0992-6899999 |"
+    },
+    {
+      "heading": "待補清單（共 5 項）",
+      "kind": "tbd",
+      "markdown": "1. 布爾津縣城早餐具體舖名、地址及實價\n2. 布爾津 → 烏爾禾 → 奎屯四驅包車單日實價及過路費明細\n3. 西域味疆來餐飲（烏爾禾店）及徐記沙灣大盤雞（奎屯）單品菜牌實價及近 90 日食評\n4. 世界魔鬼城景區出口熱飲小賣部具體舖名及冬季營業時間\n5. 奎屯金陵國際飯店 2027-02-25 實時鎖房價（2 間房）"
+    },
+    {
+      "heading": "核實來源（2026-12-25）",
+      "kind": "sources",
+      "markdown": "- 烏爾禾區人民政府（世界魔鬼城冬季售票時間 09:30–19:00 公告，2026-10-08）：https://www.weh.gov.cn/weh/tzgg/202610/e11f339badbb40a3893313894f877ad3.shtml\n- Trip.com / 永安旅遊（世界魔鬼城地址龍脊路 200 號、門票 ¥42 ＋ 區間小火車 ¥20、HK$72+）：https://tw.trip.com/travel-guide/attraction/karamay/world-mystery-town-86384 、https://www.wingontravel.com/discovery/scenic-world-mystery-town-86384\n- 攜程酒店（奎屯金陵國際飯店涉外政策「接待來自任何國家／地區的客人」、2025 年開業、269 間房、地址、電話 0992-6899999、自助早餐 07:30–10:30）：https://hotels.ctrip.com/hotels/130377793.html\n- Trip.com（奎屯金陵國際飯店每晚低至 HK$276 起、9.5/10 評分）：https://hk.trip.com/hotels/kuitun-jinling-hotels-resorts/hotels-c1325b136/\n- Trip.com（西域味疆來餐飲烏爾禾店 11:30–23:30、龍騰路 2-7 號、4.3/5）：https://qa.trip.com/restaurant/china/karamay/detail/restaurant-153638502/\n- Trip.com / 攜程（徐記沙灣大盤雞喀什東路 9-32 號 11:00–24:00 人均 ¥58；儉寨大盤雞天北新區店團結北街 38-2 號 11:30–23:30 4.9/5）：https://hk.trip.com/restaurant/kuitun-1169/\n- Time.now（克拉瑪依 2 月 25 日日出日落 UTC+6 07:06/18:00 → 北京時間 09:06/20:00）：https://time.now/karamay/sun/\n- nicola（2026 年冬立領羽絨穿搭參考）：https://nicola.jp/article/article-132221 、https://nicola.jp/article/article-132014"
+    }
+  ],
+  "raw_markdown_body": "# 蛋蛋ちゃん の 新疆手帳 · Day 7（2027-02-25 星期四｜布爾津 → 烏爾禾世界魔鬼城 → 奎屯）\n\n> **模擬自由行日記**（資料於 2026-12-25 上網查證；相片為真實底相＋AI 合成蛋蛋，或純真實景相）。按方案 B 延續新疆北疆＋伊犁 12 日冬季環線，今日住奎屯留力聽日 Day 8 衝賽里木湖冬季藍冰！\n> - **手帳 Page（中泰雙語｜第 2 本，已補入 Day 7）**：https://cursor.com/canvas/store-aac7494b-5c7b-4aec-9171-1b8d3053cd55/4c076d1e-371a-4e17-880e-24525c4793e1\n> - **角色設定**：蛋蛋ちゃん（`dandan_01`，2011-11-02 出生，15 歲，152cm，銀灰微捲 bob `#C2C2C6`，圓亮暖灰棕眼，左臉頰細小暖啡美人痣；未滿 18 歲全程零酒精、唔入酒吧）\n\n## 今日のコーデ（Day 7 全新日雜冬裝，與 Day 1–6 唔重複）\n- **主題**：オリーブカーキ × アイボリー × キャメル冬（橄欖鼠尾草綠 × 奶油白 × 焦糖格紋戈壁防風冬裝）\n- **日間全日一套**：\n  - 橄欖鼠尾草綠立領長版防風羽絨外套（`#6F7D63`）\n  - 奶油白高領針織毛衣（`#F8F4EC`）\n  - 象牙白麻花針織冷帽（`#F4EFE6`）＋暖焦糖駝色格紋羊毛大頸巾（`#C58B55`）\n  - 深朱古力啡燈芯絨闊腳褲（`#4A3528`）\n  - 暖焦糖色防滑雪靴（`#9C6B3F`）＋象牙白保暖手套＋奶油米色細斜孭袋\n- **瞓覺睡衣**：淡薄荷格仔法蘭絨睡衣（`#CFE3D8`）\n- **雜誌參考**：\n  - `nicola`（2026-11-19）《【2026年冬アウター】制服に似合う♡防寒もおしゃれも叶える通学用冬アウター7選》— https://nicola.jp/article/article-132221\n  - `nicola`（2026-11-15）《【今欲しい！】2026年冬トレンドアウター7選！＜スタンドカラー・ダウン＞》— https://nicola.jp/article/article-132014\n\n## 今日行程（08:00 起身 → 約 22:45 瞓覺）\n- **今日日照與氣候參考（克拉瑪依／烏爾禾 2027-02-25）**：北京時間日出約 **09:06**、日落約 **20:00**（`time.now` 當地太陽時 UTC+6 為 07:06／18:00 換算）；2 月平均氣溫 **-16°C～-9°C**（烏爾禾約 -8°C），風大乾燥。\n- **跨日避雷自查（延續 Day 6）**：嚴格避開 2 月冬季停業嘅**五彩灘**（Trip.com 顯示 2027-04-15 先恢復營業）同冬季多數休市嘅**布爾津河堤夜市**，零兜路直接南下。\n- **08:00 起身・08:30 早餐｜布爾津縣城早餐（熱鹹奶茶＋包爾薩克，具體舖名待補）**：出遠門前先飲碗滾燙嘅哈薩克熱鹹奶茶配脆口包爾薩克同熱饢（估算約 ¥15–30／人，具體舖名及實價待補；近期食評未見；全程無酒精）。布爾津入住酒店名延續 Day 6 待補。\n- **09:15–12:00 轉場南下｜布爾津 → 沿 G217／G3014 奎阿高速 → 烏爾禾**：約 **220 公里**，車程約 **2.5–3 小時**。由白茫茫嘅阿勒泰雪原慢慢過渡到赤褐色準噶爾戈壁同遠處油田「磕頭機」，駛近魔鬼城前影低荒漠公路實景（`xj7-02-ghostcity-road-real.jpg`）。\n- **12:15 午餐｜西域味疆來餐飲·大盤雞羊拐抓飯烤全羊新疆菜（烏爾禾店）**：地址新疆克拉瑪依市烏爾禾區龍騰路 2-7 號，營業時間 **11:30–23:30**（Trip.com 4.3/5，12 則評論，2026-12-25 查證）。入景區吹大風前先歎羊拐抓飯＋手拉拌麵＋原味新疆酸奶（人均參考 ¥55–75／Trip.com 標示平價「$」，單品實價待補；近期食評未見；全程無酒精）。後備：阿吾丹的烤羊（柳樹街 8-118、119 號，人均 ¥71）或馬老大·大盤雞拉條子丸子湯（龍脊路玉龍酒店斜對面）。\n- **13:45–16:00 核心景點｜世界魔鬼城（烏爾禾雅丹地貌景區）**：地址克拉瑪依市烏爾禾區龍脊路 200 號，票務電話 0990-6964701。烏爾禾區人民政府 2026-10-08 公告冬季售票時間 **09:30–19:00（北京時間）**；門票 **¥42** ＋ 區間觀光小火車 **¥20** ＝ **¥62／人**（永安旅遊／Trip.com 約 HK$72+，2026-12-25 查證）。坐觀光小火車搶每節第 1 排，沿途停靠「魔鬼之眼」、獅身人面像同《臥虎藏龍》《七劍下天山》取景地！下午斜陽打落赤金色雅丹岩壁超震撼，影低全臉自拍（`xj7-01-ghostcity-selfie.jpg`）同戈壁步道側身背影（`xj7-03-ghostcity-backview-comp.jpg`）。不可攜帶寵物。\n- **16:15 下午茶｜魔鬼城景區出口熱飲補給（具體舖名待補）**：吹完兩個鐘戈壁大風，離園前買杯熱紅棗薑茶暖手並補滿保溫壺（估算約 ¥15–25／人，具體舖名待補；全程無酒精）。\n- **16:30–19:00 轉場｜烏爾禾 → G3014 奎阿高速 → 奎屯市**：約 **230 公里**，車程約 **2.5–3 小時**，於 20:00 日落前安抵奎屯！揀住奎屯而唔係克拉瑪依，係因為聽日 Day 8 去賽里木湖經 G30 連霍高速只需約 **300 公里／3.5 小時**（由克拉瑪依出發要約 450 公里／5–6 小時，住奎屯直接慳返約 140 公里／1.5 小時！）。\n- **19:15 入住涉外五星酒店｜奎屯金陵國際飯店（Kuitun Jinling International Hotel）**：地址新疆奎屯市阿克蘇西路以北、迎賓大道以西（西北側臨美美公園及美美休閒娛樂廣場），電話 **0992-6899999**。**2025 年新開業**五星標準（南京金陵酒店管理公司經營，269 間房），攜程酒店政策明確寫明「**接待來自任何國家／地區的客人**」（具涉外資質，外籍護照可入住！）。設施有充足中央暖氣、室內泳池、健身房、中西式自助早餐（07:30–10:30）。Trip.com 2026-12-25 查證每晚低至 **HK$276 起**（淡旺季約 HK$276–1,018，冬季平季參考約 **¥260–420／晚**）。\n- **19:50 晚餐｜徐記沙灣大盤雞·新疆菜燒烤**：地址奎屯市喀什東路 9-32 號（國貿北門），營業時間 **11:00–24:00**，人均 **¥58**（4.6 分，27 則點評，2026-12-25 查證；近期食評未見）。奎屯緊鄰沙灣大盤雞發源地，必點中份沙灣大盤雞配手工寬身皮帶麵（`xj7-04-dapanji-real.jpg`，同款菜式實拍示意）＋紅柳烤肉＋原味新疆酸奶（嚴守 15 歲零酒精原則，唔飲帶微量發酵度嘅卡瓦斯！）。後備：**儉寨大盤雞·小公雞·手抓肉新疆特色·燒烤（天北新區店）**（團結北街 38-2 號，11:30–23:30，電話 +86-992-3246789，Trip.com 4.9/5，31 則評論）。\n- **約 22:45 瞓覺**：返奎屯金陵國際飯店沖熱水涼，換淡薄荷格仔法蘭絨睡衣敷保濕面膜，補齊暖包同雪地墨鏡準備聽日 Day 8 賽里木湖冬季藍冰～\n\n## 相片清單（selfies/xinjiang-d7/）\n| 檔名 | 場景 | 類型 | 底相出處與授權 | 備註 |\n|---|---|---|---|---|\n| xj7-01-ghostcity-selfie.jpg | 15:10 世界魔鬼城雅丹前全臉自拍 | 真實相片＋AI 合成蛋蛋 | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (1).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1).jpg | 橄欖鼠尾草綠立領羽絨＋象牙白冷帽＋焦糖格紋頸巾；已核對並修淨雜點，僅保留左臉頰（觀眾右邊）單一細小美人痣 |\n| xj7-02-ghostcity-road-real.jpg | 11:45 駛近烏爾禾魔鬼城戈壁公路實景 | 純實景相（無人物） | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China - panoramio.jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_-_panoramio.jpg | 原圖無改動 |\n| xj7-03-ghostcity-backview-comp.jpg | 15:35 魔鬼城戈壁步道側身背影 | 真實相片＋AI 合成蛋蛋 | 中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (2).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(2).jpg | 全套橄欖綠羽絨＋深朱古力闊腳褲＋焦糖雪靴，夕陽長影自然融合 |\n| xj7-04-dapanji-real.jpg | 19:50 奎屯沙灣大盤雞配皮帶麵示意 | 純實景食物相（同款菜式示意） | Mid-size Dapanji and wide noodles at Brother Ali's Roast Chicken, Kashi City (20230923140140).jpg（N509FZ，CC BY-SA 4.0）— https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140140).jpg | 原圖無改動，標明為新疆大盤雞同款菜式實拍示意 |\n\n## 旅遊資料庫欄位（系統整合摘要）\n| 類別 | 店名／地點 | 區域 | 大約價錢 | 營業時間 | 避雷／備註 |\n|---|---|---|---|---|---|\n| 景點 | 世界魔鬼城（烏爾禾雅丹地貌景區） | 克拉瑪依市烏爾禾區龍脊路 200 號 | 門票 ¥42 ＋ 區間小火車 ¥20 ＝ ¥62／人（永安旅遊約 HK$72+，2026-12-25 查證） | 冬季 09:30–19:00（19:00 停售門票及區間車票，烏爾禾區政府 2026-10-08 公告） | 必買區間小火車並搶每節第 1 排；2 月日均 -16°C～-9°C 風大乾燥；不可攜帶寵物；電話 0990-6964701 |\n| 交通 | 布爾津 → 烏爾禾 → 奎屯（G217／G3014 奎阿高速） | 阿勒泰地區 → 克拉瑪依市烏爾禾區 → 奎屯市 | 四驅包車／油費過路費實價待補 | 建議 09:06 日出後出發、20:00 日落前抵奎屯 | 全程約 450 km（布爾津→烏爾禾約 220 km/2.5–3h；烏爾禾→奎屯約 230 km/2.5–3h）；冬季保留雪地胎並防橫風；跳過冬季停業嘅五彩灘 |\n| 餐廳（早） | 布爾津縣城早餐舖（具體舖名待補） | 布爾津縣城 | 約 ¥15–30／人（估算，2026-12-25） | 約 08:00 起（待補） | 哈薩克熱鹹奶茶＋包爾薩克；近期食評未見；全程無酒精 |\n| 餐廳（午） | 西域味疆來餐飲·大盤雞羊拐抓飯烤全羊新疆菜（烏爾禾店） | 克拉瑪依市烏爾禾區龍騰路 2-7 號 | 人均約 ¥55–75 參考（Trip.com 標示「$」，單品實價待補，2026-12-25） | 11:30–23:30（Trip.com 2026-12-25 查證） | Trip.com 4.3/5（12 則評論）；離魔鬼城約 15 分鐘車程，建議食飽先入園；近期食評未見；全程無酒精 |\n| 餐廳（午・後備） | 阿吾丹的烤羊 | 克拉瑪依市烏爾禾區柳樹街 8-118、119 號 | 人均 ¥71（鹿線圖 2026-12-25 查證） | 待補 | 主打無膻味羊排、手抓飯；近期食評未見 |\n| 餐廳（茶） | 世界魔鬼城景區出口熱飲補給（具體舖名待補） | 烏爾禾區龍脊路 200 號景區出口 | 約 ¥15–25／人（估算，2026-12-25） | 配合景區約 09:30–19:00（待補） | 冬季部分戶外檔休市，建議自備保溫壺裝滿熱水 |\n| 餐廳（晚） | 徐記沙灣大盤雞·新疆菜燒烤 | 奎屯市喀什東路 9-32 號（國貿北門） | 人均 ¥58（2026-12-25 查證，單品實價待補） | 11:00–24:00（2026-12-25 查證） | 4.6 分（27 則點評）；2–3 人叫中份大盤雞加皮帶麵已夠食；近期食評未見；15 歲唔飲微發酵卡瓦斯，改飲原味酸奶 |\n| 餐廳（晚・後備） | 儉寨大盤雞·小公雞·手抓肉新疆特色·燒烤（天北新區店） | 奎屯市團結北街 38-2 號 | 平價「$」（Trip.com 2026-12-25，單品實價待補） | 11:30–23:30（Trip.com 2026-12-25 查證） | Trip.com 4.9/5（31 則評論）；電話 +86-992-3246789；晚市建議先致電問位；近期食評未見 |\n| 住宿 | 奎屯金陵國際飯店（Kuitun Jinling International Hotel） | 奎屯市阿克蘇西路以北、迎賓大道以西（近美美公園） | Trip.com 每晚低至 HK$276 起（淡旺季 HK$276–1,018；冬季平季約 ¥260–420／晚，2026-12-25 查證） | 24 小時前台；自助早餐 07:30–10:30 | **已查實具涉外資質**（攜程政策明確標示「接待來自任何國家／地區的客人」）；2025 年新開業五星標準，269 間房，中央暖氣充足、室內泳池、健身房；電話 0992-6899999 |\n\n## 待補清單（共 5 項）\n1. 布爾津縣城早餐具體舖名、地址及實價\n2. 布爾津 → 烏爾禾 → 奎屯四驅包車單日實價及過路費明細\n3. 西域味疆來餐飲（烏爾禾店）及徐記沙灣大盤雞（奎屯）單品菜牌實價及近 90 日食評\n4. 世界魔鬼城景區出口熱飲小賣部具體舖名及冬季營業時間\n5. 奎屯金陵國際飯店 2027-02-25 實時鎖房價（2 間房）\n\n## 核實來源（2026-12-25）\n- 烏爾禾區人民政府（世界魔鬼城冬季售票時間 09:30–19:00 公告，2026-10-08）：https://www.weh.gov.cn/weh/tzgg/202610/e11f339badbb40a3893313894f877ad3.shtml\n- Trip.com / 永安旅遊（世界魔鬼城地址龍脊路 200 號、門票 ¥42 ＋ 區間小火車 ¥20、HK$72+）：https://tw.trip.com/travel-guide/attraction/karamay/world-mystery-town-86384 、https://www.wingontravel.com/discovery/scenic-world-mystery-town-86384\n- 攜程酒店（奎屯金陵國際飯店涉外政策「接待來自任何國家／地區的客人」、2025 年開業、269 間房、地址、電話 0992-6899999、自助早餐 07:30–10:30）：https://hotels.ctrip.com/hotels/130377793.html\n- Trip.com（奎屯金陵國際飯店每晚低至 HK$276 起、9.5/10 評分）：https://hk.trip.com/hotels/kuitun-jinling-hotels-resorts/hotels-c1325b136/\n- Trip.com（西域味疆來餐飲烏爾禾店 11:30–23:30、龍騰路 2-7 號、4.3/5）：https://qa.trip.com/restaurant/china/karamay/detail/restaurant-153638502/\n- Trip.com / 攜程（徐記沙灣大盤雞喀什東路 9-32 號 11:00–24:00 人均 ¥58；儉寨大盤雞天北新區店團結北街 38-2 號 11:30–23:30 4.9/5）：https://hk.trip.com/restaurant/kuitun-1169/\n- Time.now（克拉瑪依 2 月 25 日日出日落 UTC+6 07:06/18:00 → 北京時間 09:06/20:00）：https://time.now/karamay/sun/\n- nicola（2026 年冬立領羽絨穿搭參考）：https://nicola.jp/article/article-132221 、https://nicola.jp/article/article-132014\n"
+}

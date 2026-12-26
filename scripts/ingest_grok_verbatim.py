@@ -37,6 +37,8 @@ SHORT_LABEL_MAP = {
     4: "禾木滑雪",
     5: "喀納斯冰湖",
     6: "布爾津收官",
+    7: "魔鬼城·奎屯",
+    8: "賽里木藍冰",
 }
 
 STAMP_PLACE_MAP = {
@@ -46,6 +48,8 @@ STAMP_PLACE_MAP = {
     4: "禾木雪",
     5: "喀納斯",
     6: "布爾津",
+    7: "奎屯",
+    8: "賽里木湖",
 }
 
 REVISION_BY_DAY = {
@@ -55,6 +59,8 @@ REVISION_BY_DAY = {
     4: "v1.1",
     5: "v1.1",
     6: "v2.1",
+    7: "v2.1",
+    8: "v2.1",
 }
 
 # Verified local visual companions for Day 5 (when Grok Bot's own xj5-*.jpg binaries
@@ -248,6 +254,43 @@ def extract_photos(day_num: int, sections: list[dict]) -> tuple[list[dict], str,
                 "note": r.get("備註") or r.get("裁切／備註") or r.get("裁切檢查") or r.get("裁切") or "",
             }
 
+    # Fallback metadata extraction from prose & `底相出處` bullets (for days without a ## 相片清單 table, e.g. Day 8)
+    prose_credits: dict[str, dict[str, str]] = {}
+    all_md = "\n".join(s.get("markdown", "") for s in sections)
+    for sec in sections:
+        if sec["kind"] == "sources":
+            for line in sec["markdown"].splitlines():
+                if "底相出處" in line or "xj" in line.lower():
+                    for seg in re.split(r"[；;](?=[①②③④⑤⑥]|\s*`?xj)", line):
+                        for fn_m in re.finditer(r"`?(xj\d+-\d+[^`）)\s,，。]*?(?:\.jpg|\.jpeg|\.png|\.webp)?)`?", seg, re.I):
+                            token = fn_m.group(1)
+                            # Match either full filename or prefix like xj8-01
+                            for fn in local_grok_files:
+                                if fn == token or fn.startswith(token):
+                                    clean_seg = re.sub(r"^[①②③④⑤⑥\-\s*]+", "", seg).strip()
+                                    prose_credits.setdefault(fn, {})["credit"] = clean_seg
+                                    url_m = re.search(r"(https?://[^\s）),，]+)", clean_seg)
+                                    if url_m:
+                                        prose_credits[fn]["source_url"] = url_m.group(1)
+
+    for fn in local_grok_files:
+        if fn in table_meta:
+            continue
+        cap = ""
+        for line in all_md.splitlines():
+            if fn in line and "底相出處" not in line:
+                # Extract concise sentence or clause around the filename
+                plain = re.sub(r"[*`]", "", line).strip("-• ").strip()
+                cap = plain[:90] + ("…" if len(plain) > 90 else "")
+                break
+        is_real = "-real." in fn or "實景" in cap
+        table_meta[fn] = {
+            "scene": cap or fn,
+            "kind": "實景相" if is_real else "真實相片＋AI 合成蛋蛋",
+            "credit": prose_credits.get(fn, {}).get("credit", ""),
+            "note": "依 Grok 原文及核實來源自動配對",
+        }
+
     photos: list[dict] = []
     used_fnames: set[str] = set()
 
@@ -258,9 +301,9 @@ def extract_photos(day_num: int, sections: list[dict]) -> tuple[list[dict], str,
     for fname in ordered_candidates:
         meta = table_meta.get(fname, {})
         kind = meta.get("kind") or "Grok Bot 原圖"
-        is_comp = "合成" in kind or "selfie" in fname or "pov" in fname
+        is_comp = "合成" in kind or "selfie" in fname or "pov" in fname or "comp" in fname
         credit_text = meta.get("credit") or "Grok Bot 蛋蛋上傳實景／合成原圖"
-        url_match = re.search(r"(https?://[^\s）)]+)", credit_text)
+        url_match = re.search(r"(https?://[^\s）),，]+)", credit_text)
         photos.append({
             "filename": fname,
             "src": f"./assets/grok-days/day{day_num:02d}/{fname}",
@@ -324,7 +367,7 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
     wake_line = next((b for b in bullets if "起身" in b or "瞓覺" in b), "")
     weather_line = next((b for b in bullets if b.startswith(("氣溫：", "天氣參考："))), "")
 
-    # Day 5 & 6 put wake/sleep inside the `## 今日行程（08:15 起身 → 約 22:30 瞓覺）` heading
+    # Day 5+ put wake/sleep inside the `## 今日行程（08:15 起身 → 約 22:30 瞓覺）` heading
     if not wake_line:
         for sec in sections:
             if sec["kind"] == "timeline":
@@ -336,8 +379,8 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
     # Extract route from H1 or region_line
     route_summary = region_line.replace("地區：", "").replace("地點：", "").strip()
     if not route_summary:
-        # e.g. 蛋蛋ちゃん 新疆自由行 Day 6｜2027-02-24（三）喀納斯 → 布爾津（新疆 6 日最終回）
-        m = re.search(r"（[一二三四五六日]）\s*(.+)$", h1)
+        # e.g. Day 6: `（三）喀納斯 → 布爾津...` or Day 7+: `星期四｜布爾津 → 烏爾禾世界魔鬼城 → 奎屯）`
+        m = re.search(r"(?:（[一二三四五六日]）|星期[一二三四五六日][｜|])\s*(.+?)[）)]?$", h1)
         route_summary = m.group(1).strip() if m else SHORT_LABEL_MAP.get(day_num, f"Day {day_num}")
 
     # Extract verified date from prose or frontmatter
@@ -368,7 +411,7 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
 
     return {
         "book_badge": f"Day {day_num} · {d_obj.month}/{d_obj.day}",
-        "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 Grok 原汁原味收錄）",
+        "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Grok 原汁原味連續收錄）",
         "headline": h1 or f"蛋蛋ちゃん の 手帳・新疆篇 Day {day_num}",
         "route_summary": route_summary,
         "wake_sleep": wake_line or f"{date_iso}（{weekday}）· 當地北京時間 UTC+8",
@@ -498,7 +541,7 @@ def ingest_all() -> dict:
     days_index = {
         "schema_version": "4.2.0",
         "workflow_mode": "grok_bot_verbatim_archive",
-        "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 原汁原味收錄）",
+        "book_title": f"蛋蛋ちゃん の 手帳・新疆篇（Day 1–{default_day} 原汁原味收錄）",
         "character_id": "dandan_01",
         "default_day": default_day,
         "updated_date": now_date,

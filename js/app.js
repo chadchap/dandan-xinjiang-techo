@@ -1563,7 +1563,7 @@
             <div><strong>相片本地化路徑：</strong><code>assets/grok-days/day${String(state.currentDayNum).padStart(2, '0')}/</code></div>
           </div>
           <div class="awaiting-actions">
-            <button type="button" class="btn btn--primary btn--sm" data-quick-day="6">前往最新 Day 6（Grok r2 原稿）</button>
+            <button type="button" class="btn btn--primary btn--sm" data-quick-day="${state.daysIndex?.default_day || 8}">前往最新 Day ${state.daysIndex?.default_day || 8}（Grok 原稿）</button>
             <button type="button" class="btn btn--sm" data-quick-day="1">由 Day 1 開始睇</button>
           </div>
         </div>
@@ -1903,7 +1903,7 @@
     const lines = [
       `# DanDan 新疆實戰行程＆避雷清單（${metaLabel}）`,
       `- 匯出時間：${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
-      `- 筆數：共 ${filteredItems.length} 筆（來源：Grok Bot 蛋蛋 Day 1–6 原汁原味歸檔）`,
+      `- 筆數：共 ${filteredItems.length} 筆（來源：Grok Bot 蛋蛋 Day 1–${state.daysIndex?.default_day || 8} 原汁原味歸檔）`,
       ''
     ];
     const byCity = {};
@@ -2015,7 +2015,7 @@
       if (foundCat) activeFilterBits.push(foundCat.label.replace(/\s*\(\d+\)$/, ''));
     }
     if (q) activeFilterBits.push(`關鍵字「${state.dbQuery}」`);
-    const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' ＋ ') : '全部 Day 1–6';
+    const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' ＋ ') : `全部 Day 1–${state.daysIndex?.default_day || 8}`;
 
     const cards = filteredEntries.map(({ group, rec }) => {
       const title = rec.name || rec.title || rec.route || rec.id;
