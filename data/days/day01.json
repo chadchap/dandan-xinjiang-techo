@@ -5,6 +5,7 @@
   "content_version": "r1",
   "is_pilot": false,
   "author_source": "grok_bot_dandan",
+  "source_mode": "drive_verbatim_md",
   "render_mode": "grok_verbatim_markdown",
   "verbatim_locked": true,
   "sha256": "272ee3dc028fbfc3c77f2c01e19a152aa4c92f7bbfb948e044f55b91f741e1ff",
@@ -14,7 +15,7 @@
   "revision_id": "v1.1",
   "meta": {
     "book_badge": "Day 1 · 2/19",
-    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 Grok 原汁原味收錄）",
+    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
     "headline": "蛋蛋ちゃん の 手帳・新疆篇 Day 1｜2027-02-19（五）烏魯木齊 抵達日",
     "route_summary": "烏魯木齊（住二道橋／大巴扎一帶，酒店名待補）",
     "wake_sleep": "起身 10:30（凌晨 04:30 先入住）→ 瞓覺 21:30",
@@ -39,9 +40,71 @@
     ]
   },
   "outfit_swatches": [],
-  "photos": [],
-  "photo_sync_status": "awaiting_photo_upload",
-  "expected_photo_files": [],
+  "photos": [
+    {
+      "filename": "xj1-01-snow-selfie.jpg",
+      "src": "./assets/grok-days/day01/xj1-01-snow-selfie.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "11:00 烏魯木齊第一次踩雪自拍（薄荷綠冷帽×米白長羽絨）",
+      "credit": "底相：「寒冷的.Cold.雪.Snow 中國新疆烏魯木齊市」— 罗布泊，CC BY 3.0（Wikimedia Commons）",
+      "source_url": "",
+      "note": "真實底相＋AI 合成蛋蛋，統一濾鏡只調色唔改內容"
+    },
+    {
+      "filename": "xj1-02-polo-pov.jpg",
+      "src": "./assets/grok-days/day01/xj1-02-polo-pov.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "14:10 午餐：羊腿抓飯 POV（開帝銳抓飯同款菜式示意）",
+      "credit": "底相：「Pilaf with lamb leg at Gülhan Restaurant, Beijing」— N509FZ，CC BY-SA 4.0（Wikimedia Commons，2021）",
+      "source_url": "",
+      "note": "同款菜式（北京 Gülhan 餐廳實景，唔係開帝銳）"
+    },
+    {
+      "filename": "xj1-03-bazaar-back.jpg",
+      "src": "./assets/grok-days/day01/xj1-03-bazaar-back.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:40 新疆國際大巴扎磚塔下背影",
+      "credit": "底相：「20231218 Xinjiang International Grand Bazaar 01」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+      "source_url": "",
+      "note": "合成時畫面微幅放大裁窄"
+    },
+    {
+      "filename": "xj1-04-bazaar-selfie.jpg",
+      "src": "./assets/grok-days/day01/xj1-04-bazaar-selfie.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:53 新疆國際大巴扎磚塔前自拍（鼻哥凍紅晒）",
+      "credit": "底相：「20231218 Xinjiang International Grand Bazaar 02」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+      "source_url": "",
+      "note": "藍天下實景底相＋AI 合成蛋蛋"
+    },
+    {
+      "filename": "xj1-05-samsa-pov.jpg",
+      "src": "./assets/grok-days/day01/xj1-05-samsa-pov.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "17:30 晚餐輕食：熱辣辣烤包子 POV（同款菜式示意）",
+      "credit": "底相：「Mutton samsa」— Fumikas Sagisavas，CC0（Wikimedia Commons，2024）",
+      "source_url": "",
+      "note": "同款菜式示意（拍攝地點唔明，唔係烏魯木齊嗰間舖）"
+    }
+  ],
+  "photo_sync_status": "localized_grok_photos",
+  "expected_photo_files": [
+    "xj1-03-bazaar-back.jpg",
+    "xj1-04-bazaar-selfie.jpg",
+    "xj1-02-polo-pov.jpg",
+    "xj1-05-samsa-pov.jpg",
+    "xj1-01-snow-selfie.jpg"
+  ],
   "sections": [
     {
       "heading": "今日のコーデ「チョコミント冬」（成日一套，瞓覺先換）",

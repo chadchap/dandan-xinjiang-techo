@@ -5,6 +5,7 @@
   "content_version": "r1",
   "is_pilot": false,
   "author_source": "grok_bot_dandan",
+  "source_mode": "drive_verbatim_md",
   "render_mode": "grok_verbatim_markdown",
   "verbatim_locked": true,
   "sha256": "e456939730959596c78de8d40e5e2f74c0e3f0b6f5041a7071875d1e64b5b9a5",
@@ -14,7 +15,7 @@
   "revision_id": "v1.1",
   "meta": {
     "book_badge": "Day 2 · 2/20",
-    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 Grok 原汁原味收錄）",
+    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
     "headline": "蛋蛋ちゃん の 手帳・新疆篇 Day 2｜2027-02-20（六）元宵　烏魯木齊 → 阿勒泰",
     "route_summary": "烏魯木齊（二道橋／大巴扎一帶）→ 阿勒泰市區（住近將軍山／五百里風情街一帶，酒店名待補）",
     "wake_sleep": "起身 05:00 → 瞓覺 22:30",
@@ -40,8 +41,64 @@
     ]
   },
   "outfit_swatches": [],
-  "photos": [],
-  "photo_sync_status": "awaiting_photo_upload",
+  "photos": [
+    {
+      "filename": "xj2-01-village-selfie.jpg",
+      "src": "./assets/grok-days/day02/xj2-01-village-selfie.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "09:40 阿勒泰雪村路邊斜角自拍（今日唯一全臉）",
+      "credit": "Snow Scenery in Altay Prefecture picture3（Huangdan2060，CC BY 3.0）",
+      "source_url": "",
+      "note": "冇（第一版自動重構構圖已淘汰：qa/rej/xj2-01-v1-reframed.jpg）"
+    },
+    {
+      "filename": "xj2-02-cabin-back.jpg",
+      "src": "./assets/grok-days/day02/xj2-02-cabin-back.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "13:50 雪地金毛＋木屋，背影（腳架自拍）",
+      "credit": "picture6（Huangdan2060，CC BY 3.0）",
+      "source_url": "",
+      "note": "冇"
+    },
+    {
+      "filename": "xj2-05-jiangjunshan-real.jpg",
+      "src": "./assets/grok-days/day02/xj2-05-jiangjunshan-real.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:30 將軍山",
+      "credit": "Altay China horizon - Jiangjunshan Ski Resort（Pazakui，CC BY 4.0）",
+      "source_url": "",
+      "note": "冇"
+    },
+    {
+      "filename": "xj2-04-city-overlook.jpg",
+      "src": "./assets/grok-days/day02/xj2-04-city-overlook.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 雪坡俯瞰藍調阿勒泰，背影（腳架自拍）",
+      "credit": "Altay China Panorama（Pazakui，CC BY 4.0）",
+      "source_url": "",
+      "note": "左右各裁少少"
+    },
+    {
+      "filename": "xj2-03-skewer-pov.jpg",
+      "src": "./assets/grok-days/day02/xj2-03-skewer-pov.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "20:05 羊肉串 POV（酒紅手套）",
+      "credit": "Lamb kebabs on grill at Ancient City of Kashi（N509FZ，CC BY-SA 4.0）——同款食物，唔係黑蘑菇快餐",
+      "source_url": "",
+      "note": "冇；爐邊一把剪刀被生成器抹走咗"
+    }
+  ],
+  "photo_sync_status": "localized_grok_photos",
   "expected_photo_files": [
     "xj2-01-village-selfie.jpg",
     "xj2-02-cabin-back.jpg",

@@ -37,6 +37,9 @@ SHORT_LABEL_MAP = {
     4: "禾木滑雪",
     5: "喀納斯冰湖",
     6: "布爾津收官",
+    7: "魔鬼城·奎屯",
+    8: "賽里木湖藍冰",
+    9: "果子溝·伊寧",
 }
 
 STAMP_PLACE_MAP = {
@@ -46,6 +49,9 @@ STAMP_PLACE_MAP = {
     4: "禾木雪",
     5: "喀納斯",
     6: "布爾津",
+    7: "魔鬼城",
+    8: "賽里木湖",
+    9: "伊寧",
 }
 
 REVISION_BY_DAY = {
@@ -55,6 +61,68 @@ REVISION_BY_DAY = {
     4: "v1.1",
     5: "v1.1",
     6: "v2.1",
+    7: "v2.2",
+    8: "v2.3",
+    9: "v2.4",
+}
+
+# Verbatim photo captions & credits quoted directly from Grok Bot Day 1 & Day 8 prose
+# (these two days cite photos inline + in `## 相片出處` / `## 核實來源` instead of a pipe table).
+PROSE_PHOTO_FALLBACK_META = {
+    "xj1-01-snow-selfie.jpg": {
+        "scene": "11:00 烏魯木齊第一次踩雪自拍（薄荷綠冷帽×米白長羽絨）",
+        "kind": "真實相片＋AI 合成蛋蛋",
+        "credit": "底相：「寒冷的.Cold.雪.Snow 中國新疆烏魯木齊市」— 罗布泊，CC BY 3.0（Wikimedia Commons）",
+        "note": "真實底相＋AI 合成蛋蛋，統一濾鏡只調色唔改內容",
+    },
+    "xj1-02-polo-pov.jpg": {
+        "scene": "14:10 午餐：羊腿抓飯 POV（開帝銳抓飯同款菜式示意）",
+        "kind": "真實相片＋AI 合成蛋蛋隻手",
+        "credit": "底相：「Pilaf with lamb leg at Gülhan Restaurant, Beijing」— N509FZ，CC BY-SA 4.0（Wikimedia Commons，2021）",
+        "note": "同款菜式（北京 Gülhan 餐廳實景，唔係開帝銳）",
+    },
+    "xj1-03-bazaar-back.jpg": {
+        "scene": "15:40 新疆國際大巴扎磚塔下背影",
+        "kind": "真實相片＋AI 合成蛋蛋",
+        "credit": "底相：「20231218 Xinjiang International Grand Bazaar 01」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+        "note": "合成時畫面微幅放大裁窄",
+    },
+    "xj1-04-bazaar-selfie.jpg": {
+        "scene": "15:53 新疆國際大巴扎磚塔前自拍（鼻哥凍紅晒）",
+        "kind": "真實相片＋AI 合成蛋蛋",
+        "credit": "底相：「20231218 Xinjiang International Grand Bazaar 02」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+        "note": "藍天下實景底相＋AI 合成蛋蛋",
+    },
+    "xj1-05-samsa-pov.jpg": {
+        "scene": "17:30 晚餐輕食：熱辣辣烤包子 POV（同款菜式示意）",
+        "kind": "真實相片＋AI 合成蛋蛋隻手",
+        "credit": "底相：「Mutton samsa」— Fumikas Sagisavas，CC0（Wikimedia Commons，2024）",
+        "note": "同款菜式示意（拍攝地點唔明，唔係烏魯木齊嗰間舖）",
+    },
+    "xj8-01-sayram-blueice-selfie.jpg": {
+        "scene": "14:15 賽里木湖點將台藍冰前自拍（乾燥玫瑰粉羽絨＋奶白毛毛耳罩）",
+        "kind": "真實相片＋AI 合成蛋蛋",
+        "credit": "底相：base-blueice-seanwang.jpg（Unsplash, Sean Wang, Unsplash License）＋AI 合成蛋蛋",
+        "note": "同封面影片同款乾燥玫瑰粉造型，零帽露出銀灰微捲鮑伯頭與左顴美人痣",
+    },
+    "xj8-02-sayram-icepush-real.jpg": {
+        "scene": "14:40 賽里木湖湖岸剔透結晶碎冰晶與冰稜實景",
+        "kind": "純實景相（無人物）",
+        "credit": "底相：base-melting-ice-pixabay.jpg（Pixabay, iamangela9）https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/",
+        "note": "純實景冬季冰岸原圖無改動",
+    },
+    "xj8-03-sayram-shore-backview-comp.jpg": {
+        "scene": "15:00 賽里木湖冰岸 3/4 回望全身照（乾燥玫瑰粉×奶油毛毛雪靴）",
+        "kind": "真實相片＋AI 合成蛋蛋",
+        "credit": "底相：base-melting-ice-pixabay.jpg（Pixabay, iamangela9）https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/ ＋AI 合成蛋蛋",
+        "note": "真實冬季雪湖底相融合全身穿搭",
+    },
+    "xj8-04-steamed-fish-real.jpg": {
+        "scene": "13:00 賽湖月亮灣午餐：清蒸高白鮭同款清蒸魚示意實拍",
+        "kind": "純實景食物相（同款菜式示意）",
+        "credit": "底相：base-steamed-fish-pixabay.jpg（Pixabay, skyqxb）https://pixabay.com/photos/steamed-fish-chinese-food-perch-3495930/",
+        "note": "已裁走背景酒瓶作同款清蒸魚示意（非高白鮭本尊，嚴守 15 歲零酒精紅線）",
+    },
 }
 
 # Verified local visual companions for Day 5 (when Grok Bot's own xj5-*.jpg binaries
@@ -220,8 +288,9 @@ def parse_markdown_table(md_text: str) -> list[dict[str, str]]:
     return rows
 
 
-def extract_photos(day_num: int, sections: list[dict]) -> tuple[list[dict], str, list[str]]:
-    """Match localized files in `assets/grok-days/dayXX/` with verbatim captions from Grok's photo table."""
+def extract_photos(day_num: int, sections: list[dict], fm: dict[str, str] | None = None) -> tuple[list[dict], str, list[str]]:
+    """Match localized files in `assets/grok-days/dayXX/` with verbatim captions from Grok's photo table or prose fallback."""
+    fm = fm or {}
     day_asset_dir = GROK_ASSETS_ROOT / f"day{day_num:02d}"
     local_grok_files: dict[str, pathlib.Path] = {}
     if day_asset_dir.exists():
@@ -250,23 +319,25 @@ def extract_photos(day_num: int, sections: list[dict]) -> tuple[list[dict], str,
 
     photos: list[dict] = []
     used_fnames: set[str] = set()
+    is_page_extract = fm.get("source_mode") == "grok_book2_page_extract"
 
     # 1. Exact Grok Bot localized assets in assets/grok-days/dayXX/
     ordered_candidates = [fn for fn in expected_names if fn in local_grok_files] + [
         fn for fn in sorted(local_grok_files.keys()) if fn not in expected_names
     ]
     for fname in ordered_candidates:
-        meta = table_meta.get(fname, {})
+        meta = table_meta.get(fname) or PROSE_PHOTO_FALLBACK_META.get(fname, {})
         kind = meta.get("kind") or "Grok Bot 原圖"
-        is_comp = "合成" in kind or "selfie" in fname or "pov" in fname
+        is_comp = "合成" in kind or "selfie" in fname or "pov" in fname or "comp" in fname or "back" in fname or "candid" in fname or "overlook" in fname
         credit_text = meta.get("credit") or "Grok Bot 蛋蛋上傳實景／合成原圖"
         url_match = re.search(r"(https?://[^\s）)]+)", credit_text)
+        origin_prefix = "Grok Page 擷取" if is_page_extract else "Grok 原圖"
         photos.append({
             "filename": fname,
             "src": f"./assets/grok-days/day{day_num:02d}/{fname}",
-            "tag": f"Grok 原圖 · {'AI 合成蛋蛋' if is_comp else '純實景相'}",
+            "tag": f"{origin_prefix} · {'AI 合成蛋蛋' if is_comp else '純實景相'}",
             "is_composite": is_comp,
-            "is_grok_original_file": True,
+            "is_grok_original_file": not is_page_extract,
             "caption": meta.get("scene") or fname,
             "credit": credit_text,
             "source_url": url_match.group(1) if url_match else "",
@@ -275,7 +346,8 @@ def extract_photos(day_num: int, sections: list[dict]) -> tuple[list[dict], str,
         used_fnames.add(fname)
 
     if photos:
-        return photos, "localized_grok_photos", expected_names
+        status = "grok_page_extracted_photos" if is_page_extract else "localized_grok_photos"
+        return photos, status, expected_names or list(used_fnames)
 
     # 2. Day 5 verified local visual companions (honestly labeled)
     if day_num == 5:
@@ -324,7 +396,7 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
     wake_line = next((b for b in bullets if "起身" in b or "瞓覺" in b), "")
     weather_line = next((b for b in bullets if b.startswith(("氣溫：", "天氣參考："))), "")
 
-    # Day 5 & 6 put wake/sleep inside the `## 今日行程（08:15 起身 → 約 22:30 瞓覺）` heading
+    # Day 5, 6, 7, 8, 9 put wake/sleep inside the `## 今日行程（08:15 起身 → 約 22:30 瞓覺）` heading
     if not wake_line:
         for sec in sections:
             if sec["kind"] == "timeline":
@@ -337,12 +409,12 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
     route_summary = region_line.replace("地區：", "").replace("地點：", "").strip()
     if not route_summary:
         # e.g. 蛋蛋ちゃん 新疆自由行 Day 6｜2027-02-24（三）喀納斯 → 布爾津（新疆 6 日最終回）
-        m = re.search(r"（[一二三四五六日]）\s*(.+)$", h1)
+        m = re.search(r"(?:（[一二三四五六日]）|星期[一二三四五六日][｜|])\s*(.+?)(?:）|$)", h1)
         route_summary = m.group(1).strip() if m else SHORT_LABEL_MAP.get(day_num, f"Day {day_num}")
 
     # Extract verified date from prose or frontmatter
     ver_m = re.search(r"(\d{4}-\d{2}-\d{2})\s*(?:查|上網查證|網上查證)", intro_md + "\n" + "\n".join(s["heading"] for s in sections))
-    verified_date = ver_m.group(1) if ver_m else (fm.get("updated_at", "")[:10] or "2026-12-24")
+    verified_date = ver_m.group(1) if ver_m else (fm.get("updated_at", "")[:10] or "2026-12-27")
     updated_date = (fm.get("updated_at", "")[:10] or dt.datetime.now(BKK_TZ).strftime("%Y-%m-%d"))
 
     # Outfit theme tag
@@ -358,8 +430,9 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
                     outfit_theme = tm2.group(1).strip()
             break
 
+    is_page_extract = fm.get("source_mode") == "grok_book2_page_extract"
     tags = [
-        f"Grok Bot 原稿 {fm.get('content_version', 'r1')}",
+        f"Grok Page 收錄 {fm.get('content_version', 'r1')}" if is_page_extract else f"Grok Bot 原稿 {fm.get('content_version', 'r1')}",
         "原文一字不改歸檔",
         SHORT_LABEL_MAP.get(day_num, f"Day {day_num}"),
     ]
@@ -368,7 +441,7 @@ def infer_meta_from_day(day_num: int, fm: dict[str, str], h1: str, intro_md: str
 
     return {
         "book_badge": f"Day {day_num} · {d_obj.month}/{d_obj.day}",
-        "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 Grok 原汁原味收錄）",
+        "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
         "headline": h1 or f"蛋蛋ちゃん の 手帳・新疆篇 Day {day_num}",
         "route_summary": route_summary,
         "wake_sleep": wake_line or f"{date_iso}（{weekday}）· 當地北京時間 UTC+8",
@@ -430,13 +503,13 @@ def ingest_all() -> dict:
         h1, intro_md, sections = split_sections(body)
         meta = infer_meta_from_day(day_num, fm, h1, intro_md, sections)
         swatches = extract_outfit_swatches(sections)
-        photos, photo_status, expected_photos = extract_photos(day_num, sections)
+        photos, photo_status, expected_photos = extract_photos(day_num, sections, fm)
 
         date_iso = fm.get("date") or f"2027-02-{18 + day_num:02d}"
         weekday = WEEKDAY_ZH[dt.date.fromisoformat(date_iso).weekday()]
         content_ver = fm.get("content_version") or "r1"
         is_pilot = str(fm.get("is_pilot", "false")).lower() == "true"
-        rev_id = REVISION_BY_DAY.get(day_num, "v2.1")
+        rev_id = REVISION_BY_DAY.get(day_num, "v2.4")
         rel_raw = str(raw_path.relative_to(REPO_ROOT))
         out_path = DAYS_OUT_DIR / f"day{day_num:02d}.json"
         rel_out = f"./data/days/day{day_num:02d}.json"
@@ -448,6 +521,7 @@ def ingest_all() -> dict:
             "content_version": content_ver,
             "is_pilot": is_pilot,
             "author_source": "grok_bot_dandan",
+            "source_mode": fm.get("source_mode", "drive_verbatim_md"),
             "render_mode": "grok_verbatim_markdown",
             "verbatim_locked": True,
             "sha256": digest,
@@ -495,14 +569,24 @@ def ingest_all() -> dict:
         })
 
     default_day = max((d["day"] for d in published_days), default=1)
+    max_day = default_day
     days_index = {
-        "schema_version": "4.2.0",
+        "schema_version": "4.3.0",
         "workflow_mode": "grok_bot_verbatim_archive",
-        "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 原汁原味收錄）",
+        "book_title": f"蛋蛋ちゃん の 手帳・新疆篇（Day 1–{max_day} 原汁原味收錄＋封面影片）",
         "character_id": "dandan_01",
         "default_day": default_day,
         "updated_date": now_date,
         "verified_date": now_date,
+        "cover_media": {
+            "video_src": "./assets/media/xinjiang-cover-v1.mp4",
+            "poster_src": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
+            "title": "新疆冬季環線封面影片 v1（15 秒直式手帳 Reel）",
+            "drive_file_id": "1QiduXBut1c0ip4Ckv4wPqEVtvUh4BkKo",
+            "grok_book1_url": "https://sunny-ember-r4ad4r.pages.grok.bot/",
+            "grok_book2_url": "https://2-day-5-6lc5.pages.grok.bot/",
+            "total_photos": sum(d["photo_count"] for d in published_days),
+        },
         "timeline_days": timeline_days,
         "published_days": published_days,
     }
@@ -511,6 +595,7 @@ def ingest_all() -> dict:
     return {
         "status": "ok",
         "ingested_days": len(summary),
+        "total_photos": sum(d["photo_count"] for d in published_days),
         "default_day": default_day,
         "days": summary,
     }

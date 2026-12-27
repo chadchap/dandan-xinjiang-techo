@@ -120,51 +120,51 @@ def build_snapshot(char_data: dict, manifest: dict, growth_log: dict, travel_db:
     )
 
     grok_label = format_day_ranges(grok_days)
-    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "無（Day 6 試演繹已清場覆蓋）"
-    await_label = format_day_ranges(awaiting_days) if awaiting_days else "Day 7–12（Plan B 待 Grok 原稿）"
+    pilot_label = f"{format_day_ranges(pilot_days)}（試演繹待清場）" if pilot_days else "0 殘留"
+    await_label = format_day_ranges(awaiting_days) if awaiting_days else "Day 10–12（Plan B 待 Grok 原稿）"
+    total_photos = sum(len(v.get("localized_photos") or []) for v in manifest_days.values())
 
     db_stats = travel_db.get("stats", {})
     db_summary = (
-        f"共 {db_stats.get('total_records', 0)} 筆（路線 {db_stats.get('destinations', 0)} / "
-        f"餐廳 {db_stats.get('restaurants', 0)} / 酒店 {db_stats.get('hotels', 0)} / "
-        f"景點 {db_stats.get('attractions', 0)} / 貼士 {db_stats.get('packing_and_tips', 0)}）"
+        f"{db_stats.get('cities', 9)}城/{db_stats.get('total_records', 0)}筆"
+        f"（食{db_stats.get('restaurants', 0)}/住{db_stats.get('hotels', 0)}/景{db_stats.get('attractions', 0)}/雷{db_stats.get('pitfalls', 0)}）"
     )
 
     reviews = growth_log.get("weekly_reviews", [])
     latest_review = reviews[-1] if reviews else {}
     lessons = latest_review.get("lessons_learned", [])[:3]
     lessons_md = "\n".join(
-        f"  {i}. {txt[:36] + ('…' if len(txt) > 36 else '')}"
+        f"  {i}. {txt[:34] + ('…' if len(txt) > 34 else '')}"
         for i, txt in enumerate(lessons, start=1)
     )
     sync_ts = now_bkk.strftime("%Y-%m-%d %H:%M")
 
     content = f"""# DanDan (`dandan_01`) 跨平台共用大腦即時快照
 
-- **同步**：{sync_ts} (BKK) ｜ **架構**：`v4.2 不可篡改日誌×旅遊DB` ｜ **版本**：`{active_rev}`
+- **同步**：{sync_ts} (BKK) ｜ **架構**：`v4.3 不可篡改日誌×旅遊DB×封面影片` ｜ **版本**：`{active_rev}`
 - **永久主站**：https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01
 - **公開快照**：https://chadchap.github.io/dandan-xinjiang-techo/canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md
 - **旅遊 DB**：https://chadchap.github.io/dandan-xinjiang-techo/data/travel-database.json（{db_summary}）
-- **Drive 投遞**：`01_Grok_Daily_Techo_Drops/` ｜ **指令**：`NEXT_DIRECTIVE_FOR_GROK.md`
+- **新投遞箱**：`GrokBot_Only_Hub/蛋蛋ちゃん/手帳日記/2027-02/` ＋ `相片/2027-02/` ＋ `影片/`
 
 ## 01 · 不可變核心 DNA（三平台鎖定）
 
-- **身份**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲禁酒**）· 152→162cm
-- **外觀**：銀灰短微捲鮑伯頭 `#C2C2C6`（實景／特寫／Q 版統一）＋圓亮暖灰棕眼 `#6E5A4E`＋左顴下細小暖啡美人痣＋暖象牙真實膚質 `#F1D2C2`
+- **身份**：DanDan（蛋蛋 / 蛋蛋ちゃん）· `2011-11-02`（現齡 **{age_label}**，15→20 歲定型；**未滿 18 歲禁酒禁卡瓦斯**）· 152→162cm
+- **外觀**：銀灰短微捲鮑伯頭 `#C2C2C6`（實景／特寫／影片／Q 版統一）＋圓亮暖灰棕眼 `#6E5A4E`＋左顴下單一暖啡美人痣＋暖象牙真實膚質 `#F1D2C2`
 - **色票**：`#C2C2C6`/`#1E2A3A`/`#F5F5F7`/`#D8CEC2`/`#F1D2C2`；活潑廣東話陪 Chad & Nicha（及 Chai Chai、Maiao）
 
-## 02 · 收錄進度與 v4.2 紅線
+## 02 · 收錄進度與 v4.3 紅線
 
-- **Grok 原稿**：{grok_label}（Day 6 `r2`＋4 真圖落地） ｜ **待收錄**：{await_label} ｜ **試驗版**：{pilot_label}
-- **v4.2 鐵則**：① 嚴禁改原文（`data/grok-raw/` SHA-256 鎖）；② 前台零顯示基準原圖；③ 旅遊 DB 純真稿零試演繹；④ 22:00 巡檢空跑秒退 `NO_NEW_DROPS`。
-- **已內化成長**：
+- **已收錄**：{grok_label}（{total_photos} 張相片全本地化＋15s 新疆封面影片） ｜ **待收錄**：{await_label} ｜ **試驗版**：{pilot_label}
+- **v4.3 鐵則**：① 嚴禁改原文（`data/grok-raw/` SHA-256 鎖）；② 前台零顯示基準原圖；③ 旅遊 DB 純真稿零試演繹；④ 22:00 巡檢空跑秒退 `NO_NEW_DROPS`。
+- **最新成長**：
 {lessons_md}
 
 ## 03 · 三引擎不可越界分工
 
-- **Grok Bot**：唯一原稿作者，唯讀 `NEXT_DIRECTIVE_FOR_GROK.md`＋本檔並投遞至 `01_Grok_Daily_Techo_Drops/`。
-- **Gemini**：質檢官×15→20 歲總導演，寫入拍板方向至 `NEXT_DIRECTIVE_FOR_GROK.md`。
-- **Antigravity**：不可篡改歸檔、相片本地化 `assets/grok-days/`、抽取 `travel-database.json` 並雙雲端同步。
+- **Grok Bot**：唯一原稿作者，唯讀 `NEXT_DIRECTIVE_FOR_GROK`＋本檔，投遞至 `蛋蛋ちゃん/手帳日記/2027-02/` 與 `相片/2027-02/`。
+- **Gemini**：質檢官×15→20 歲總導演，寫入拍板方向至 `NEXT_DIRECTIVE_FOR_GROK`。
+- **Antigravity**：不可篡改歸檔、相片與封面片落地、抽取 `travel-database.json` 並雙雲端同步。
 """
     return content.strip() + "\n"
 
@@ -198,14 +198,19 @@ def run_cmd(cmd: list[str]) -> str:
 
 
 READ_ONLY_DRIVE_IDS = frozenset({
-    "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",  # 01_Grok_Daily_Techo_Drops/
-    "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0",  # NEXT_DIRECTIVE_FOR_GROK.md
+    "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX",  # Legacy 01_Grok_Daily_Techo_Drops/
+    "1joSYpewANIenXCC6gmJVks2ofwRSZRLY",  # New GrokBot_Only_Hub/蛋蛋ちゃん/手帳日記/2027-02/
+    "1EUACrrQ4vOYDqxZaKSQr5J0sUH2eq4mV",  # New GrokBot_Only_Hub/蛋蛋ちゃん/相片/2027-02/
+    "1kgrK99OinHWiqFTyrN8fs_aenSuU7x44",  # New GrokBot_Only_Hub/蛋蛋ちゃん/影片/
+    "1xkorMcPW7vVt2BIJD1tdwNqSNlJu5BKziEibZhks-8Y",  # New NEXT_DIRECTIVE_FOR_GROK
+    "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0",  # Legacy NEXT_DIRECTIVE_FOR_GROK.md
     "1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk",  # DANDAN_ARCHITECTURE_v4_FINAL.md
     "1YDNTpYve9vwsO8kpPaDJYHoWV9EIcmcLuJcXIxYKSqE",  # DANDAN_NANNY_OBSERVATION_LOG.md
 })
 
 
 def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
+    import time
     logs: list[str] = []
     if DRIVE_IDS["snapshot_gdoc"] in READ_ONLY_DRIVE_IDS:
         raise PermissionError("Refused write to READ_ONLY_DRIVE_IDS target!")
@@ -222,6 +227,7 @@ def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
         "--update", DRIVE_IDS["snapshot_gdoc"],
     ])
     logs.append(f"gdocs update DANDAN_SYNC_SNAPSHOT_LIVE.md: {out.splitlines()[-1] if out else 'OK'}")
+    time.sleep(0.5)
 
     raw_mirrors = [
         ("character-data.json", DRIVE_IDS["character_data"], CHAR_DATA_PATH),
@@ -236,6 +242,7 @@ def push_to_drive(snapshot_path: pathlib.Path) -> list[str]:
             raise PermissionError(f"Refused write to READ_ONLY_DRIVE_IDS target: {label} ({file_id})")
         res = run_cmd(["gdrive", "mutate", "update", file_id, str(local_path)])
         logs.append(f"gdrive update {label}: {res.splitlines()[-1] if res else 'OK'}")
+        time.sleep(0.5)
 
     return logs
 

@@ -1,11 +1,20 @@
 {
-  "schema_version": "4.2.0",
+  "schema_version": "4.3.0",
   "workflow_mode": "grok_bot_verbatim_archive",
-  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 原汁原味收錄）",
+  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
   "character_id": "dandan_01",
-  "default_day": 6,
-  "updated_date": "2026-12-24",
-  "verified_date": "2026-12-24",
+  "default_day": 9,
+  "updated_date": "2026-12-28",
+  "verified_date": "2026-12-28",
+  "cover_media": {
+    "video_src": "./assets/media/xinjiang-cover-v1.mp4",
+    "poster_src": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
+    "title": "新疆冬季環線封面影片 v1（15 秒直式手帳 Reel）",
+    "drive_file_id": "1QiduXBut1c0ip4Ckv4wPqEVtvUh4BkKo",
+    "grok_book1_url": "https://sunny-ember-r4ad4r.pages.grok.bot/",
+    "grok_book2_url": "https://2-day-5-6lc5.pages.grok.bot/",
+    "total_photos": 40
+  },
   "timeline_days": [
     {
       "day": 1,
@@ -20,8 +29,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day01.json",
       "raw_archive_path": "data/grok-raw/day01/Day01_2027-02-19_r1_蛋蛋_烏魯木齊.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 2,
@@ -36,8 +45,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day02.json",
       "raw_archive_path": "data/grok-raw/day02/Day02_2027-02-20_r1_蛋蛋_阿勒泰.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 3,
@@ -52,8 +61,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day03.json",
       "raw_archive_path": "data/grok-raw/day03/Day03_2027-02-21_r1_蛋蛋_禾木.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 4,
@@ -68,8 +77,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day04.json",
       "raw_archive_path": "data/grok-raw/day04/Day04_2027-02-22_r1_蛋蛋_禾木.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 5,
@@ -85,7 +94,7 @@
       "data_file": "./data/days/day05.json",
       "raw_archive_path": "data/grok-raw/day05/Day05_2027-02-23_r1_蛋蛋_喀納斯.md",
       "photo_count": 5,
-      "photo_sync_status": "local_fallback_companions"
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 6,
@@ -102,6 +111,54 @@
       "raw_archive_path": "data/grok-raw/day06/Day06_2027-02-24_r2_蛋蛋_布爾津.md",
       "photo_count": 4,
       "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 7,
+      "badge": "Day 7 · 2/25",
+      "short_label": "魔鬼城·奎屯",
+      "date": "2027-02-25",
+      "weekday": "四",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.2",
+      "data_file": "./data/days/day07.json",
+      "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 8,
+      "badge": "Day 8 · 2/26",
+      "short_label": "賽里木湖藍冰",
+      "date": "2027-02-26",
+      "weekday": "五",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.3",
+      "data_file": "./data/days/day08.json",
+      "raw_archive_path": "data/grok-raw/day08/Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 9,
+      "badge": "Day 9 · 2/27",
+      "short_label": "果子溝·伊寧",
+      "date": "2027-02-27",
+      "weekday": "六",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day09.json",
+      "raw_archive_path": "data/grok-raw/day09/Day09_2027-02-27_r1_蛋蛋_伊寧.md",
+      "photo_count": 3,
+      "photo_sync_status": "grok_page_extracted_photos"
     }
   ],
   "published_days": [
@@ -118,8 +175,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day01.json",
       "raw_archive_path": "data/grok-raw/day01/Day01_2027-02-19_r1_蛋蛋_烏魯木齊.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 2,
@@ -134,8 +191,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day02.json",
       "raw_archive_path": "data/grok-raw/day02/Day02_2027-02-20_r1_蛋蛋_阿勒泰.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 3,
@@ -150,8 +207,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day03.json",
       "raw_archive_path": "data/grok-raw/day03/Day03_2027-02-21_r1_蛋蛋_禾木.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 4,
@@ -166,8 +223,8 @@
       "revision_id": "v1.1",
       "data_file": "./data/days/day04.json",
       "raw_archive_path": "data/grok-raw/day04/Day04_2027-02-22_r1_蛋蛋_禾木.md",
-      "photo_count": 0,
-      "photo_sync_status": "awaiting_photo_upload"
+      "photo_count": 5,
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 5,
@@ -183,7 +240,7 @@
       "data_file": "./data/days/day05.json",
       "raw_archive_path": "data/grok-raw/day05/Day05_2027-02-23_r1_蛋蛋_喀納斯.md",
       "photo_count": 5,
-      "photo_sync_status": "local_fallback_companions"
+      "photo_sync_status": "localized_grok_photos"
     },
     {
       "day": 6,
@@ -200,6 +257,54 @@
       "raw_archive_path": "data/grok-raw/day06/Day06_2027-02-24_r2_蛋蛋_布爾津.md",
       "photo_count": 4,
       "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 7,
+      "badge": "Day 7 · 2/25",
+      "short_label": "魔鬼城·奎屯",
+      "date": "2027-02-25",
+      "weekday": "四",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.2",
+      "data_file": "./data/days/day07.json",
+      "raw_archive_path": "data/grok-raw/day07/Day07_2027-02-25_r1_蛋蛋_奎屯.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 8,
+      "badge": "Day 8 · 2/26",
+      "short_label": "賽里木湖藍冰",
+      "date": "2027-02-26",
+      "weekday": "五",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.3",
+      "data_file": "./data/days/day08.json",
+      "raw_archive_path": "data/grok-raw/day08/Day08_2027-02-26_r1_蛋蛋_賽里木湖.md",
+      "photo_count": 4,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 9,
+      "badge": "Day 9 · 2/27",
+      "short_label": "果子溝·伊寧",
+      "date": "2027-02-27",
+      "weekday": "六",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day09.json",
+      "raw_archive_path": "data/grok-raw/day09/Day09_2027-02-27_r1_蛋蛋_伊寧.md",
+      "photo_count": 3,
+      "photo_sync_status": "grok_page_extracted_photos"
     }
   ]
 }

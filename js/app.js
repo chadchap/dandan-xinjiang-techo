@@ -93,7 +93,7 @@
     routePlan: null,
     growthLog: null,
     dayCache: {},
-    currentDayNum: 5,
+    currentDayNum: 9,
     currentDayEntry: null,
     diary: null,
     lang: 'zh',
@@ -101,7 +101,11 @@
     diffAfterId: null,
     selectedMilestoneAge: 15,
     indoorMode: false,
-    roadmapOpen: false
+    roadmapOpen: false,
+    coverCollapsed: false,
+    coverMuted: true,
+    coverPaused: false,
+    coverRenderedState: null
   };
 
   function esc(str) {
@@ -267,6 +271,195 @@
     });
   }
 
+  function renderCoverHero() {
+    const root = document.getElementById('cover-hero-root');
+    if (!root || !state.daysIndex) return;
+
+    const media = state.daysIndex.cover_media || {
+      video_src: './assets/media/xinjiang-cover-v1.mp4',
+      poster_src: './assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg',
+      title: '新疆冬季環線封面影片 v1（15 秒直式手帳 Reel）',
+      grok_book1_url: 'https://sunny-ember-r4ad4r.pages.grok.bot/',
+      grok_book2_url: 'https://2-day-5-6lc5.pages.grok.bot/',
+      total_photos: 40
+    };
+    const timeline = getTimelineDays();
+    const maxDay = timeline.reduce((mx, d) => Math.max(mx, Number(d.day || 0)), 1);
+    const totalPhotos =
+      typeof media.total_photos === 'number'
+        ? media.total_photos
+        : timeline.reduce((sum, d) => sum + Number(d.photo_count || 0), 0);
+    const dbStats = state.travelDb?.stats || {};
+    const desiredMode = state.coverCollapsed ? 'collapsed' : 'expanded';
+
+    // Avoid recreating <video> when already rendered in the same expand/collapse mode
+    if (state.coverRenderedState === desiredMode && root.children.length > 0) {
+      return;
+    }
+    state.coverRenderedState = desiredMode;
+
+    if (state.coverCollapsed) {
+      root.innerHTML = `
+        <div class="cover-hero-card cover-hero-card--collapsed">
+          <div class="cover-collapsed-bar">
+            <span><strong>🎬 《蛋蛋ちゃん の 手帳・新疆篇》</strong> · 封面影片（15s）· Day 1–${maxDay} · ${totalPhotos} 張實拍合成相</span>
+            <button type="button" class="btn btn--sm btn--primary" id="btn-toggle-cover-hero">展開封面影片 ▼</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('btn-toggle-cover-hero').addEventListener('click', () => {
+        state.coverCollapsed = false;
+        renderCoverHero();
+      });
+      return;
+    }
+
+    root.innerHTML = `
+      <div class="cover-hero-card">
+        <div class="cover-hero-grid">
+          <div class="cover-reel-frame">
+            <video id="cover-hero-video"
+                   class="cover-reel-video"
+                   src="${esc(media.video_src)}"
+                   poster="${esc(media.poster_src)}"
+                   autoplay
+                   ${state.coverMuted ? 'muted' : ''}
+                   loop
+                   playsinline
+                   preload="metadata"></video>
+            <div class="cover-reel-badge">
+              <span class="cover-reel-pill">🎬 新疆封面 Reel</span>
+              <span class="cover-reel-pill">9:16</span>
+            </div>
+            <div class="cover-reel-controls">
+              <button type="button" class="cover-reel-ctrl-btn" id="btn-cover-play">
+                ${state.coverPaused ? '▶ 播放' : '⏸ 暫停'}
+              </button>
+              <button type="button" class="cover-reel-ctrl-btn" id="btn-cover-mute">
+                ${state.coverMuted ? '🔇 開聲' : '🔊 靜音'}
+              </button>
+            </div>
+          </div>
+
+          <div class="cover-editorial-col">
+            <div>
+              <div class="cover-top-row">
+                <div>
+                  <div class="section-eyebrow">DANDAN_01 · XINJIANG WINTER TECHO 2027</div>
+                  <h2 class="cover-title">《蛋蛋ちゃん の 手帳・新疆篇》</h2>
+                </div>
+                <button type="button" class="btn btn--sm" id="btn-toggle-cover-hero">收起封面 ▲</button>
+              </div>
+              <p class="cover-subtitle">
+                2027-02-19 → 03-02 北疆＋伊犁 12 日冬季環線個人手帳網頁（永久主連結 <code>?id=dandan_01</code>）。完整整合 15 秒封面影片、Grok Bot 蛋蛋 Day 1–${maxDay} 原汁原味圖文與 9 城市實戰避雷旅遊庫。
+              </p>
+            </div>
+
+            <div class="cover-kpi-grid">
+              <div class="cover-kpi-chip">
+                <div class="cover-kpi-num">Day 1–${maxDay}</div>
+                <div class="cover-kpi-label">已收錄（12 日環線進度）</div>
+              </div>
+              <div class="cover-kpi-chip">
+                <div class="cover-kpi-num">${totalPhotos} 張</div>
+                <div class="cover-kpi-label">實景＋AI 合成相片全本地化</div>
+              </div>
+              <div class="cover-kpi-chip">
+                <div class="cover-kpi-num">${dbStats.cities || 9} 城市 · ${dbStats.total_records || 0} 筆</div>
+                <div class="cover-kpi-label">實名涉外酒店／餐廳／景點 DB</div>
+              </div>
+              <div class="cover-kpi-chip">
+                <div class="cover-kpi-num cover-kpi-num--warn">${dbStats.pitfalls || 0} 項避雷</div>
+                <div class="cover-kpi-label">含 ${dbStats.high_pitfalls || 0} 項停業／封路硬性高危</div>
+              </div>
+            </div>
+
+            <div class="cover-actions-row">
+              <button type="button" class="btn btn--sm btn--primary" data-cover-jump-day="${maxDay}">📖 睇最新 Day ${maxDay}（伊寧）</button>
+              <button type="button" class="btn btn--sm" data-cover-jump-day="8">❄️ Day 8 賽里木湖藍冰</button>
+              <button type="button" class="btn btn--sm btn--danger" id="btn-cover-open-pitfalls">⚠️ 開啟冬季避雷清單</button>
+            </div>
+
+            <div class="cover-sources-row">
+              <span>原稿出處：</span>
+              <a href="${esc(media.grok_book1_url)}" target="_blank" rel="noopener noreferrer">Grok 原版第 1 本 (Day 1–4) ↗</a>
+              <a href="${esc(media.grok_book2_url)}" target="_blank" rel="noopener noreferrer">Grok 原版第 2 本 (Day 5–9) ↗</a>
+              <a href="./assets/media/xinjiang-cover-v1.mp4" target="_blank" rel="noopener noreferrer">下載封面 MP4 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const videoEl = document.getElementById('cover-hero-video');
+    const playBtn = document.getElementById('btn-cover-play');
+    const muteBtn = document.getElementById('btn-cover-mute');
+
+    if (videoEl) {
+      videoEl.muted = state.coverMuted;
+      if (!state.coverPaused) {
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        videoEl.pause();
+      }
+    }
+
+    if (playBtn && videoEl) {
+      playBtn.addEventListener('click', () => {
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+          state.coverPaused = false;
+          playBtn.textContent = '⏸ 暫停';
+        } else {
+          videoEl.pause();
+          state.coverPaused = true;
+          playBtn.textContent = '▶ 播放';
+        }
+      });
+    }
+
+    if (muteBtn && videoEl) {
+      muteBtn.addEventListener('click', () => {
+        state.coverMuted = !state.coverMuted;
+        videoEl.muted = state.coverMuted;
+        if (!state.coverMuted && videoEl.paused) {
+          videoEl.play().catch(() => {});
+          state.coverPaused = false;
+          if (playBtn) playBtn.textContent = '⏸ 暫停';
+        }
+        muteBtn.textContent = state.coverMuted ? '🔇 開聲' : '🔊 靜音';
+      });
+    }
+
+    document.getElementById('btn-toggle-cover-hero').addEventListener('click', () => {
+      state.coverCollapsed = true;
+      renderCoverHero();
+    });
+
+    root.querySelectorAll('[data-cover-jump-day]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const td = Number(btn.dataset.coverJumpDay);
+        state.viewMode = 'diary';
+        await loadDayData(td);
+        state.engine.updateBrowserUrl({ day: td, includeRev: false });
+        renderAll();
+        document.getElementById('diary-sheet-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.getElementById('btn-cover-open-pitfalls').addEventListener('click', () => {
+      state.viewMode = 'travel-db';
+      state.dbPitfallOnly = true;
+      state.dbPitfallHighOnly = false;
+      state.dbCity = 'all';
+      state.dbCategory = 'all';
+      renderViewModeBar();
+      renderTravelDatabase();
+      document.getElementById('travel-db-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   function renderMultiDayNavigator() {
     const root = document.getElementById('day-nav-root');
     if (!root || !state.daysIndex || !state.routePlan) return;
@@ -314,7 +507,7 @@
         </div>
 
         <div class="roadmap-summary-bar">
-          <span><strong>v4.2 不可篡改原稿歸檔</strong>：Day 1–${grokArchivedCount} 全數收錄 <strong>Grok Bot 蛋蛋</strong>實寫原文（SHA-256 鎖定・絕不代寫）</span>
+          <span><strong>v4.3 不可篡改原稿歸檔</strong>：Day 1–${grokArchivedCount} 全數收錄 <strong>Grok Bot 蛋蛋</strong>實寫原文（SHA-256 鎖定・絕不代寫）</span>
           <span>${pilotCount ? '尚有試演繹待覆蓋' : 'Day 6 試演繹已徹底清場覆蓋 · 0 試演繹殘留'}</span>
         </div>
 
@@ -1402,7 +1595,9 @@
       const photoNote =
         d.photo_sync_status === 'localized_grok_photos'
           ? `Grok Bot 蛋蛋上傳實景／合成原圖（已本地化至 assets/grok-days/day${String(d.day).padStart(2, '0')}/）`
-          : 'Day 5 本地化配套圖（對應 Grok 原稿相片清單；待 Grok 補傳 xj5 原圖後自動替換）';
+          : d.photo_sync_status === 'grok_page_extracted_photos'
+          ? `收錄自 Grok Bot 蛋蛋《新疆篇第 2 本》正式頁面並本地化至 assets/grok-days/day${String(d.day).padStart(2, '0')}/（待 Drive 相片/2027-02/ 補傳原尺寸檔後自動無損升級）`
+          : `Day ${d.day} 本地化配套圖（對應 Grok 原稿相片清單；待補傳原圖後自動替換）`;
       photosHtml = `
         <section class="grok-photo-section">
           <div class="pill-heading pill-heading--pine">📷 今日實景與合成相片（${d.photos.length} 張 · 點擊放大）</div>
@@ -1430,7 +1625,7 @@
     } else if (d.photo_sync_status === 'awaiting_photo_upload') {
       photosHtml = `
         <div class="photo-awaiting-notice">
-          <strong>📷 圖檔同步狀態：</strong>Day ${d.day} 嘅文字原稿與底相出處已 100% 原字歸檔；但 Grok Bot 暫未將 Day ${d.day} 嘅 <code>.jpg</code> 原圖檔上載至 Drive <code>01_Grok_Daily_Techo_Drops/</code>（目前 Day 6 全部 4 張真圖已即時本地化落地）。日後只要補傳圖檔即會自動掛載顯示，絕不憑空重畫。
+          <strong>📷 圖檔同步狀態：</strong>Day ${d.day} 嘅文字原稿與底相出處已 100% 原字歸檔；待 Grok Bot 將 Day ${d.day} 原圖檔上載至 Drive <code>GrokBot_Only_Hub/蛋蛋ちゃん/相片/2027-02/</code> 後會自動掛載顯示，絕不憑空重畫。
         </div>
       `;
     }
@@ -1549,21 +1744,22 @@
 
     if (d.awaiting_grok_drop) {
       const r = d.route_info || {};
+      const latestDay = state.daysIndex?.default_day || 9;
       diaryRoot.innerHTML = `
         <div class="section-eyebrow">DAY ${state.currentDayNum} · AWAITING GROK BOT ORIGINAL DROP</div>
         <div class="awaiting-drop-card">
           <h3>Day ${state.currentDayNum} 原稿收錄位（等待蛋蛋 Grok Bot 補傳）</h3>
           <p style="margin:0;font-size:0.86rem;color:var(--ink-charcoal);">
-            根據 <strong>v4.2 永久閉環協議</strong>，Grok Bot 蛋蛋係唯一旅行手帳作者，Antigravity 嚴禁代寫或捏造內容。呢一頁已經按 Day 1 起連續時間軸預留好位置，一收到原稿即完整收錄！
+            根據 <strong>v4.3 永久閉環協議</strong>，Grok Bot 蛋蛋係唯一旅行手帳作者，Antigravity 嚴禁代寫或捏造內容。呢一頁已經按 Day 1 起連續時間軸預留好位置，一收到原稿即完整收錄！
           </p>
           <div class="awaiting-drop-meta">
             <div><strong>路線紀錄：</strong>${esc(r.route || d.meta.route_summary)}</div>
             <div><strong>當晚落腳：</strong>${esc(r.stay || '依 Grok Bot 蛋蛋原稿為準')}</div>
-            <div><strong>收件目錄：</strong><code>AI_Command_Hub/DanDan_01_Canon_Backup/01_Grok_Daily_Techo_Drops/</code></div>
+            <div><strong>收件目錄：</strong><code>GrokBot_Only_Hub/蛋蛋ちゃん/手帳日記/2027-02/</code></div>
             <div><strong>相片本地化路徑：</strong><code>assets/grok-days/day${String(state.currentDayNum).padStart(2, '0')}/</code></div>
           </div>
           <div class="awaiting-actions">
-            <button type="button" class="btn btn--primary btn--sm" data-quick-day="6">前往最新 Day 6（Grok r2 原稿）</button>
+            <button type="button" class="btn btn--primary btn--sm" data-quick-day="${latestDay}">前往最新 Day ${latestDay} 原稿</button>
             <button type="button" class="btn btn--sm" data-quick-day="1">由 Day 1 開始睇</button>
           </div>
         </div>
@@ -1900,10 +2096,11 @@
   }
 
   function buildChecklistMarkdown(filteredItems, metaLabel) {
+    const maxDay = (state.daysIndex?.default_day) || 9;
     const lines = [
       `# DanDan 新疆實戰行程＆避雷清單（${metaLabel}）`,
       `- 匯出時間：${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
-      `- 筆數：共 ${filteredItems.length} 筆（來源：Grok Bot 蛋蛋 Day 1–6 原汁原味歸檔）`,
+      `- 筆數：共 ${filteredItems.length} 筆（來源：Grok Bot 蛋蛋 Day 1–${maxDay} 原汁原味歸檔）`,
       ''
     ];
     const byCity = {};
@@ -2015,7 +2212,8 @@
       if (foundCat) activeFilterBits.push(foundCat.label.replace(/\s*\(\d+\)$/, ''));
     }
     if (q) activeFilterBits.push(`關鍵字「${state.dbQuery}」`);
-    const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' ＋ ') : '全部 Day 1–6';
+    const maxDay = state.daysIndex?.default_day || 9;
+    const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' ＋ ') : `全部 Day 1–${maxDay}`;
 
     const cards = filteredEntries.map(({ group, rec }) => {
       const title = rec.name || rec.title || rec.route || rec.id;
@@ -2132,7 +2330,7 @@
     root.innerHTML = `
       <div class="washi-tape-row">
         <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
-        <span class="date-sync-pill">v4.2.1 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
+        <span class="date-sync-pill">v4.3 旅遊 Database · 更新 ${esc(db.generated_at_bkk)} (BKK)</span>
         <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
       </div>
 
@@ -2148,7 +2346,7 @@
       </div>
 
       <div class="db-toolbar">
-        <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋城市、餐廳、招牌菜、價錢、避雷（例：狗魚、五彩灘、阿禾公路）…" />
+        <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋城市、酒店、餐廳、價錢、避雷（例：賽里木湖、大盤雞、椒麻雞、果子溝、金陵）…" />
         <a class="btn btn--sm" href="./data/travel-database.json" target="_blank" rel="noopener noreferrer">JSON API</a>
         <button type="button" class="btn btn--sm" id="btn-copy-checklist-md">📋 複製清單 (MD)</button>
         <button type="button" class="btn btn--sm" id="btn-export-checklist-md">⬇️ 匯出清單 (.md)</button>
@@ -2346,6 +2544,7 @@
 
   function renderAll() {
     renderLanguageSwitcher();
+    renderCoverHero();
     renderViewModeBar();
     renderMultiDayNavigator();
     renderHeader();

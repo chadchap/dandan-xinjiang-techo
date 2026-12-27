@@ -1,6 +1,6 @@
 {
-  "schema_version": "4.2.0",
-  "workflow_protocol": "v4.2-grok-verbatim-closed-loop",
+  "schema_version": "4.3.0",
+  "workflow_protocol": "v4.3-grok-verbatim-closed-loop",
   "character_id": "dandan_01",
   "birth_date": "2011-11-02",
   "maturity_lock_age": 20,
@@ -8,16 +8,17 @@
   "auto_diary_cron_disabled": true,
   "active_arc": {
     "id": "xinjiang-winter-12days",
-    "title": "新疆篇（Grok Bot 蛋蛋實寫原稿 Day 1–6 完整歸檔 · 0 試演繹）",
-    "grok_canon_day": 6,
+    "title": "新疆篇（Grok Bot 蛋蛋原稿 Day 1–9 完整收錄 · 40 張相片＋15s 封面影片 · 0 試演繹）",
+    "grok_canon_day": 9,
     "pilot_demo_day": null,
     "pilot_overwrite_pending": false,
     "day6_pilot_purged": true,
     "total_days": 12,
+    "cover_video": "assets/media/xinjiang-cover-v1.mp4",
     "next_arc": {
       "id": "bangkok-influencer-daily",
       "title": "曼谷網紅景點打卡與生活成長日常",
-      "starts_after": "新疆篇 Plan B（Day 7–12）完結返抵曼谷後由 Grok Bot 蛋蛋展開"
+      "starts_after": "新疆篇 Plan B（Day 10–12）完結返抵曼谷後由 Grok Bot 蛋蛋展開"
     }
   },
   "appearance_refinement_log": [
@@ -38,7 +39,28 @@
       "revision_id": "v2.1",
       "is_pilot": false,
       "age_snapshot": "15 歲 1 個月",
-      "focus": "Day 6（Grok Bot 真稿 r2 徹底覆蓋舊試演繹）：柔霧薰衣草紫短羽絨 (#C7B8EA) × 奶油白麻花高領與冷帽 (#FAF3E8) × 淺灰紫格紋頸巾 (#A99AC9)，喀納斯藍調晨光實拍自拍（xj6-01-kanas-bluehour-selfie.jpg）精準還原銀灰鮑伯頭 (#C2C2C6)、暖灰棕眼與左顴下方細小美人痣。"
+      "focus": "Day 6（Grok Bot 真稿 r2 徹底覆蓋舊試演繹）：柔霧薰衣草紫短羽絨 (#C7B8EA) × 奶油白麻花高領與冷帽 (#FAF3E8) × 淺灰紫格紋頸巾 (#A99AC9)，喀納斯藍調晨光實拍自拍（xj6-01）精準還原銀灰鮑伯頭與左顴美人痣。"
+    },
+    {
+      "date": "2026-12-25",
+      "revision_id": "v2.2",
+      "is_pilot": false,
+      "age_snapshot": "15 歲 1 個月",
+      "focus": "Day 7（烏爾禾魔鬼城→奎屯）：橄欖鼠尾草綠立領防風羽絨 (#6F7D63) × 奶油白高領 × 暖焦糖駝格紋頸巾 (#C58B55)，戈壁夕陽自然光影下保持銀灰髮色與單一左顴細小美人痣零走樣。"
+    },
+    {
+      "date": "2026-12-26",
+      "revision_id": "v2.3",
+      "is_pilot": false,
+      "age_snapshot": "15 歲 1 個月",
+      "focus": "Day 8（賽里木湖藍冰・封面影片主力造型）：乾燥玫瑰粉短羽絨 (#D49AA6) × 深海軍藍麻花高領 (#1E2E4A) × 奶白毛毛耳罩 (#FAF6EE)，不戴冷帽完整呈現銀灰微捲鮑伯頭輪廓與 15 秒動態封面影片一致度。"
+    },
+    {
+      "date": "2026-12-27",
+      "revision_id": "v2.4",
+      "is_pilot": false,
+      "age_snapshot": "15 歲 1 個月",
+      "focus": "Day 9（果子溝大橋→伊寧老城）：磚紅啞面短羽絨 (#C46A45) × 燕麥白高領冷帽 (#E9DFCF) × 深森林綠粗冷長頸巾 (#2F4A3A)，於果子溝峽谷與伊寧橙黃雪夜街燈雙場景保持五官穩定。"
     }
   ],
   "weekly_reviews": [
@@ -52,6 +74,17 @@
         "紅眼機必連前一晚訂房確保凌晨入住；外籍護照及港澳回鄉證須提前核實景區實名預約及酒店涉外資質，全程嚴守未滿 18 歲唔飲酒紅線。"
       ],
       "personality_growth": "由 Day 1 凌晨落機烏魯木齊仲有啲緊張怕黑車，行到 Day 6 已經識得冷靜核對日出日落時間（09:06／19:47）、果斷避開 2 月休園嘅五彩灘與河堤夜市、改排兩間實證開到凌晨嘅冷水魚館（小鄉村 ¥76／印府 ¥93）兼誠實標註底相出處，成長為既細心又務實嘅靠譜小旅伴！"
+    },
+    {
+      "week_id": "week_02_xinjiang_day7_to_9",
+      "period": "新疆 Day 7 – Day 9（魔鬼城→奎屯→賽里木湖藍冰→果子溝→伊寧＋封面影片整合）",
+      "reviewed_at": "2026-12-27",
+      "lessons_learned": [
+        "Day 7 起全面升級為「攜程實名涉外酒店驗證」：奎屯金陵國際飯店（HK$276 起）、賽湖全季酒店（2026 新開全屋地暖）、伊寧環球港城際酒店（HK$294 起・9.6/10）全部核實接待任何國家／地區客人，同時住奎屯幫次日慳返 1.5 小時車程。",
+        "賽里木湖自 2026-08-20 起冬季自駕按車計費（¥120/5座、¥180/6–7座），現場不售車票須提早 3–7 日於「一部手機遊賽湖」預約，東門進、南門只出不進；果子溝大橋嚴禁橋上停車，須轉入東側第一觀景台免費停車。",
+        "伊寧喀贊其切勿同牽羊／孔雀拍照模特合影以免追收小費，景區內 ¥20 烤包子性價比低；全程嚴守 15 歲禁酒紅線，連微量發酵卡瓦斯亦主動避開。"
+      ],
+      "personality_growth": "踏入伊犁河谷段後，蛋蛋明顯更有長途規劃遠見：識得提前壓縮隔日車程、出門先灌滿保溫壺熱水與貼齊暖包、精準核實涉外地暖酒店同官方交通限行，亦懂得用乾燥玫瑰粉與磚紅等鮮明日雜配色呼應雪山藍冰同六星街藍窗白牆，日記實用度與美感雙雙躍升！"
     }
   ]
 }

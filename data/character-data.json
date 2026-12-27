@@ -1,11 +1,11 @@
 {
-  "schema_version": "4.2.0",
-  "workflow_protocol": "v4.2-grok-verbatim-closed-loop",
+  "schema_version": "4.3.0",
+  "workflow_protocol": "v4.3-grok-verbatim-closed-loop",
   "canon_sheets_frontend_visible": false,
   "character_id": "dandan_01",
   "permanent_link_param": "?id=dandan_01",
-  "active_revision_id": "v2.1",
-  "updated_at": "2026-12-24",
+  "active_revision_id": "v2.4",
+  "updated_at": "2026-12-27",
   "immutable_dna": {
     "id": "dandan_01",
     "name_en": "DanDan",
@@ -382,6 +382,168 @@
         "徹底清除舊 Day 6 試演繹，以 Grok Bot 蛋蛋實寫 Day 6 r2 薰衣草紫×奶油白穿搭覆蓋",
         "掛載 4 張 Grok Bot 上傳原圖至 assets/grok-days/day06/（含藍調晨光全臉自拍 xj6-01）",
         "驗證銀灰鮑伯頭 (#C2C2C6)、暖灰棕眼 (#6E5A4E) 與左臉頰美人痣三平台零走樣"
+      ]
+    },
+    {
+      "revision_id": "v2.2",
+      "stage": 5,
+      "stage_label": "Stage 5 · Day 7 魔鬼城→奎屯",
+      "title": "橄欖鼠尾草綠立領羽絨 × 焦糖格紋頸巾（烏爾禾雅丹實拍）",
+      "release_date": "2026-12-25",
+      "status": "grok_day07_r1",
+      "is_pilot": false,
+      "is_builtin": true,
+      "summary": "收錄 Grok Bot 蛋蛋 Day 7 原稿「オリーブカーキ × アイボリー × キャメル冬」（橄欖綠立領防風羽絨 #6F7D63 × 奶油白高領 #F8F4EC × 暖焦糖格紋頸巾 #C58B55），附 4 張魔鬼城實景與合成原圖。",
+      "portrait_url": "./assets/grok-days/day07/xj7-01-ghostcity-selfie.jpg",
+      "portrait_caption": "新疆 Day 7 15:10 烏爾禾世界魔鬼城雅丹前全臉自拍（橄欖綠立領羽絨＋象牙白冷帽＋焦糖格紋頸巾，單一左顴細小美人痣零走樣）",
+      "outfit": {
+        "outerwear": "橄欖鼠尾草綠立領長版防風羽絨外套（#6F7D63，參考 nicola 2026 冬立領羽絨特集）",
+        "top": "奶油白高領針織毛衣（#F8F4EC）",
+        "bottom": "深朱古力啡燈芯絨闊腳褲（#4A3528）",
+        "footwear": "暖焦糖色防滑雪靴（#9C6B3F）＋象牙白保暖手套",
+        "accessories": "象牙白麻花針織冷帽（#F4EFE6）＋暖焦糖駝色格紋羊毛大頸巾（#C58B55）＋奶油米色細斜孭袋",
+        "sleepwear": "淡薄荷格仔法蘭絨睡衣（#CFE3D8，奎屯金陵國際飯店涉外五星過夜用）"
+      },
+      "rendering_craft": {
+        "lighting": "烏爾禾赤金戈壁午後斜陽漫光與自然冷風膚色層次",
+        "fabric_detail": "防風啞面橄欖綠羽絨立領、麻花針織冷帽與焦糖格紋粗羊毛圍巾",
+        "chibi_hair_sync": "實拍自拍與全站 Q 版統一鎖定銀灰短微捲鮑伯頭 #C2C2C6 與單一左臉頰美人痣",
+        "techo_props": "魔鬼城觀光小火車票、熱紅棗薑茶保溫壺（全程零酒精零卡瓦斯）"
+      },
+      "stage_palette": [
+        { "label": "橄欖綠", "hex": "#6F7D63" },
+        { "label": "奶油白", "hex": "#F8F4EC" },
+        { "label": "焦糖格紋", "hex": "#C58B55" },
+        { "label": "深朱古力", "hex": "#4A3528" },
+        { "label": "薄荷睡衣", "hex": "#CFE3D8" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "ghostcity_olive_r1",
+        "outer_color": "#6F7D63",
+        "inner_color": "#F8F4EC",
+        "trim_color": "#C58B55",
+        "bottom_color": "#4A3528",
+        "shoe_color": "#9C6B3F",
+        "hat_color": "#F4EFE6",
+        "scarf_color": "#C58B55",
+        "has_beanie": true,
+        "has_scarf": true,
+        "has_racket": false,
+        "has_techo": true,
+        "pajama_color": "#CFE3D8",
+        "lighting_tier": 3
+      },
+      "changelog": [
+        "收錄 Grok Bot Day 7 r1 原稿＋4 張烏爾禾魔鬼城／大盤雞實拍原圖",
+        "首次核實涉外五星酒店（奎屯金陵國際飯店 HK$276 起）並明文拒飲微發酵卡瓦斯"
+      ]
+    },
+    {
+      "revision_id": "v2.3",
+      "stage": 6,
+      "stage_label": "Stage 6 · Day 8 賽里木湖藍冰（封面影片）",
+      "title": "乾燥玫瑰粉短羽絨 × 奶白毛毛耳罩（賽里木湖藍冰＋15s 封面 Reel）",
+      "release_date": "2026-12-26",
+      "status": "grok_day08_r1",
+      "is_pilot": false,
+      "is_builtin": true,
+      "summary": "收錄 Grok Bot 蛋蛋 Day 8 原稿「ローズピンク × ネイビー 藍冰コーデ」與 15 秒新疆封面影片同款造型：乾燥玫瑰粉短羽絨 (#D49AA6) × 深海軍藍麻花高領 (#1E2E4A) × 奶白毛毛耳罩 (#FAF6EE)，不戴冷帽完整呈現銀灰微捲鮑伯頭。",
+      "portrait_url": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
+      "portrait_caption": "新疆 Day 8 14:15 賽里木湖點將台冬季藍冰自拍（同 15 秒封面影片造型：乾燥玫瑰粉短羽絨＋奶白毛毛耳罩，清晰呈現銀灰鮑伯頭與左顴美人痣）",
+      "outfit": {
+        "outerwear": "乾燥玫瑰粉啞面短身蓬鬆羽絨外套（#D49AA6，參考 nicola 2026 冬季馬卡龍色系冬外套）",
+        "top": "深海軍藍麻花針織高領毛衣（#1E2E4A）",
+        "bottom": "深靛藍加絨防風直筒牛仔褲（#263854）",
+        "footwear": "奶油米色厚毛毛防滑雪靴（#E8DEC8）＋深海軍藍冷手套（#1E2E4A）",
+        "accessories": "奶白色毛絨保暖耳罩（#FAF6EE，零帽完整露返銀灰鮑伯頭）＋奶白毛毛細斜孭袋（#F5F0E6）",
+        "sleepwear": "奶油白幼藍直條紋法蘭絨睡衣（#F3EFE6，賽湖東門全季涉外地暖酒店過夜用）"
+      },
+      "rendering_craft": {
+        "lighting": "海拔 2,070m 賽里木湖雪山與寶石藍冰冷冽日光反光＋封面動態 Reel 實景一致度",
+        "fabric_detail": "乾燥玫瑰粉霧面羽絨、蓬鬆毛絨耳罩肌理與深海軍藍立體麻花高領",
+        "chibi_hair_sync": "不戴帽完整對照 #C2C2C6 銀灰短微捲鮑伯頭與左臉頰美人痣",
+        "techo_props": "新疆 15 秒封面影片 Reel、賽湖 48 小時自駕預約憑證、防紫外線墨鏡與暖包"
+      },
+      "stage_palette": [
+        { "label": "乾燥玫瑰粉", "hex": "#D49AA6" },
+        { "label": "深海軍藍", "hex": "#1E2E4A" },
+        { "label": "奶白耳罩", "hex": "#FAF6EE" },
+        { "label": "深靛藍", "hex": "#263854" },
+        { "label": "條紋睡衣", "hex": "#F3EFE6" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "sayram_rosepink_r1",
+        "outer_color": "#D49AA6",
+        "inner_color": "#1E2E4A",
+        "trim_color": "#FAF6EE",
+        "bottom_color": "#263854",
+        "shoe_color": "#E8DEC8",
+        "hat_color": "#FAF6EE",
+        "scarf_color": "#1E2E4A",
+        "has_beanie": false,
+        "has_scarf": false,
+        "has_racket": false,
+        "has_techo": true,
+        "pajama_color": "#F3EFE6",
+        "lighting_tier": 3
+      },
+      "changelog": [
+        "收錄 Grok Bot Day 8 r1 原稿＋4 張賽里木湖藍冰／高白鮭實拍原圖",
+        "同步上線 15 秒直式 9:16 新疆封面影片（assets/media/xinjiang-cover-v1.mp4）與 Day 8 造型完全呼應"
+      ]
+    },
+    {
+      "revision_id": "v2.4",
+      "stage": 7,
+      "stage_label": "Stage 7 · Day 9 果子溝→伊寧",
+      "title": "磚紅短羽絨 × 深森林綠頸巾（果子溝大橋＆伊寧雪夜）",
+      "release_date": "2026-12-27",
+      "status": "grok_day09_r1",
+      "is_pilot": false,
+      "is_builtin": true,
+      "summary": "收錄 Grok Bot 蛋蛋 Day 9《新疆篇第 2 本》伊寧老城造型「テラコッタ × オートミール 河谷コーデ」（磚紅短羽絨 #C46A45 × 燕麥白冷帽高領 #E9DFCF × 深森林綠粗冷長頸巾 #2F4A3A），附果子溝觀景台自拍、椒麻雞及伊寧雪夜回眸 3 張相片。",
+      "portrait_url": "./assets/grok-days/day09/xj9-01-guozigou-selfie.jpg",
+      "portrait_caption": "新疆 Day 9 10:30 果子溝大橋東側第一觀景台自拍（磚紅短羽絨＋燕麥白毛球冷帽＋深森林綠頸巾，清晰呈現銀灰鮑伯頭與左顴美人痣）",
+      "outfit": {
+        "outerwear": "磚紅色啞面短身蓬鬆羽絨外套（#C46A45，參考 non-no web 2027 年 1・2 月合併號彩色羽絨靈感）",
+        "top": "燕麥白麻花針織高領毛衣（#E9DFCF）",
+        "bottom": "炭灰色加絨闊腳褲（#3A3A3D）",
+        "footwear": "深啡色毛毛防水雪靴（#5A3E2B）＋燕麥白冷手套",
+        "accessories": "燕麥白毛線冷帽連小絨球（#E9DFCF）＋深森林綠粗冷長頸巾（#2F4A3A）",
+        "sleepwear": "淺天藍格仔法蘭絨睡衣（#CFE0EE，伊寧六星街環球港城際酒店過夜用）"
+      },
+      "rendering_craft": {
+        "lighting": "果子溝峽谷清冷雪山日間光影 × 伊寧老城橙黃雪夜街燈暖調反光雙場景",
+        "fabric_detail": "磚紅啞面蓬鬆羽絨、深森林綠粗冷針織圍巾與燕麥白毛球冷帽",
+        "chibi_hair_sync": "果子溝自拍、雪夜回眸與全站 Q 版一致鎖定銀灰鮑伯頭 #C2C2C6 與左臉頰美人痣",
+        "techo_props": "六星街俄式列巴紙袋、保溫壺與老城 1.2 萬步散步手帳"
+      },
+      "stage_palette": [
+        { "label": "磚紅羽絨", "hex": "#C46A45" },
+        { "label": "燕麥白", "hex": "#E9DFCF" },
+        { "label": "深森林綠", "hex": "#2F4A3A" },
+        { "label": "炭灰", "hex": "#3A3A3D" },
+        { "label": "天藍睡衣", "hex": "#CFE0EE" }
+      ],
+      "chibi_theme": {
+        "outfit_type": "yining_terracotta_r1",
+        "outer_color": "#C46A45",
+        "inner_color": "#E9DFCF",
+        "trim_color": "#2F4A3A",
+        "bottom_color": "#3A3A3D",
+        "shoe_color": "#5A3E2B",
+        "hat_color": "#E9DFCF",
+        "scarf_color": "#2F4A3A",
+        "has_beanie": true,
+        "has_scarf": true,
+        "has_racket": false,
+        "has_techo": true,
+        "pajama_color": "#CFE0EE",
+        "lighting_tier": 3
+      },
+      "changelog": [
+        "完整收錄 Grok Bot 蛋蛋《新疆篇第 2 本》Day 9 伊寧行程與 3 張實景合成相片",
+        "核實伊寧兩間涉外酒店（六星街環球港城際 HK$294 起 9.6/10＋瑞陽皇冠後備）並標記果子溝與喀贊其避雷"
       ]
     }
   ]

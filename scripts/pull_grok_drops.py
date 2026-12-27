@@ -32,13 +32,21 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "data" / "processed_manifest.json"
 GROK_ASSETS_ROOT = REPO_ROOT / "assets" / "grok-days"
 
-DROPS_FOLDER_ID = "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX"
-NEXT_DIRECTIVE_FILE_ID = "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0"
+DROPS_FOLDER_ID = "1joSYpewANIenXCC6gmJVks2ofwRSZRLY"  # GrokBot_Only_Hub/蛋蛋ちゃん/手帳日記/2027-02/
+LEGACY_DROPS_FOLDER_ID = "1syNG-qV2XYLhcvsIyaP1ZmAEp7lyFDxX"  # Old 01_Grok_Daily_Techo_Drops/
+PHOTOS_FOLDER_ID = "1EUACrrQ4vOYDqxZaKSQr5J0sUH2eq4mV"  # GrokBot_Only_Hub/蛋蛋ちゃん/相片/2027-02/
+VIDEOS_FOLDER_ID = "1kgrK99OinHWiqFTyrN8fs_aenSuU7x44"  # GrokBot_Only_Hub/蛋蛋ちゃん/影片/
+NEXT_DIRECTIVE_FILE_ID = "1xkorMcPW7vVt2BIJD1tdwNqSNlJu5BKziEibZhks-8Y"  # New NEXT_DIRECTIVE_FOR_GROK
+LEGACY_NEXT_DIRECTIVE_FILE_ID = "1kSJoZQk0_VTIBBpk03tMpCLP0azo8CKInqvSPEvo4D0"
 ARCH_V4_FILE_ID = "1IfXOuD70vjoXDF4YQaG9ml316BK-PPe1pMbq3-v75Tk"
 
 READ_ONLY_DRIVE_IDS = frozenset({
     DROPS_FOLDER_ID,
+    LEGACY_DROPS_FOLDER_ID,
+    PHOTOS_FOLDER_ID,
+    VIDEOS_FOLDER_ID,
     NEXT_DIRECTIVE_FILE_ID,
+    LEGACY_NEXT_DIRECTIVE_FILE_ID,
     ARCH_V4_FILE_ID,
 })
 
@@ -182,6 +190,7 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
             continue
 
         is_new_day = existing.get("status") in (None, "awaiting_grok_drop")
+        is_page_upgrade = existing.get("source_mode") == "grok_book2_page_extract" and bool(best.get("id"))
         is_higher_rev = best["rev_num"] > existing_rev
         is_newer_file = (
             best["rev_num"] == existing_rev
@@ -189,9 +198,16 @@ def evaluate_drops(items: list[dict], manifest: dict) -> dict:
             and best["id"] != existing_id
         )
 
-        if is_new_day or is_higher_rev or is_newer_file:
+        if is_new_day or is_page_upgrade or is_higher_rev or is_newer_file:
+            action_name = (
+                "INGEST_NEW_DAY"
+                if is_new_day
+                else "UPGRADE_FROM_PAGE_EXTRACT"
+                if is_page_upgrade
+                else "UPGRADE_REVISION"
+            )
             pending_ingests.append({
-                "action": "INGEST_NEW_DAY" if is_new_day else "UPGRADE_REVISION",
+                "action": action_name,
                 "day_number": day_num,
                 "candidate": best,
                 "previous_version": existing.get("content_version"),

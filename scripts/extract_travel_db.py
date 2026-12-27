@@ -74,6 +74,7 @@ CITY_CANON_ORDER = [
     "喀納斯",
     "布爾津",
     "克拉瑪依",
+    "奎屯",
     "賽里木湖",
     "伊寧",
     "天山天池",
@@ -86,9 +87,10 @@ CITY_MATCH_RULES = [
     ("喀納斯", ("喀納斯", "神仙灣", "月亮灣", "臥龍灣", "贊納", "悠然山莊", "泰加", "賈登峪")),
     ("禾木", ("禾木", "吉克普林", "雲霄峰", "哈登觀景台", "百年老屋", "繁花里", "雲端漫居", "桃源風味", "阿禾公路")),
     ("阿勒泰", ("阿勒泰", "將軍山", "五百里", "雪都機場", "姑娘追", "馬合木提", "黑蘑菇", "努爾古麗", "銀水路", "團結南路", "團結路", "CZ6841")),
-    ("克拉瑪依", ("克拉瑪依", "魔鬼城", "烏爾禾")),
-    ("賽里木湖", ("賽里木湖", "博樂", "果子溝")),
-    ("伊寧", ("伊寧", "六星街", "天鵝泉", "喀贊其")),
+    ("克拉瑪依", ("克拉瑪依", "魔鬼城", "烏爾禾", "西域味疆來", "阿吾丹", "龍脊路", "龍騰路")),
+    ("奎屯", ("奎屯", "金陵國際飯店", "徐記沙灣", "儉寨大盤雞", "喀什東路", "團結北街", "阿克蘇西路", "國貿北門")),
+    ("賽里木湖", ("賽里木湖", "賽湖", "博樂", "點將台", "克勒湧珠", "高白鮭", "湖咖", "品味西域", "阿凡提", "全季酒店", "如家", "雲海一號", "博樂街", "博樂西海路", "淨海路")),
+    ("伊寧", ("伊寧", "六星街", "天鵝泉", "喀贊其", "果子溝", "老太太", "椒麻雞", "柳芭", "列巴", "艾力江", "漢人街", "環球港城際", "瑞陽皇冠", "斯大林街", "解放西路", "解放路七巷")),
     ("天山天池", ("天山天池", "阜康")),
     ("曼谷", ("曼谷", "Bangkok", "BKK")),
 ]
@@ -100,24 +102,31 @@ DAY_DEFAULT_CITY = {
     4: "禾木",
     5: "喀納斯",
     6: "布爾津",
+    7: "奎屯",
+    8: "賽里木湖",
+    9: "伊寧",
 }
 
 HIGH_PITFALL_KEYWORDS = (
     "停業", "休市", "唔好排", "切勿", "禁行", "封路", "停運", "黑車",
     "冇地鐵", "頭班 07:40", "頭班地鐵 07:44", "負評", "唔近市中心", "衛生不是很好",
     "零油站", "暗冰", "唔使硬追", "機率極唔穩定", "唔建議", "偏貴",
+    "現場不售車票", "現場唔賣車票", "橋上嚴禁停車", "嚴禁於大橋橋面停車", "嚴禁停車",
+    "唔好同牽羊", "追收小費", "限行大型車", "只出不進", "不可攜帶寵物", "唔飲微發酵卡瓦斯",
 )
 
 CAUTION_PITFALL_KEYWORDS = (
-    "須實名預約", "提前 1–7 日", "博物館要預約", "連前一晚", "涉外資質", "外籍護照",
+    "須實名預約", "提前 1–7 日", "提早 3–7 日", "博物館要預約", "連前一晚", "涉外資質", "外籍護照",
     "邊防證", "同一張證件", "必確認全屋地暖", "部分房型有地暖", "防滑冰爪",
     "電池跌得好快", "防凍關機", "3% 手續費", "易因天氣延誤", "起飛前 30 分鐘截止",
     "請教練", "戴護具", "大風超凍", "早入住", "預鬆 3.5 小時",
+    "強風強紫外線", "橫風", "凍食", "裝修較舊", "可能賣晒", "先致電確認營業", "口味偏淡", "分別唔大",
 )
 
 
 def resolve_city(rec: dict, day_num: int) -> str:
-    priority_order = ("禾木", "喀納斯", "烏魯木齊", "阿勒泰", "布爾津", "克拉瑪依", "賽里木湖", "伊寧", "天山天池", "曼谷")
+    # Put 賽里木湖 before 喀納斯 so `賽湖月亮灣店` matches 賽里木湖 while Day 5 `月亮灣` still matches 喀納斯
+    priority_order = ("禾木", "賽里木湖", "喀納斯", "烏魯木齊", "阿勒泰", "布爾津", "克拉瑪依", "奎屯", "伊寧", "天山天池", "曼谷")
     rule_map = dict(CITY_MATCH_RULES)
 
     # 1. Explicit cross-city route: destination city (after →) takes priority
@@ -172,18 +181,20 @@ def classify_pitfall(rec: dict, category_key: str) -> tuple[bool, str | None, li
     tags: list[str] = []
     if any(k in text for k in ("停業", "休市", "唔好排", "2027-04-15")):
         tags.append("冬季停業／休市")
-    if any(k in text for k in ("封路", "停運", "切勿 15:00", "零油站", "10:00–14:00", "20:00 前駛離", "暗冰", "易因天氣延誤", "預鬆 3.5 小時")):
+    if any(k in text for k in ("封路", "停運", "切勿 15:00", "零油站", "10:00–14:00", "20:00 前駛離", "暗冰", "易因天氣延誤", "預鬆 3.5 小時", "嚴禁停車", "嚴禁於大橋橋面停車", "限行大型車", "只出不進", "橫風")):
         tags.append("冬季交通／封路")
     if any(k in text for k in ("冇地鐵", "黑車", "頭班", "連前一晚", "早入住", "30 分鐘截止")):
         tags.append("紅眼／早班機")
-    if any(k in text for k in ("涉外", "外籍護照", "邊防證", "實名預約", "博物館要預約", "同一張證件")):
+    if any(k in text for k in ("涉外", "外籍護照", "邊防證", "實名預約", "博物館要預約", "同一張證件", "現場不售車票", "提早 3–7 日")):
         tags.append("證件／預約")
-    if any(k in text for k in ("負評", "偏貴", "衛生", "唔近市中心", "唔使硬追", "避雷參考")):
+    if any(k in text for k in ("負評", "偏貴", "衛生", "唔近市中心", "唔使硬追", "避雷參考", "追收小費", "拍照模特", "分別唔大", "裝修較舊", "口味偏淡")):
         tags.append("踩雷／性價比")
-    if any(k in text for k in ("地暖", "冰爪", "電池", "防凍", "大風", "護具")):
+    if any(k in text for k in ("地暖", "冰爪", "電池", "防凍", "大風", "護具", "強風強紫外線", "不可攜帶寵物")):
         tags.append("嚴寒／裝備")
     if "3% 手續費" in text:
         tags.append("支付手續費")
+    if "卡瓦斯" in text:
+        tags.append("15 歲禁酒紅線")
 
     if "避雷" in title or any(k in text for k in HIGH_PITFALL_KEYWORDS):
         return True, "high", tags or ["高危避雷"]
@@ -392,6 +403,8 @@ def extract_prose_entities(day_num: int, blocks: list[dict], existing_names: set
         (r"布爾津河堤夜市", "attraction", "布爾津河堤夜市（2 月休市避雷）", "景點（避雷）"),
     ]
     for pat, kind, disp_name, sub_cat in named_candidates:
+        if disp_name.startswith("布爾津河堤夜市") and day_num != 6:
+            continue
         if already_exists(disp_name):
             continue
         for b in blocks:
@@ -698,7 +711,7 @@ def extract_from_verbatim_day(day_data: dict) -> dict[str, list[dict]]:
             for tidx, tline in enumerate(tip_lines, start=1):
                 if not tline:
                     continue
-                head_m = re.match(r"^([^：]{2,22})：\s*(.+)$", tline) or re.match(r"^([^:]{2,22}):\s+(.+)$", tline)
+                head_m = re.match(r"^([^：]{2,42})：\s*(.+)$", tline) or re.match(r"^([^:]{2,42}):\s+(.+)$", tline)
                 cat_title = head_m.group(1) if head_m else f"實戰貼士 {tidx}"
                 facts = extract_facts_from_text(tline)
                 price_val = facts["price"] or "N/A（實戰／避雷貼士）"
@@ -732,8 +745,8 @@ def extract_from_verbatim_day(day_data: dict) -> dict[str, list[dict]]:
 def build_database(include_pilot: bool = False) -> dict:
     now_bkk = dt.datetime.now(BKK_TZ).strftime("%Y-%m-%d %H:%M")
     db: dict = {
-        "schema_version": "4.2.1",
-        "architecture": "DANDAN_ARCHITECTURE_v4_FINAL_v4.2",
+        "schema_version": "4.3.0",
+        "architecture": "DANDAN_ARCHITECTURE_v4_FINAL_v4.3",
         "character_id": "dandan_01",
         "owner": "Chad",
         "generated_at_bkk": now_bkk,
@@ -743,7 +756,7 @@ def build_database(include_pilot: bool = False) -> dict:
             "excludes_pilot_demo": not include_pilot,
             "resolves_body_prices_without_hallucination": True,
             "city_and_pitfall_indexed": True,
-            "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..06）雙層解析摘要表＋正文實價結構化抽取，附城市分類與避雷標記，絕不修改原文，零試演繹殘留。",
+            "note": "自動由 Grok Bot 蛋蛋不可篡改歸檔原稿（data/grok-raw/day01..09）雙層解析摘要表＋正文實價結構化抽取，附 9 城市索引與實戰避雷標記，絕不修改原文，零試演繹殘留。",
         },
         "source_coverage": {
             "included_grok_days": [],

@@ -5,6 +5,7 @@
   "content_version": "r1",
   "is_pilot": false,
   "author_source": "grok_bot_dandan",
+  "source_mode": "drive_verbatim_md",
   "render_mode": "grok_verbatim_markdown",
   "verbatim_locked": true,
   "sha256": "e0d4ce36be110b4d4f614fa4cd57626eb05349d118979cecb4d512f46caca0c2",
@@ -14,7 +15,7 @@
   "revision_id": "v1.1",
   "meta": {
     "book_badge": "Day 3 · 2/21",
-    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–6 Grok 原汁原味收錄）",
+    "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
     "headline": "蛋蛋ちゃん の 新疆自由行日記｜Day 3（2027-02-21 日）阿勒泰 → 禾木",
     "route_summary": "阿勒泰市區 → 阿禾公路（209.45 km）→ 禾木村（住老村木屋，民宿名待補）",
     "wake_sleep": "起身 08:00 → 瞓覺 22:00",
@@ -63,8 +64,64 @@
       "hex": "#F3E2A9"
     }
   ],
-  "photos": [],
-  "photo_sync_status": "awaiting_photo_upload",
+  "photos": [
+    {
+      "filename": "xj3-01-baursak-pov.jpg",
+      "src": "./assets/grok-days/day03/xj3-01-baursak-pov.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "08:30 包爾薩克 POV",
+      "credit": "Kazakh Baursak.jpg（Kurmanbek，CC BY-SA 4.0）",
+      "source_url": "",
+      "note": "左右輕微裁切約 5%；同款食物非店內實拍"
+    },
+    {
+      "filename": "xj3-02-hemu5km-selfie.jpg",
+      "src": "./assets/grok-days/day03/xj3-02-hemu5km-selfie.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "14:15 禾木鄉 5km 全臉自拍",
+      "credit": "Snow Scenery in Altay Prefecture picture2.jpg（Huangdan2060，CC BY 3.0）",
+      "source_url": "",
+      "note": "零裁切；今日唯一全臉"
+    },
+    {
+      "filename": "xj3-03-hemu-village-real.jpg",
+      "src": "./assets/grok-days/day03/xj3-03-hemu-village-real.jpg",
+      "tag": "Grok 原圖 · 純實景相",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "15:30 禾木村雪屋全景",
+      "credit": "Hemu Village in the snow.jpg（Leeinm，CC BY-SA 4.0）",
+      "source_url": "",
+      "note": "零裁切"
+    },
+    {
+      "filename": "xj3-04-sunset-back.jpg",
+      "src": "./assets/grok-days/day03/xj3-04-sunset-back.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "17:35 哈登觀景台日落腳架背影",
+      "credit": "Snow Scenery in Altay Prefecture picture7.jpg（Huangdan2060，CC BY 3.0）",
+      "source_url": "",
+      "note": "零裁切"
+    },
+    {
+      "filename": "xj3-05-dinner-pov.jpg",
+      "src": "./assets/grok-days/day03/xj3-05-dinner-pov.jpg",
+      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 羊肉湯＋烤包子 POV",
+      "credit": "Beef (left) and mutton (right) samsa, pickled carrot shreds and mutton soup.jpg（François Nguyen，CC BY 2.0）",
+      "source_url": "",
+      "note": "零裁切；同款食物非店內實拍"
+    }
+  ],
+  "photo_sync_status": "localized_grok_photos",
   "expected_photo_files": [
     "xj3-01-baursak-pov.jpg",
     "xj3-02-hemu5km-selfie.jpg",

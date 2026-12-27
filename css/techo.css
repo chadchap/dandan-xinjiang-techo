@@ -2617,6 +2617,227 @@ a {
   color: #7D5411;
 }
 
+/* ---------- v4.3 Xinjiang Cover Video Hero (9:16 Vertical Reel + Editorial Cover) ---------- */
+.cover-hero-section {
+  margin-bottom: 14px;
+}
 
+.cover-hero-card {
+  position: relative;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 14px;
+  overflow: hidden;
+}
 
+@media (min-width: 640px) {
+  .cover-hero-card {
+    padding: 18px 20px;
+  }
+}
 
+.cover-hero-card--collapsed {
+  padding: 10px 14px;
+}
+
+.cover-collapsed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-charcoal);
+}
+
+.cover-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .cover-hero-grid {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+}
+
+.cover-reel-frame {
+  position: relative;
+  width: 100%;
+  max-width: 224px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  max-height: 398px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #232725;
+  border: 1.5px solid rgba(58, 95, 75, 0.28);
+  box-shadow: 0 8px 20px rgba(44, 48, 46, 0.14);
+}
+
+@media (min-width: 640px) {
+  .cover-reel-frame {
+    max-width: 210px;
+    max-height: 374px;
+    margin: 0;
+  }
+}
+
+.cover-reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-reel-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.cover-reel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(28, 32, 30, 0.68);
+  color: #FCF9F2;
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.cover-reel-controls {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cover-reel-ctrl-btn {
+  appearance: none;
+  border: 1px solid rgba(252, 249, 242, 0.35);
+  background: rgba(28, 32, 30, 0.72);
+  color: #FCF9F2;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.16s ease;
+}
+
+.cover-reel-ctrl-btn:hover {
+  background: rgba(58, 95, 75, 0.92);
+}
+
+.cover-editorial-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cover-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cover-title {
+  margin: 2px 0 4px;
+  font-size: clamp(1.16rem, 3.8vw, 1.48rem);
+  line-height: 1.32;
+  color: var(--ink-charcoal);
+  word-break: break-word;
+}
+
+.cover-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.cover-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cover-kpi-chip {
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.cover-kpi-num {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--accent-pine);
+  line-height: 1.2;
+}
+
+.cover-kpi-num--warn {
+  color: var(--accent-terracotta);
+}
+
+.cover-kpi-label {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.cover-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.cover-sources-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-hair);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.cover-sources-row a {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(58, 95, 75, 0.45);
+}
+
+.cover-sources-row a:hover {
+  border-bottom-style: solid;
+}
