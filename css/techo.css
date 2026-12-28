@@ -3968,4 +3968,182 @@ a {
   color: #FCF9F2;
 }
 
+/* ==========================================================================
+   v4.4.1 Option C — Symmetric Bottom CTA & Lightweight Floating Quick-Nav Dock
+   ========================================================================== */
+.day-flip-btn--pitfall {
+  background: rgba(196, 91, 77, 0.08);
+  border-color: rgba(196, 91, 77, 0.34);
+}
+
+.day-flip-btn--pitfall .day-flip-dir {
+  color: var(--accent-terracotta);
+}
+
+.day-flip-btn--pitfall:hover {
+  background: rgba(196, 91, 77, 0.14);
+  border-color: var(--accent-terracotta);
+}
+
+.day-flip-btn--accent {
+  background: rgba(58, 95, 75, 0.07);
+  border-color: rgba(58, 95, 75, 0.28);
+}
+
+.floating-techo-dock {
+  position: fixed;
+  right: 14px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 920;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floating-techo-dock.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.floating-dock-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(252, 249, 242, 0.94);
+  border: 1px solid var(--line-hair);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(44, 48, 46, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.floating-dock-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-charcoal);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.floating-dock-btn:hover {
+  background: var(--card-oat);
+}
+
+.floating-dock-btn--day {
+  background: rgba(58, 95, 75, 0.1);
+  color: var(--accent-pine);
+}
+
+.floating-dock-btn--day.is-open,
+.floating-dock-btn--day:hover {
+  background: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.floating-dock-btn--top {
+  width: 36px;
+  padding: 0;
+  font-size: 0.95rem;
+  color: var(--accent-pine);
+}
+
+.floating-day-popover {
+  width: min(260px, calc(100vw - 28px));
+  padding: 10px;
+  background: rgba(252, 249, 242, 0.97);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(44, 48, 46, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.floating-day-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.floating-day-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.floating-day-chip {
+  appearance: none;
+  border: 1px solid var(--line-hair);
+  background: var(--card-oat);
+  color: var(--ink-charcoal);
+  border-radius: 8px;
+  padding: 6px 4px;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.floating-day-chip:hover {
+  border-color: var(--accent-pine);
+}
+
+.floating-day-chip.is-active {
+  background: var(--accent-pine);
+  border-color: var(--accent-pine);
+  color: #FCF9F2;
+}
+
+.floating-day-chip-num {
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.floating-day-chip-sub {
+  font-size: 0.62rem;
+  opacity: 0.85;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.floating-day-footer {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-hair);
+  display: flex;
+  gap: 6px;
+}
+
+.floating-day-footer .btn {
+  flex: 1 1 0;
+  justify-content: center;
+}
+
+
 

@@ -1951,33 +1951,45 @@
       `
       : '';
 
-    // Bottom Prev/Next Day Flip Bar for effortless mobile reading
+    // Bottom Prev/Next Day Flip Bar (Symmetric 2-col on Day 1 & Latest Day!)
     const daysList = getTimelineDays().filter((x) => !x.awaiting_grok_drop);
     const curIdx = daysList.findIndex((x) => Number(x.day) === Number(d.day));
     const prevDayObj = curIdx > 0 ? daysList[curIdx - 1] : null;
     const nextDayObj = curIdx >= 0 && curIdx < daysList.length - 1 ? daysList[curIdx + 1] : null;
-    const dayFlipHtml =
-      prevDayObj || nextDayObj
-        ? `
+    const dayDb = getDayDbSummary(d.day);
+    const totalPitfalls = state.travelDb?.stats?.pitfalls || 0;
+    const totalCities = state.travelDb?.stats?.cities || 9;
+
+    const leftFlipBtn = prevDayObj
+      ? `<button type="button" class="day-flip-btn" data-flip-day="${prevDayObj.day}">
+           <span class="day-flip-dir">← 上一日</span>
+           <span class="day-flip-label">Day ${prevDayObj.day}${prevDayObj.short_label ? ` · ${esc(prevDayObj.short_label)}` : ''}</span>
+         </button>`
+      : `<button type="button" class="day-flip-btn day-flip-btn--accent" data-open-travel-db="all">
+           <span class="day-flip-dir">🗂️ 實戰攻略庫</span>
+           <span class="day-flip-label">${totalCities} 城市 · ${totalPitfalls} 項冬季避雷</span>
+         </button>`;
+
+    const rightFlipBtn = nextDayObj
+      ? `<button type="button" class="day-flip-btn day-flip-btn--next" data-flip-day="${nextDayObj.day}">
+           <span class="day-flip-dir">下一日 →</span>
+           <span class="day-flip-label">Day ${nextDayObj.day}${nextDayObj.short_label ? ` · ${esc(nextDayObj.short_label)}` : ''}</span>
+         </button>`
+      : dayDb && dayDb.pitfalls > 0
+      ? `<button type="button" class="day-flip-btn day-flip-btn--next day-flip-btn--pitfall" data-open-travel-db="${d.day}" data-open-pitfall="1">
+           <span class="day-flip-dir">🗂️ 開 Day ${d.day} 避雷清單 →</span>
+           <span class="day-flip-label">⚠️ ${dayDb.pitfalls} 項避雷 · 共 ${dayDb.total} 筆攻略</span>
+         </button>`
+      : `<button type="button" class="day-flip-btn day-flip-btn--next day-flip-btn--accent" data-flip-day="1">
+           <span class="day-flip-dir">📖 從頭重溫 →</span>
+           <span class="day-flip-label">回到 Day 1 烏魯木齊</span>
+         </button>`;
+
+    const dayFlipHtml = `
         <nav class="day-flip-bar" aria-label="前後一日手帳導覽">
-          ${
-            prevDayObj
-              ? `<button type="button" class="day-flip-btn" data-flip-day="${prevDayObj.day}">
-                   <span class="day-flip-dir">← 上一日</span>
-                   <span class="day-flip-label">Day ${prevDayObj.day}${prevDayObj.short_label ? ` · ${esc(prevDayObj.short_label)}` : ''}</span>
-                 </button>`
-              : '<span></span>'
-          }
-          ${
-            nextDayObj
-              ? `<button type="button" class="day-flip-btn day-flip-btn--next" data-flip-day="${nextDayObj.day}">
-                   <span class="day-flip-dir">下一日 →</span>
-                   <span class="day-flip-label">Day ${nextDayObj.day}${nextDayObj.short_label ? ` · ${esc(nextDayObj.short_label)}` : ''}</span>
-                 </button>`
-              : '<span></span>'
-          }
-        </nav>`
-        : '';
+          ${leftFlipBtn}
+          ${rightFlipBtn}
+        </nav>`;
 
     const archiveNotes = (d.meta?.intro_bullets || []).filter((b) =>
       /(來源備註|Drive|Grok|手帳 Page|角色設定|dandan_01)/i.test(b)
@@ -2042,12 +2054,14 @@
 
     diaryRoot.querySelectorAll('[data-open-travel-db]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const targetDay = Number(btn.dataset.openTravelDb) || 'all';
+        const rawTarget = btn.dataset.openTravelDb;
+        const targetDay = rawTarget === 'all' ? 'all' : Number(rawTarget) || 'all';
+        const pitOnly = btn.dataset.openPitfall === '1';
         state.viewMode = 'travel-db';
         state.dbDay = targetDay;
         state.dbCity = 'all';
         state.dbCategory = 'all';
-        state.dbPitfallOnly = false;
+        state.dbPitfallOnly = pitOnly;
         state.dbPitfallHighOnly = false;
         state.dbSavedOnly = false;
         state.dbQuery = '';
@@ -2440,6 +2454,7 @@
     if (diarySheet) diarySheet.style.display = isDb ? 'none' : '';
     if (dayNav) dayNav.style.display = isDb ? 'none' : '';
     if (dbRoot) dbRoot.style.display = isDb ? '' : 'none';
+    renderFloatingDock();
   }
 
   function buildChecklistMarkdown(filteredItems, metaLabel) {
@@ -3017,6 +3032,179 @@
     }
   }
 
+  function updateFloatingDockVisibility() {
+    const dock = document.getElementById('floating-techo-dock');
+    if (!dock) return;
+    const show = window.scrollY > 340;
+    dock.classList.toggle('is-visible', show);
+    if (!show && state.floatingMenuOpen) {
+      state.floatingMenuOpen = false;
+      renderFloatingDock();
+    }
+  }
+
+  function renderFloatingDock() {
+    const dock = document.getElementById('floating-techo-dock');
+    if (!dock || !state.daysIndex) return;
+    const isDb = state.viewMode === 'travel-db';
+    const daysList = getTimelineDays().filter((x) => !x.awaiting_grok_drop);
+
+    const popoverHtml =
+      !isDb && state.floatingMenuOpen
+        ? `
+        <div class="floating-day-popover" role="dialog" aria-label="快速換日選單">
+          <div class="floating-day-popover-head">
+            <span>📅 快速切換日記（Day 1–${daysList.length}）</span>
+            <button type="button" class="btn btn--sm" id="btn-close-floating-pop" style="padding:2px 7px;min-height:24px;">✕</button>
+          </div>
+          <div class="floating-day-grid">
+            ${daysList
+              .map(
+                (item) => `
+                <button type="button"
+                        class="floating-day-chip ${item.day === state.currentDayNum ? 'is-active' : ''}"
+                        data-float-day="${item.day}">
+                  <span class="floating-day-chip-num">Day ${item.day}</span>
+                  <span class="floating-day-chip-sub">${esc(item.short_label || '')}</span>
+                </button>`
+              )
+              .join('')}
+          </div>
+          <div class="floating-day-footer">
+            <button type="button" class="btn btn--sm" id="btn-float-open-db">🗂️ 攻略庫</button>
+            <button type="button" class="btn btn--sm btn--danger" id="btn-float-open-pitfalls">⚠️ 避雷清單</button>
+          </div>
+        </div>`
+        : '';
+
+    dock.innerHTML = `
+      ${popoverHtml}
+      <div class="floating-dock-bar">
+        ${
+          isDb
+            ? `<button type="button" class="floating-dock-btn floating-dock-btn--day" id="btn-float-back-diary" title="返回日記">
+                 📖 回 Day ${state.currentDayNum}
+               </button>`
+            : `<button type="button"
+                       class="floating-dock-btn floating-dock-btn--day ${state.floatingMenuOpen ? 'is-open' : ''}"
+                       id="btn-float-toggle-days"
+                       aria-expanded="${Boolean(state.floatingMenuOpen)}"
+                       title="快速切換天數">
+                 📅 D${state.currentDayNum} 換日
+               </button>`
+        }
+        <button type="button" class="floating-dock-btn floating-dock-btn--top" id="btn-float-scroll-top" aria-label="返回頂部" title="返回頂部">
+          ↑
+        </button>
+      </div>
+    `;
+
+    const toggleBtn = document.getElementById('btn-float-toggle-days');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.floatingMenuOpen = !state.floatingMenuOpen;
+        renderFloatingDock();
+      });
+    }
+
+    const closeBtn = document.getElementById('btn-close-floating-pop');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        state.floatingMenuOpen = false;
+        renderFloatingDock();
+      });
+    }
+
+    const backDiaryBtn = document.getElementById('btn-float-back-diary');
+    if (backDiaryBtn) {
+      backDiaryBtn.addEventListener('click', () => {
+        state.viewMode = 'diary';
+        state.floatingMenuOpen = false;
+        renderViewModeBar();
+        renderFloatingDock();
+        document.getElementById('header-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    const openDbBtn = document.getElementById('btn-float-open-db');
+    if (openDbBtn) {
+      openDbBtn.addEventListener('click', () => {
+        state.floatingMenuOpen = false;
+        state.viewMode = 'travel-db';
+        state.dbDay = 'all';
+        state.dbPitfallOnly = false;
+        renderViewModeBar();
+        renderTravelDatabase();
+        renderFloatingDock();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const openPitBtn = document.getElementById('btn-float-open-pitfalls');
+    if (openPitBtn) {
+      openPitBtn.addEventListener('click', () => {
+        state.floatingMenuOpen = false;
+        state.viewMode = 'travel-db';
+        state.dbDay = 'all';
+        state.dbCity = 'all';
+        state.dbCategory = 'all';
+        state.dbPitfallOnly = true;
+        state.dbPitfallHighOnly = false;
+        state.dbSavedOnly = false;
+        renderViewModeBar();
+        renderTravelDatabase();
+        renderFloatingDock();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    dock.querySelectorAll('[data-float-day]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const td = Number(btn.dataset.floatDay);
+        state.floatingMenuOpen = false;
+        if (td && td !== state.currentDayNum) {
+          await loadDayData(td);
+          state.engine.updateBrowserUrl({ day: td, includeRev: false });
+          renderAll();
+          showToast(`已跳去 Day ${td} 手帳`);
+        } else {
+          renderFloatingDock();
+        }
+        document.getElementById('header-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const topBtn = document.getElementById('btn-float-scroll-top');
+    if (topBtn) {
+      topBtn.addEventListener('click', () => {
+        state.floatingMenuOpen = false;
+        renderFloatingDock();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    updateFloatingDockVisibility();
+  }
+
+  function bindFloatingDockEvents() {
+    window.addEventListener('scroll', updateFloatingDockVisibility, { passive: true });
+    document.addEventListener('click', (e) => {
+      if (!state.floatingMenuOpen) return;
+      const dock = document.getElementById('floating-techo-dock');
+      if (dock && !dock.contains(e.target)) {
+        state.floatingMenuOpen = false;
+        renderFloatingDock();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.floatingMenuOpen) {
+        state.floatingMenuOpen = false;
+        renderFloatingDock();
+      }
+    });
+  }
+
   function renderAll() {
     renderLanguageSwitcher();
     renderCoverHero();
@@ -3030,6 +3218,7 @@
     renderRouteMapSection();
     renderDiaryEntries();
     renderTravelDatabase();
+    renderFloatingDock();
     renderFooter();
   }
 
@@ -3054,6 +3243,7 @@
       state.dbPitfallHighOnly = false;
       state.dbSavedOnly = false;
       state.dbQuery = '';
+      state.floatingMenuOpen = false;
       state.engine = new window.DanDanEngine.CharacterEvolutionEngine(charData);
       state.selectedMilestoneAge = state.engine.getLivingAge().appearanceAge;
 
@@ -3073,11 +3263,13 @@
       document.querySelectorAll('[data-view-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.viewMode = btn.dataset.viewMode;
+          state.floatingMenuOpen = false;
           if (state.viewMode === 'travel-db') {
             state.dbDay = 'all';
           }
           renderViewModeBar();
           if (state.viewMode === 'travel-db') renderTravelDatabase();
+          renderFloatingDock();
         });
       });
 
@@ -3096,6 +3288,7 @@
       };
 
       bindGlobalModals();
+      bindFloatingDockEvents();
       renderAll();
     } catch (err) {
       document.getElementById('header-root').innerHTML = `
