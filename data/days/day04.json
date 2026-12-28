@@ -115,6 +115,17 @@
       "credit": "Copper hot pot \"tong guo\".jpg（Bbbzhu，CC BY-SA 4.0）",
       "source_url": "",
       "note": "零裁切；同款食物非店內實拍"
+    },
+    {
+      "filename": "xj4-06-cabin-mirror-comp.jpg",
+      "src": "./assets/grok-days/day04/xj4-06-cabin-mirror-comp.jpg",
+      "tag": "日系生活碎片 · 蛋蛋手帳",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "17:45 禾木木屋黃昏：復古木框鏡對鏡自拍（燕麥麻花冷衫×森林綠頸巾）",
+      "credit": "AI 蛋蛋 Canon DNA × 禾木木屋實景木窗合成（日系對鏡自拍）",
+      "source_url": "",
+      "note": "新增日本女仔旅拍定番：木屋房內自然對鏡自拍"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

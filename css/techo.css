@@ -5880,6 +5880,155 @@ body.is-splash-locked {
   text-decoration: none;
 }
 
+/* ==========================================================================
+   v6.1 Japanese Girl Travel Zine Ordering, Lookbook Palette & Pure Immersion
+   ========================================================================== */
+.is-admin-only[hidden] {
+  display: none !important;
+}
+
+/* Soft circular Japanese fashion lookbook palette strip (replaces hex code pill wall) */
+.jp-palette-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--line-hair);
+}
+
+.jp-palette-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+}
+
+.jp-palette-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.jp-swatch-chip {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  transition: color 0.16s ease, transform 0.14s ease;
+}
+
+.jp-swatch-chip:hover {
+  color: var(--ink-charcoal);
+}
+
+.jp-swatch-chip:active {
+  transform: scale(0.95);
+}
+
+.jp-swatch-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(44, 48, 46, 0.16);
+  box-shadow: 0 1px 3px rgba(44, 48, 46, 0.08);
+  flex: 0 0 auto;
+}
+
+.jp-swatch-name {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Today's Snaps Photo Essay Section */
+.grok-photo-section--extra {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-hair);
+}
+
+.jp-snap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.jp-snap-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-pine);
+}
+
+.jp-snap-count {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+/* Gentle Japanese stationery cards for Outfit Lookbook, Letter, and Next Day Preview */
+.md-section-card--lookbook {
+  background: #FFFEFA;
+  border: 1px solid var(--line-hair);
+  border-radius: 10px;
+  padding: 20px 20px;
+  margin-top: 30px;
+}
+
+.md-section-card--letter {
+  background: linear-gradient(180deg, #FBF6EA 0%, #F6EFE0 100%);
+  border: 1px solid rgba(200, 141, 50, 0.28);
+  border-left: 3px solid var(--accent-mustard);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 20px;
+  margin-top: 28px;
+}
+
+.md-section-card--preview {
+  background: rgba(91, 122, 148, 0.06);
+  border: none;
+  border-left: 2.5px solid var(--accent-mist);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-top: 24px;
+}
+
+/* Minimalist single collapsible appendix for reference tables & raw archive */
+.editorial-appendix-drawer {
+  margin-top: 28px;
+  border-top: 1px solid var(--line-hair);
+  padding-top: 12px;
+}
+
+.editorial-appendix-drawer .archive-verify-summary {
+  background: transparent;
+  border: none;
+  padding: 6px 2px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.editorial-appendix-drawer .md-section-card {
+  margin-top: 14px;
+  padding: 14px 12px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  border-radius: 8px;
+}
+
+
 
 
 

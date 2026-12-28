@@ -1966,19 +1966,23 @@
 
     const swatchesHtml =
       d.outfit_swatches && d.outfit_swatches.length
-        ? `<div class="verbatim-swatch-bar">
-             ${d.outfit_swatches
-               .map((sw) => {
-                 const lbl = String(sw.label || '').trim();
-                 const hx = String(sw.hex || '').trim();
-                 const isSameHex = !lbl || lbl.toUpperCase() === hx.toUpperCase();
-                 return `
-                 <button type="button" class="stage-swatch-pill" data-copy-hex="${esc(hx)}" style="cursor:pointer;" title="點擊複製色碼 ${esc(hx)}">
-                   <span class="swatch-dot" style="background:${esc(hx)}"></span>
-                   ${isSameHex ? `<code>${esc(hx)}</code>` : `${esc(lbl)} <code>${esc(hx)}</code>`}
-                 </button>`;
-               })
-               .join('')}
+        ? `<div class="jp-palette-strip" aria-label="今日穿搭色票">
+             <span class="jp-palette-label">PALETTE</span>
+             <div class="jp-palette-dots">
+               ${d.outfit_swatches
+                 .map((sw) => {
+                   const lbl = String(sw.label || '').trim();
+                   const hx = String(sw.hex || '').trim();
+                   const isSameHex = !lbl || lbl.toUpperCase() === hx.toUpperCase();
+                   const cleanLabel = isSameHex ? '' : lbl.replace(/\s*#[0-9a-fA-F]{3,6}/g, '').trim();
+                   return `
+                   <button type="button" class="jp-swatch-chip" data-copy-hex="${esc(hx)}" title="${esc(cleanLabel ? `${cleanLabel} (${hx})` : hx)} · 點擊複製色碼">
+                     <span class="jp-swatch-circle" style="background:${esc(hx)}"></span>
+                     ${cleanLabel ? `<span class="jp-swatch-name">${esc(cleanLabel)}</span>` : ''}
+                   </button>`;
+                 })
+                 .join('')}
+             </div>
            </div>`
         : '';
 
@@ -2021,14 +2025,16 @@
     } else if (d.photo_sync_status === 'awaiting_photo_upload') {
       filmstripHtml = `
         <div class="photo-awaiting-notice">
-          <strong>📷 圖檔同步狀態：</strong>Day ${d.day} 文字原稿已完整歸檔；待補傳原圖後自動掛載顯示。
+          <strong>圖檔同步狀態：</strong>Day ${d.day} 文字原稿已完整歸檔；待補傳原圖後自動掛載顯示。
         </div>
       `;
     }
 
     const sectionCardTone = {
-      tips_for_chad: 'md-section-card--tips',
+      outfit: 'md-section-card--lookbook',
+      tips_for_chad: 'md-section-card--letter',
       reflection: 'md-section-card--oat',
+      preview_or_summary: 'md-section-card--preview',
       tbd: 'md-section-card--oat',
       sources: 'md-section-card--oat',
       travel_db_summary: 'md-section-card--oat'
@@ -2047,36 +2053,64 @@
       basic_info: 'pill-heading--mist'
     };
 
-    const sectionsHtml = (d.sections || [])
-      .map((sec) => {
-        const cardCls = sectionCardTone[sec.kind] || '';
-        const headCls = pillTone[sec.kind] || 'pill-heading--pine';
-        const extraAction =
-          sec.kind === 'travel_db_summary'
-            ? `<button type="button" class="btn btn--sm btn--primary" data-open-travel-db="${d.day}">開 Day ${d.day} 旅遊清單 →</button>`
-            : '';
-        const swatchInsert = sec.kind === 'outfit' ? swatchesHtml : '';
-        // Weave photos inline inside narrative sections (skip photo-index table & sources so tables stay clean)
-        const allowWeave = !['photos', 'sources', 'tbd', 'travel_db_summary'].includes(sec.kind);
-        return `
-          <article class="md-section-card ${cardCls}">
-            <div class="md-section-head">
-              <div class="pill-heading ${headCls}" style="margin-bottom:0;">${esc(sec.heading)}</div>
-              ${extraAction}
-            </div>
-            ${swatchInsert}
-            <div class="md-prose">${renderMarkdownBlock(sec.markdown, allowWeave ? photoCtx : null)}</div>
-          </article>
-        `;
-      })
-      .join('');
+    // Expert Japanese Magazine Editorial Ordering:
+    // 1. Story First (timeline / narrative) -> 2. Photo Essay Spread -> 3. Outfit Lookbook -> 4. Letter / Reflection / Preview
+    // System/reference tables (photos index, travel_db_summary, sources, tbd) fold cleanly into one collapsible appendix!
+    const appendixKinds = new Set(['photos', 'travel_db_summary', 'sources', 'tbd']);
+    const storyOrder = {
+      timeline: 10,
+      basic_info: 20,
+      outfit: 30,
+      tips_for_chad: 40,
+      reflection: 50,
+      preview_or_summary: 60
+    };
 
-    // Any photos not referenced inline in prose render cleanly in a bottom Washi-Tape Polaroid gallery
+    const allSections = Array.isArray(d.sections) ? d.sections : [];
+    const mainSections = allSections
+      .filter((sec) => !appendixKinds.has(sec.kind))
+      .slice()
+      .sort((a, b) => (storyOrder[a.kind] ?? 25) - (storyOrder[b.kind] ?? 25));
+    const appendixSections = allSections.filter((sec) => appendixKinds.has(sec.kind));
+
+    const renderSectionArticle = (sec) => {
+      const cardCls = sectionCardTone[sec.kind] || '';
+      const headCls = pillTone[sec.kind] || 'pill-heading--pine';
+      const extraAction =
+        sec.kind === 'travel_db_summary'
+          ? `<button type="button" class="btn btn--sm btn--primary" data-open-travel-db="${d.day}">開 Day ${d.day} 旅遊清單 →</button>`
+          : '';
+      const swatchInsert = sec.kind === 'outfit' ? swatchesHtml : '';
+      const allowWeave = !appendixKinds.has(sec.kind);
+      return `
+        <article class="md-section-card ${cardCls}" data-section-kind="${esc(sec.kind || 'other')}">
+          <div class="md-section-head">
+            <div class="pill-heading ${headCls}" style="margin-bottom:0;">${esc(sec.heading)}</div>
+            ${extraAction}
+          </div>
+          ${swatchInsert}
+          <div class="md-prose">${renderMarkdownBlock(sec.markdown, allowWeave ? photoCtx : null)}</div>
+        </article>
+      `;
+    };
+
+    // Render story/timeline first so photoCtx.placed knows which photos were woven inline
+    const storyFirstSections = mainSections.filter((s) => (storyOrder[s.kind] ?? 25) < 30);
+    const closingSections = mainSections.filter((s) => (storyOrder[s.kind] ?? 25) >= 30);
+
+    const storyFirstHtml = storyFirstSections.map(renderSectionArticle).join('');
+    const closingHtml = closingSections.map(renderSectionArticle).join('');
+    const appendixSectionsHtml = appendixSections.map(renderSectionArticle).join('');
+
+    // Any photos not referenced inline in prose render cleanly right after the story as a Japanese Zine Photo Essay
     const remainingPhotos = dayPhotos.filter((ph) => !photoCtx.placed.has(ph.src));
     const remainingPhotosHtml = remainingPhotos.length
       ? `
         <section class="grok-photo-section grok-photo-section--extra">
-          <div class="pill-heading pill-heading--pine">📷 今日精選拍立得（${remainingPhotos.length} 張 · 點擊放大）</div>
+          <div class="jp-snap-head">
+            <span class="jp-snap-eyebrow">TODAY'S SNAPS · 今日のスナップ</span>
+            <span class="jp-snap-count">${remainingPhotos.length} 張旅拍與生活碎片</span>
+          </div>
           <div class="grok-photo-grid">
             ${remainingPhotos
               .map((ph, idx) =>
@@ -2106,7 +2140,7 @@
            <span class="day-flip-label">Day ${prevDayObj.day}${prevDayObj.short_label ? ` · ${esc(prevDayObj.short_label)}` : ''}</span>
          </button>`
       : `<button type="button" class="day-flip-btn day-flip-btn--accent" data-open-travel-db="all">
-           <span class="day-flip-dir">🗂️ 實戰攻略庫</span>
+           <span class="day-flip-dir">實戰攻略庫</span>
            <span class="day-flip-label">${totalCities} 城市 · ${totalPitfalls} 項冬季避雷</span>
          </button>`;
 
@@ -2117,11 +2151,11 @@
          </button>`
       : dayDb && dayDb.pitfalls > 0
       ? `<button type="button" class="day-flip-btn day-flip-btn--next day-flip-btn--pitfall" data-open-travel-db="${d.day}" data-open-pitfall="1">
-           <span class="day-flip-dir">🗂️ 開 Day ${d.day} 避雷清單 →</span>
-           <span class="day-flip-label">⚠️ ${dayDb.pitfalls} 項避雷 · 共 ${dayDb.total} 筆攻略</span>
+           <span class="day-flip-dir">開 Day ${d.day} 避雷清單 →</span>
+           <span class="day-flip-label">${dayDb.pitfalls} 項避雷 · 共 ${dayDb.total} 筆攻略</span>
          </button>`
       : `<button type="button" class="day-flip-btn day-flip-btn--next day-flip-btn--accent" data-flip-day="1">
-           <span class="day-flip-dir">📖 從頭重溫 →</span>
+           <span class="day-flip-dir">從頭重溫 →</span>
            <span class="day-flip-label">回到 Day 1 烏魯木齊</span>
          </button>`;
 
@@ -2139,21 +2173,26 @@
       ${filmstripHtml}
 
       <div class="md-section-stack">
-        ${sectionsHtml}
+        ${storyFirstHtml}
       </div>
 
       ${remainingPhotosHtml}
+
+      <div class="md-section-stack md-section-stack--closing">
+        ${closingHtml}
+      </div>
+
       ${dayFlipHtml}
 
-      <details class="archive-verify-drawer">
+      <details class="archive-verify-drawer editorial-appendix-drawer">
         <summary class="archive-verify-summary">
-          <span>🔒 原文歸檔與出處核驗 · Day ${d.day}（${esc(d.content_version || 'r1')} · SHA-256 <code>${esc(shaShort)}</code>）</span>
+          <span>資料附錄 · 行程查證來源與原稿備忘（Day ${d.day}）</span>
           <span class="archive-verify-toggle">展開 ▾</span>
         </summary>
         <div class="archive-verify-body">
-          <div class="verbatim-lock-meta">
-            <span class="status-badge status-badge--moss">✓ Grok Bot 原稿一字不改歸檔</span>
-            <span>來源檔：<code>${esc(d.raw_archive_path || '')}</code></span>
+          ${appendixSectionsHtml}
+          <div class="verbatim-lock-meta" style="margin-top:14px;">
+            <span class="status-badge status-badge--moss">✓ 原稿完整歸檔（SHA-256 ${esc(shaShort)}）</span>
           </div>
           ${
             d.meta?.disclaimer
@@ -2453,20 +2492,22 @@
 
   function renderFooter() {
     const m = state.diary.meta;
-    const dna = state.engine.data.immutable_dna;
-    const ageInfo = state.engine.getLivingAge();
+    const params = new URLSearchParams(window.location.search);
+    const showAdmin = params.get('admin') === '1' || params.get('studio') === '1';
+    document.querySelectorAll('.is-admin-only').forEach((el) => {
+      el.hidden = !showAdmin;
+    });
     document.getElementById('footer-root').innerHTML = `
-      <div class="colophon-eyebrow">COLOPHON · 製作與查證紀錄</div>
+      <div class="colophon-eyebrow">DANDAN TECHO · XINJIANG WINTER 2027</div>
       <div class="footer-sync-bar">
-        <span class="colophon-meta-item" id="footer-date-sync">${esc(t('footer_sync_label'))} ${esc(m.updated_date)}</span>
+        <span class="colophon-meta-item" id="footer-date-sync">蛋蛋ちゃん の 新疆冬旅手帳</span>
         <span class="colophon-sep">·</span>
-        <span class="colophon-meta-item">實景查證 ${esc(m.verified_date)}</span>
+        <span class="colophon-meta-item">北疆與伊犁實景紀錄</span>
         <span class="colophon-sep">·</span>
-        <span class="colophon-meta-item">?id=${esc(dna.id)}（${esc(ageInfo.displayAgeText)}）</span>
+        <span class="colophon-meta-item">更新 ${esc(m.updated_date)}</span>
       </div>
       <p class="colophon-note">
-        蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創成長型角色（11 月 2 日出生，現齡 ${esc(ageInfo.displayAgeText)}，未滿 18 歲唔飲酒，隨真實時間成長至 20 歲定型）。
-        本手帳完整保留 <strong>Grok Bot 蛋蛋</strong>實寫原稿（SHA-256 唯讀歸檔，絕不代寫）並同步抽取實戰攻略庫；基準圖僅存後台供 AI 生圖鎖臉，前台專注純粹閱讀體驗。
+        把冬日裡踩過的雪、喝過的熱鹹奶茶、遇見的藍冰與街角光影，一頁一頁好好收進手帳裡。
       </p>
     `;
   }
