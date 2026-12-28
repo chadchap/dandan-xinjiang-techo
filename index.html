@@ -13,31 +13,34 @@
   <meta property="og:image" content="https://chadchap.github.io/dandan-xinjiang-techo/assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;600&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FCF9F2' stroke='%233A5F4B' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='9' fill='%23C2C2C6'/%3E%3Ccircle cx='16' cy='17' r='6.5' fill='%23F1D2C2'/%3E%3Ccircle cx='13.8' cy='16.6' r='1.1' fill='%236E5A4E'/%3E%3Ccircle cx='18.2' cy='16.6' r='1.1' fill='%236E5A4E'/%3E%3Ccircle cx='18.5' cy='18.8' r='0.5' fill='%235A453D'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./css/techo.css" />
 </head>
 <body>
+  <!-- Full-Screen MP4 Covering Page (Plays full viewport -> auto-enters Techo on ended) -->
+  <div class="cover-splash-stage" id="cover-splash-stage" role="dialog" aria-modal="true" aria-label="新疆篇全屏封面影片"></div>
+
   <main class="app-shell">
-    <!-- Top Utility Bar -->
+    <!-- Top Editorial Running Header -->
     <nav class="top-bar" aria-label="手帳導覽與語言切換">
       <div class="top-bar-left">
         <span class="book-tab" id="book-tab">Day 9 · 2/27</span>
-        <span class="prev-book-chip" id="prev-book-chip">Day 1–9 連續收錄 · dandan_01</span>
+        <span class="prev-book-chip" id="prev-book-chip">新疆第 2 本 · 12 日環線</span>
       </div>
       <div class="lang-switcher" id="lang-switcher" role="group" aria-label="語言切換"></div>
     </nav>
 
-    <!-- Xinjiang Cover Video Hero (9:16 Vertical Reel + Soft Japanese Techo Editorial Cover) -->
-    <section id="cover-hero-root" class="cover-hero-section" aria-label="新疆篇封面影片與手帳總覽"></section>
+    <!-- Compact Editorial Masthead (Replay Full-Screen Cover Film) -->
+    <section id="cover-hero-root" class="cover-hero-section" aria-label="新疆篇刊頭與重播封面"></section>
 
-    <!-- v4.3 Primary Mode Switch: Verbatim Diary vs Personal Travel Database -->
-    <div class="view-mode-bar" id="view-mode-bar" role="tablist" aria-label="手帳與個人旅遊資料庫切換">
+    <!-- Primary Editorial Mode Switch -->
+    <div class="view-mode-bar" id="view-mode-bar" role="tablist" aria-label="手帳與實戰攻略庫切換">
       <button type="button" class="view-mode-btn is-active" id="tab-mode-diary" data-view-mode="diary" role="tab" aria-selected="true">
-        📖 蛋蛋原汁原味手帳
+        蛋蛋原汁原味手帳
       </button>
       <button type="button" class="view-mode-btn" id="tab-mode-travel-db" data-view-mode="travel-db" role="tab" aria-selected="false">
-        🗂️ 實戰攻略庫
+        實戰攻略庫
       </button>
     </div>
 
@@ -47,12 +50,11 @@
     <!-- Personal Travel Database View (shown when view=travel-db) -->
     <section class="techo-sheet travel-db-sheet" id="travel-db-root" aria-label="個人旅遊資料庫" style="display:none;"></section>
 
-    <!-- Main Soft Japanese Techo Notebook Sheet (Authentic Grok Bot Reading Order) -->
+    <!-- Main Soft Japanese Techo Notebook Sheet (Editorial Magazine Pacing) -->
     <section class="techo-sheet" id="diary-sheet-root">
-      <div class="washi-tape-row">
-        <span class="washi-strip washi-strip--pine" aria-hidden="true"></span>
-        <span class="date-sync-pill" id="header-date-sync">更新 2026-12-24 · 查證 2026-12-24</span>
-        <span class="washi-strip washi-strip--mustard" aria-hidden="true"></span>
+      <div class="editorial-folio-bar">
+        <span class="editorial-folio-left">XINJIANG · FIELD NOTE</span>
+        <span class="editorial-folio-date" id="header-date-sync">查證 2026-12-27</span>
       </div>
 
       <!-- Header, Pilot Banner (if pilot), Tags & DanDan Intro Speech -->

@@ -4145,5 +4145,1388 @@ a {
   justify-content: center;
 }
 
+/* ==========================================================================
+   v5.0 Full-Screen MP4 Covering Page + 5-Director Editorial Magazine Polish
+   ========================================================================== */
+:root {
+  --font-serif: 'Shippori Mincho', 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body.is-splash-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ---------- 1. Cinema Cover Splash Stage (Kenji Motion Spec) ---------- */
+.cover-splash-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 2200;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #141614;
+  color: #FCF9F2;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cover-splash-stage.is-open {
+  display: flex;
+}
+
+.cover-splash-stage.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.splash-ambient-bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(0.82) brightness(0.42);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+.splash-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(20, 22, 20, 0.22), rgba(14, 16, 14, 0.78));
+  z-index: 1;
+}
+
+.splash-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+  background: linear-gradient(180deg, rgba(12, 11, 10, 0.44) 0%, rgba(12, 11, 10, 0) 100%);
+}
+
+/* Mobile hides issue pill to keep top bar ultra-clean (Kenji spec) */
+.splash-issue-pill {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(252, 249, 242, 0.82);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.38);
+  border: 1px solid rgba(252, 249, 242, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  white-space: nowrap;
+}
+
+.splash-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.splash-glass-btn {
+  appearance: none;
+  border: 1px solid rgba(252, 249, 242, 0.26);
+  background: rgba(18, 18, 18, 0.38);
+  color: #FCF9F2;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.splash-glass-btn:hover {
+  background: rgba(58, 95, 75, 0.82);
+  border-color: rgba(252, 249, 242, 0.55);
+}
+
+.splash-glass-btn--skip {
+  background: rgba(252, 249, 242, 0.14);
+  border-color: rgba(252, 249, 242, 0.42);
+}
+
+.splash-cinema-layout {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-video-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141614;
+}
+
+.splash-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-video-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(12, 11, 10, 0.82) 0%,
+    rgba(12, 11, 10, 0.36) 24%,
+    transparent 52%
+  );
+}
+
+.splash-play-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: none;
+  appearance: none;
+  border: 1px solid rgba(252, 249, 242, 0.55);
+  background: rgba(18, 18, 18, 0.62);
+  color: #FCF9F2;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.splash-play-fallback.is-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.splash-mobile-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 16px 20px calc(env(safe-area-inset-bottom) + 14px);
+}
+
+.splash-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(244, 239, 230, 0.78);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.splash-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.54rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.03em;
+  color: #FCF9F2;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  text-wrap: balance;
+}
+
+.splash-title-sub {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 500;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #E2BE79;
+  letter-spacing: 0.06em;
+  vertical-align: baseline;
+}
+
+.splash-mobile-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.splash-inline-track {
+  flex: 1 1 auto;
+  height: 2px;
+  background: rgba(252, 249, 242, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C88D32, #F4DFB0);
+  transition: width 0.22s linear;
+}
+
+.splash-timer-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(244, 239, 230, 0.85);
+  flex: 0 0 auto;
+}
+
+.splash-desktop-editorial {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .splash-topbar {
+    justify-content: space-between;
+    padding: 18px 28px 12px;
+  }
+
+  .splash-issue-pill {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Single clear CTA on desktop: hide top-right skip pill */
+  #btn-splash-skip {
+    display: none;
+  }
+
+  .splash-cinema-layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 40px 36px;
+    gap: 56px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .splash-video-shell {
+    flex: 0 0 auto;
+    height: min(84dvh, 760px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    border: 1px solid rgba(252, 249, 242, 0.16);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+  }
+
+  .splash-video-vignette {
+    background: linear-gradient(to top, rgba(12, 11, 10, 0.32) 0%, transparent 28%);
+  }
+
+  .splash-mobile-overlay {
+    display: none;
+  }
+
+  .splash-desktop-editorial {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 400px;
+    gap: 16px;
+  }
+
+  .splash-ed-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: #E2BE79;
+  }
+
+  .splash-ed-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #FCF9F2;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+
+  .splash-ed-title span {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: rgba(244, 239, 230, 0.78);
+    letter-spacing: 0.08em;
+  }
+
+  .splash-ed-hairline {
+    width: 48px;
+    height: 1px;
+    background: rgba(226, 190, 121, 0.52);
+    margin: 2px 0;
+  }
+
+  .splash-ed-lead {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.85;
+    letter-spacing: 0.03em;
+    color: rgba(244, 239, 230, 0.84);
+    text-wrap: pretty;
+  }
+
+  .splash-ed-meta-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: rgba(244, 239, 230, 0.68);
+    padding: 8px 0;
+    border-top: 1px solid rgba(252, 249, 242, 0.14);
+    border-bottom: 1px solid rgba(252, 249, 242, 0.14);
+    width: 100%;
+  }
+
+  .splash-ed-progress-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .splash-ed-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: rgba(244, 239, 230, 0.78);
+  }
+
+  .splash-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C88D32;
+    box-shadow: 0 0 0 3px rgba(200, 141, 50, 0.25);
+  }
+
+  .splash-ed-enter-btn {
+    appearance: none;
+    margin-top: 4px;
+    border: 1px solid rgba(252, 249, 242, 0.36);
+    background: #3A5F4B;
+    color: #FCF9F2;
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .splash-ed-enter-btn:hover {
+    background: #4E7E5F;
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------- 2. Editorial Running Header, Masthead & Mode Tabs (Reina + Elena) ---------- */
+.app-shell {
+  padding-bottom: 96px;
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 960px;
+  }
+}
+
+.top-bar {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-hair);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 2px 10px;
+  margin-bottom: 14px;
+}
+
+.book-tab {
+  background: transparent;
+  border: none;
+  color: var(--accent-pine);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.prev-book-chip {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--line-hair);
+  border-radius: 0;
+  padding: 0 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.lang-switcher {
+  background: transparent;
+  border: none;
+  padding: 0;
+  gap: 2px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  padding: 4px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.lang-btn.is-active {
+  background: transparent;
+  color: var(--accent-pine);
+  border-bottom-color: var(--accent-pine);
+  box-shadow: none;
+}
+
+/* Minimal Editorial Masthead */
+.cover-hero-section {
+  margin-bottom: 14px;
+}
+
+.editorial-masthead-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-hair);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 2px 16px;
+}
+
+.masthead-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.masthead-brand-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.masthead-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.masthead-title {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 3.8vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: var(--ink-charcoal);
+  text-wrap: balance;
+}
+
+.masthead-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.masthead-dot {
+  opacity: 0.45;
+}
+
+.masthead-inline-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  border-bottom: 1px solid rgba(196, 91, 77, 0.35);
+  cursor: pointer;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.masthead-inline-link:hover {
+  border-bottom-color: var(--accent-terracotta);
+  opacity: 0.85;
+}
+
+.masthead-reel-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 92px;
+  height: 62px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line-hair);
+  padding: 0;
+  background: #232725;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(44, 48, 46, 0.08);
+}
+
+.masthead-reel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: brightness(0.9);
+  transition: transform 0.24s ease, filter 0.24s ease;
+}
+
+.masthead-reel-thumb:hover img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+.masthead-reel-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.72) 0%, rgba(12, 11, 10, 0.12) 52%, transparent 100%);
+}
+
+.masthead-reel-play {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  top: auto;
+  display: block;
+  text-align: left;
+  padding: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #FCF9F2;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Primary Editorial Mode Switch: underline tabs instead of heavy boxes */
+.view-mode-bar {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line-hair);
+  margin-bottom: 16px;
+  padding: 0 2px;
+}
+
+.view-mode-btn {
+  flex: 0 0 auto;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 0;
+  padding: 8px 2px 10px;
+  margin-bottom: -1px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: none;
+}
+
+.view-mode-btn.is-active {
+  background: transparent;
+  border-bottom-color: var(--accent-pine);
+  color: var(--ink-charcoal);
+}
+
+/* Editorial Folio Bar (Replaces Washi Tape Row) */
+.editorial-folio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line-hair);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.editorial-folio-left {
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editorial-folio-date {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. CJK Magazine Typography & Flattened Sections (Lin Yan + Reina) ---------- */
+.techo-sheet {
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  box-shadow: 0 10px 30px rgba(44, 48, 46, 0.04);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.md-section-stack {
+  gap: 0;
+}
+
+.md-section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-hair);
+  border-radius: 0;
+  padding: 26px 0 8px;
+  margin-top: 26px;
+  overflow: visible;
+}
+
+.md-section-card:first-child {
+  border-top: none;
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.md-section-card--tips {
+  background: var(--card-oat);
+  border: none;
+  border-left: 2.5px solid var(--accent-mustard);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 18px;
+  margin-top: 28px;
+}
+
+.md-section-card--oat {
+  background: rgba(244, 239, 230, 0.6);
+  border: none;
+  border-left: 2.5px solid var(--accent-pine);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 18px;
+  margin-top: 28px;
+}
+
+/* Turn loud pill-headings into refined magazine eyebrows */
+.md-section-head {
+  margin-bottom: 14px;
+}
+
+.md-section-head .pill-heading {
+  background: transparent;
+  color: var(--accent-pine);
+  border: none;
+  border-left: 2.5px solid var(--accent-pine);
+  border-radius: 0;
+  padding: 1px 0 1px 10px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: none;
+}
+
+.md-section-head .pill-heading--mustard {
+  color: #8E5F16;
+  border-left-color: var(--accent-mustard);
+}
+
+.md-section-head .pill-heading--mist {
+  color: var(--accent-mist);
+  border-left-color: var(--accent-mist);
+}
+
+.md-section-head .pill-heading--terracotta {
+  color: var(--accent-terracotta);
+  border-left-color: var(--accent-terracotta);
+}
+
+/* Prose typography: comfortable book measure & rhythm */
+.md-prose {
+  font-size: clamp(15px, 1vw, 16px);
+  line-height: 1.88;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt" 1;
+  text-wrap: pretty;
+  color: var(--ink-charcoal);
+}
+
+@media (min-width: 900px) {
+  .md-prose {
+    line-height: 1.92;
+  }
+
+  .md-prose > p,
+  .md-prose > ul,
+  .md-prose > ol,
+  .md-prose > blockquote,
+  .md-prose > h3.md-h3-slot {
+    max-width: 38em;
+  }
+}
+
+.md-prose p {
+  margin: 0 0 1.1em;
+}
+
+.md-prose h3.md-h3-slot {
+  margin: 28px 0 12px;
+  padding: 4px 0 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-hair);
+  border-radius: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--ink-charcoal);
+  text-wrap: balance;
+}
+
+.md-prose h3.md-h3-slot .md-h3-text {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* Time badge: crisp mono terracotta underline, no loud red box */
+.md-time-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 0 1px;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(196, 91, 77, 0.45);
+  border-radius: 0;
+  color: var(--accent-terracotta);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.md-prose ul {
+  list-style: none;
+  padding-left: 1.15em;
+}
+
+.md-prose ul > li {
+  position: relative;
+  margin-bottom: 0.65em;
+}
+
+.md-prose ul > li::before {
+  content: "–";
+  position: absolute;
+  left: -1.1em;
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+.md-prose strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 78%, rgba(200, 141, 50, 0.24) 78%);
+  padding: 0 1px;
+}
+
+.md-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+  border-radius: 0;
+}
+
+.md-prose blockquote {
+  background: var(--card-oat);
+  border-left: 2.5px solid var(--accent-mustard);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+
+.day-quick-lookup-bar {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-hair);
+  border-bottom: 1px solid var(--line-hair);
+  border-radius: 0;
+  padding: 10px 0;
+  margin: 14px 0 18px;
+}
+
+/* ---------- 4. Archival Photo Plates & Contact Sheet (Claire Curator Spec) ---------- */
+.photo-filmstrip-section {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-hair);
+  border-bottom: 1px solid var(--line-hair);
+  border-radius: 0;
+  padding: 16px 0 18px;
+  margin: 18px 0 22px;
+}
+
+.photo-filmstrip-head {
+  margin-bottom: 12px;
+}
+
+.photo-filmstrip-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.photo-filmstrip {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  padding-right: 18px;
+}
+
+@media (min-width: 760px) {
+  .photo-filmstrip--few {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-right: 0;
+  }
+}
+
+.filmstrip-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+.filmstrip-thumb {
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(44, 48, 46, 0.1);
+  aspect-ratio: 4 / 3;
+  background: var(--card-oat);
+}
+
+.filmstrip-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 2px 2px;
+}
+
+.filmstrip-time {
+  position: static;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.filmstrip-cap {
+  padding: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-charcoal);
+  line-height: 1.38;
+}
+
+/* Archival Polaroid / Print Plate */
+.photo-polaroid {
+  background: #FFFEFA;
+  border: 1px solid #EAE3D5;
+  border-radius: 4px;
+  padding: 10px 10px 14px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(44, 48, 46, 0.055);
+}
+
+.polaroid-tape {
+  opacity: 0.5;
+  transform: translateX(-50%) rotate(-1.5deg);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 24%, 97% 50%, 100% 78%, 97% 100%, 3% 98%, 0% 74%, 3% 48%, 0% 22%);
+}
+
+.polaroid-img-wrap {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(44, 48, 46, 0.07);
+}
+
+.polaroid-img-wrap img {
+  border-radius: 2px;
+}
+
+.photo-caption {
+  font-weight: 500;
+  color: var(--ink-charcoal);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.polaroid-meta-row {
+  margin-top: 6px;
+}
+
+.photo-tag {
+  background: transparent;
+  border: 1px solid var(--line-hair);
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.photo-tag--composite {
+  background: transparent;
+  border-color: rgba(196, 91, 77, 0.35);
+  color: var(--accent-terracotta);
+}
+
+.photo-tag--real {
+  background: transparent;
+  border-color: rgba(58, 95, 75, 0.35);
+  color: var(--accent-pine);
+}
+
+.photo-credit-text,
+.photo-credit-link {
+  font-size: 11px;
+  color: #8A8E88;
+}
+
+/* ---------- 5. Refined Floating Quick-Nav Dock (Reina Spec) ---------- */
+.floating-techo-dock {
+  padding: 6px 12px;
+  gap: 6px;
+  box-shadow: 0 8px 22px rgba(44, 48, 46, 0.1);
+}
+
+.floating-dock-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+/* ---------- 6. Luxury Travel DB Cards & Editorial Colophon (Elena Spec) ---------- */
+.db-compact-header {
+  border-bottom: 1px solid var(--line-hair);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.db-compact-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.db-compact-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.db-filter-pill,
+.db-pitfall-pill {
+  background: transparent;
+  border: 1px solid var(--line-hair);
+  font-weight: 600;
+}
+
+.db-record-card {
+  background: #FFFEFA;
+  border: 1px solid var(--line-hair);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(44, 48, 46, 0.035);
+}
+
+.db-record-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.db-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-pine);
+  flex: 0 0 auto;
+}
+
+.db-eyebrow-dot--terracotta { background: var(--accent-terracotta); }
+.db-eyebrow-dot--mustard { background: var(--accent-mustard); }
+.db-eyebrow-dot--mist { background: var(--accent-mist); }
+.db-eyebrow-dot--moss { background: var(--accent-moss); }
+
+.db-record-title {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 4px 0 10px;
+}
+
+.db-kv-list {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-hair);
+  border-radius: 0;
+  padding: 10px 0 4px;
+  gap: 6px;
+}
+
+.db-pitfall-callout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--card-oat);
+  border-left: 2.5px solid var(--accent-mustard);
+  border-radius: 0 6px 6px 0;
+}
+
+.db-pitfall-callout--warn {
+  background: rgba(196, 91, 77, 0.06);
+  border-left-color: var(--accent-terracotta);
+}
+
+.db-pitfall-callout-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-terracotta);
+  margin-bottom: 3px;
+}
+
+.db-pitfall-callout-body {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ink-charcoal);
+}
+
+/* Editorial Colophon Footer */
+.techo-footer {
+  border-top: 1px solid var(--line-hair);
+  padding-top: 20px;
+  margin-top: 28px;
+}
+
+.colophon-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.footer-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.colophon-sep {
+  opacity: 0.4;
+}
+
+.colophon-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   v5.0 r3 Precision Polish (All 5 Directors -> 9.0+ Target)
+   ========================================================================== */
+
+/* 1. Elena: Fix 375px Travel DB right-edge clipping + footer safe clearance */
+.app-shell {
+  padding-bottom: 120px;
+}
+
+.travel-db-sheet,
+.db-card-grid,
+.db-record-card,
+.db-kv-list,
+.db-kv-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.db-card-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.db-record-card {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.db-record-title,
+.db-pitfall-callout-body {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.db-kv-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.db-kv-k {
+  min-width: 0;
+}
+
+.db-kv-v {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.db-city-pill {
+  background: transparent;
+  border: 1px solid var(--line-hair);
+  color: var(--ink-muted);
+  font-weight: 500;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+
+/* 2. Lin Yan: Remove orphan dash on memo/callout/reflection items & flatten heavy callout pill */
+.md-prose ul.md-list li.md-memo-item::before,
+.md-prose ul.md-list li.md-callout-item::before,
+.md-prose ul.md-list li.md-reflection-item::before {
+  display: none;
+  content: none;
+}
+
+.md-prose ul.md-list li.md-callout-item,
+.md-prose ul.md-list li.md-reflection-item {
+  margin-left: 0;
+  padding: 11px 14px;
+  border-radius: 0 6px 6px 0;
+}
+
+.md-prose ul.md-list li.md-memo-item > strong:first-child,
+.md-prose ul.md-list li.md-callout-item > strong:first-child,
+.md-prose ul.md-list li.md-reflection-item > strong:first-child {
+  display: inline;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-right: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-pine);
+}
+
+.md-prose ul.md-list li.md-callout-item > strong:first-child {
+  color: var(--accent-terracotta);
+}
+
+/* 3. Claire: Archival plate caption weight, borderless meta row, full credit wrap, crisp filmstrip head */
+.photo-polaroid .photo-caption {
+  font-weight: 500;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  margin: 0 0 6px;
+}
+
+.polaroid-meta-row {
+  border-top: none;
+  padding-top: 2px;
+  margin-top: 4px;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.polaroid-meta-row .photo-tag {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.polaroid-meta-row .photo-credit-link,
+.polaroid-meta-row .photo-credit-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  max-width: none;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #8A8E88;
+}
+
+.photo-filmstrip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.photo-filmstrip-title,
+.photo-filmstrip-hint {
+  white-space: nowrap;
+  font-size: 0.65rem;
+}
+
+/* 4. Kenji bonus: Shift replay thumb framing slightly higher away from chin */
+.masthead-reel-thumb img {
+  object-position: center 10%;
+}
+
+/* 5. Reina: Desktop >= 1024px asymmetric magazine text-and-photo spread */
+@media (min-width: 1024px) {
+  .techo-sheet {
+    padding: 34px 48px 42px;
+  }
+
+  .md-prose > p,
+  .md-prose > ul,
+  .md-prose > ol,
+  .md-prose > blockquote,
+  .md-prose > h3.md-h3-slot {
+    max-width: 100%;
+  }
+
+  .md-section-card::after,
+  .md-prose::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .md-prose h3.md-h3-slot {
+    clear: both;
+  }
+
+  .md-prose .md-inline-photo-group:not(.md-inline-photo-group--multi) {
+    float: right;
+    width: 340px;
+    max-width: 44%;
+    margin: 2px 0 22px 34px;
+    clear: right;
+  }
+
+  .md-prose .md-inline-photo-group:not(.md-inline-photo-group--multi) .photo-polaroid {
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+
+  .md-prose ul.md-list li.md-memo-item,
+  .md-prose ul.md-list li.md-callout-item,
+  .md-prose ul.md-list li.md-reflection-item {
+    display: flow-root;
+  }
+}
+
+
+
+
 
 

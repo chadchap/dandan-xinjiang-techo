@@ -293,18 +293,39 @@
     });
   }
 
-  function renderCoverHero() {
-    const root = document.getElementById('cover-hero-root');
-    if (!root || !state.daysIndex) return;
-
-    const media = state.daysIndex.cover_media || {
+  function getCoverMediaConfig() {
+    return state.daysIndex?.cover_media || {
       video_src: './assets/media/xinjiang-cover-v1.mp4',
       poster_src: './assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg',
-      title: '新疆冬季環線封面影片 v1（15 秒直式手帳 Reel）',
+      title: '《蛋蛋ちゃん の 手帳・新疆篇》',
       grok_book1_url: 'https://sunny-ember-r4ad4r.pages.grok.bot/',
       grok_book2_url: 'https://2-day-5-6lc5.pages.grok.bot/',
       total_photos: 40
     };
+  }
+
+  function dismissCoverSplash(reason) {
+    const stage = document.getElementById('cover-splash-stage');
+    if (!stage || !state.splashOpen) return;
+    state.splashOpen = false;
+    state.splashDismissedReason = reason || 'skip';
+    const vid = document.getElementById('cover-splash-video');
+    if (vid) {
+      try { vid.pause(); } catch (_e) {}
+    }
+    stage.classList.add('is-leaving');
+    document.body.classList.remove('is-splash-locked');
+    setTimeout(() => {
+      stage.classList.remove('is-open', 'is-leaving');
+      stage.innerHTML = '';
+    }, 640);
+  }
+
+  function openCoverSplash(opts) {
+    const stage = document.getElementById('cover-splash-stage');
+    if (!stage || !state.daysIndex) return;
+    const o = opts || {};
+    const media = getCoverMediaConfig();
     const timeline = getTimelineDays();
     const maxDay = timeline.reduce((mx, d) => Math.max(mx, Number(d.day || 0)), 1);
     const totalPhotos =
@@ -312,175 +333,217 @@
         ? media.total_photos
         : timeline.reduce((sum, d) => sum + Number(d.photo_count || 0), 0);
     const dbStats = state.travelDb?.stats || {};
-    const desiredMode = state.coverCollapsed ? 'collapsed' : 'expanded';
 
-    if (state.coverRenderedState === desiredMode && root.children.length > 0) {
-      return;
-    }
-    state.coverRenderedState = desiredMode;
+    state.splashOpen = true;
+    state.splashMuted = o.unmuted ? false : true;
+    document.body.classList.add('is-splash-locked');
+    stage.classList.remove('is-leaving');
+    stage.classList.add('is-open');
 
-    if (state.coverCollapsed) {
-      root.innerHTML = `
-        <div class="cover-hero-card cover-hero-card--collapsed">
-          <div class="cover-collapsed-bar">
-            <span><strong>🎬 《蛋蛋ちゃん の 手帳・新疆篇》</strong> · 15 秒封面片 · Day 1–${maxDay} · ${totalPhotos} 張實拍</span>
-            <button type="button" class="btn btn--sm btn--primary" id="btn-toggle-cover-hero">展開封面 ▼</button>
-          </div>
+    stage.innerHTML = `
+      <div class="splash-ambient-bg" style="background-image:url('${esc(media.poster_src)}');" aria-hidden="true"></div>
+      <div class="splash-ambient-scrim" aria-hidden="true"></div>
+
+      <div class="splash-topbar">
+        <div class="splash-issue-pill">XINJIANG WINTER TECHO · VOL. 01</div>
+        <div class="splash-top-controls">
+          <button type="button" class="splash-glass-btn splash-glass-btn--mute" id="btn-splash-mute" aria-label="切換封面影片聲音">
+            ${state.splashMuted ? '🔇 開啟配樂' : '🔊 靜音'}
+          </button>
+          <button type="button" class="splash-glass-btn splash-glass-btn--skip" id="btn-splash-skip">
+            進入手帳 →
+          </button>
         </div>
-      `;
-      document.getElementById('btn-toggle-cover-hero').addEventListener('click', () => {
-        state.coverCollapsed = false;
-        renderCoverHero();
-      });
-      return;
-    }
+      </div>
 
-    root.innerHTML = `
-      <div class="cover-hero-card">
-        <div class="cover-card-top-bar">
-          <span class="section-eyebrow" style="margin:0;">XINJIANG WINTER TECHO · 2027</span>
-          <button type="button" class="btn btn--sm cover-collapse-btn" id="btn-toggle-cover-hero">收起 ▲</button>
-        </div>
-
-        <div class="cover-hero-grid">
-          <div class="cover-reel-frame" id="cover-reel-frame" title="點擊影片暫停／繼續播放">
-            <video id="cover-hero-video"
-                   class="cover-reel-video"
-                   src="${esc(media.video_src)}"
-                   poster="${esc(media.poster_src)}"
-                   autoplay
-                   ${state.coverMuted ? 'muted' : ''}
-                   loop
-                   playsinline
-                   preload="metadata"></video>
-            <div class="cover-reel-badge">
-              <span class="cover-reel-pill">新疆冬旅 Reel</span>
-            </div>
-            <div class="cover-reel-paused-indicator ${state.coverPaused ? 'is-visible' : ''}" id="cover-paused-indicator" aria-hidden="true">▶</div>
-            <div class="cover-reel-controls">
-              <button type="button" class="cover-reel-ctrl-btn cover-reel-ctrl-btn--play" id="btn-cover-play" aria-label="播放或暫停封面影片">
-                ${state.coverPaused ? '▶ 播放' : '⏸ 暫停'}
-              </button>
-              <button type="button" class="cover-reel-ctrl-btn cover-reel-ctrl-btn--mute" id="btn-cover-mute" aria-label="切換封面影片聲音">
-                ${state.coverMuted ? '🔇 開聲' : '🔊 靜音'}
-              </button>
-            </div>
-          </div>
-
-          <div class="cover-editorial-col">
-            <div>
-              <h2 class="cover-title">《蛋蛋ちゃん の 手帳・新疆篇》</h2>
-              <p class="cover-subtitle">
-                2027-02-19 → 03-02 北疆＋伊犁 12 日冬季環線手帳。由烏魯木齊、禾木粉雪、喀納斯冰湖一路寫到賽里木湖藍冰與伊寧老城。
-              </p>
-            </div>
-
-            <!-- Compact 2x2 mobile KPI grid / airy desktop strip -->
-            <div class="cover-kpi-strip" aria-label="旅程速覽數據">
-              <span class="cover-kpi-item"><strong>Day 1–${maxDay}</strong> 已收錄</span>
-              <span class="cover-kpi-dot" aria-hidden="true">·</span>
-              <span class="cover-kpi-item"><strong>${totalPhotos} 張</strong> 實景合拍</span>
-              <span class="cover-kpi-dot" aria-hidden="true">·</span>
-              <span class="cover-kpi-item"><strong>${dbStats.cities || 9} 城市</strong> ${dbStats.total_records || 0} 攻略</span>
-              <span class="cover-kpi-dot" aria-hidden="true">·</span>
-              <span class="cover-kpi-item cover-kpi-warn"><strong>${dbStats.pitfalls || 0} 項</strong> 冬季避雷</span>
-            </div>
-
-            <div class="cover-actions-row">
-              <button type="button" class="btn btn--sm btn--primary" data-cover-jump-day="${maxDay}">📖 睇 Day ${maxDay} 伊寧</button>
-              <button type="button" class="btn btn--sm" data-cover-jump-day="8">❄️ Day 8 藍冰</button>
-              <button type="button" class="btn btn--sm btn--danger" id="btn-cover-open-pitfalls">⚠️ 避雷清單</button>
+      <div class="splash-cinema-layout">
+        <div class="splash-video-shell" id="splash-video-shell">
+          <video id="cover-splash-video"
+                 class="splash-video-el"
+                 src="${esc(media.video_src)}"
+                 poster="${esc(media.poster_src)}"
+                 autoplay
+                 ${state.splashMuted ? 'muted' : ''}
+                 playsinline
+                 preload="auto"></video>
+          <div class="splash-video-vignette" aria-hidden="true"></div>
+          <button type="button" class="splash-play-fallback" id="btn-splash-play-fallback" aria-label="點擊播放封面影片">
+            ▶ 播放 15 秒封面片
+          </button>
+          <div class="splash-mobile-overlay">
+            <div class="splash-kicker">XINJIANG 2027 · DAY 1–${maxDay} · ${totalPhotos} STILLS</div>
+            <h1 class="splash-title">蛋蛋ちゃん の 手帳 <span class="splash-title-sub">新疆冬旅篇</span></h1>
+            <div class="splash-mobile-progress-row">
+              <div class="splash-inline-track" aria-hidden="true">
+                <div class="splash-progress-fill" id="splash-progress-fill-mobile"></div>
+              </div>
+              <span class="splash-timer-mono" id="splash-timer-mono">00:15</span>
             </div>
           </div>
         </div>
 
-        <div class="cover-sources-row">
-          <a href="${esc(media.grok_book1_url)}" target="_blank" rel="noopener noreferrer">第 1 本原頁 ↗</a>
-          <a href="${esc(media.grok_book2_url)}" target="_blank" rel="noopener noreferrer">第 2 本原頁 ↗</a>
-          <a href="./assets/media/xinjiang-cover-v1.mp4" target="_blank" rel="noopener noreferrer">下載封面片 ↗</a>
-        </div>
+        <aside class="splash-desktop-editorial" aria-label="封面誌簡介">
+          <div class="splash-ed-eyebrow">ISSUE 01 · NORTHERN XINJIANG &amp; ILI</div>
+          <h1 class="splash-ed-title">蛋蛋ちゃん の 手帳<br/><span>新疆冬旅篇</span></h1>
+          <div class="splash-ed-hairline" aria-hidden="true"></div>
+          <p class="splash-ed-lead">
+            由烏魯木齊紅眼落地、禾木粉雪木屋、喀納斯冰湖，一路跨過賽里木湖藍冰與果子溝大橋，寫到伊寧六星街藍窗框。
+          </p>
+          <div class="splash-ed-meta-mono">
+            0${maxDay} DAYS &nbsp;·&nbsp; ${totalPhotos} STILLS &nbsp;·&nbsp; ${dbStats.cities || 9} CITIES &nbsp;·&nbsp; ${dbStats.pitfalls || 47} TIPS
+          </div>
+          <div class="splash-ed-progress-wrap">
+            <div class="splash-ed-hint">
+              <span class="splash-live-dot" aria-hidden="true"></span>
+              <span id="splash-desktop-timer">封面影片播放中 · 播完自動翻開手帳</span>
+            </div>
+            <div class="splash-inline-track" aria-hidden="true">
+              <div class="splash-progress-fill" id="splash-progress-fill-desktop"></div>
+            </div>
+          </div>
+          <button type="button" class="splash-ed-enter-btn" id="btn-splash-desktop-enter">
+            立即翻開手帳 →
+          </button>
+        </aside>
       </div>
     `;
 
-    const videoEl = document.getElementById('cover-hero-video');
-    const playBtn = document.getElementById('btn-cover-play');
-    const muteBtn = document.getElementById('btn-cover-mute');
-    const pausedInd = document.getElementById('cover-paused-indicator');
+    const videoEl = document.getElementById('cover-splash-video');
+    const muteBtn = document.getElementById('btn-splash-mute');
+    const skipBtn = document.getElementById('btn-splash-skip');
+    const desktopEnterBtn = document.getElementById('btn-splash-desktop-enter');
+    const fallbackBtn = document.getElementById('btn-splash-play-fallback');
+    const fillMob = document.getElementById('splash-progress-fill-mobile');
+    const fillDesk = document.getElementById('splash-progress-fill-desktop');
+    const timerMono = document.getElementById('splash-timer-mono');
+    const desktopTimer = document.getElementById('splash-desktop-timer');
 
-    const toggleVideoPlay = () => {
-      if (!videoEl) return;
-      if (videoEl.paused) {
-        videoEl.play().catch(() => {});
-        state.coverPaused = false;
-        if (playBtn) playBtn.textContent = '⏸ 暫停';
-        if (pausedInd) pausedInd.classList.remove('is-visible');
-      } else {
-        videoEl.pause();
-        state.coverPaused = true;
-        if (playBtn) playBtn.textContent = '▶ 播放';
-        if (pausedInd) pausedInd.classList.add('is-visible');
+    const updateProgress = () => {
+      if (!videoEl || !videoEl.duration || !isFinite(videoEl.duration)) return;
+      const pct = Math.min(100, Math.max(0, (videoEl.currentTime / videoEl.duration) * 100));
+      if (fillMob) fillMob.style.width = `${pct.toFixed(1)}%`;
+      if (fillDesk) fillDesk.style.width = `${pct.toFixed(1)}%`;
+      const rem = Math.max(0, Math.ceil(videoEl.duration - videoEl.currentTime));
+      if (timerMono) timerMono.textContent = `00:${String(rem).padStart(2, '0')}`;
+      if (desktopTimer) desktopTimer.textContent = `封面影片播放中（餘 ${rem} 秒）· 播完自動翻開手帳`;
+      if (videoEl.duration > 1 && videoEl.currentTime >= videoEl.duration - 0.08) {
+        dismissCoverSplash('ended');
       }
     };
 
     if (videoEl) {
-      videoEl.muted = state.coverMuted;
-      videoEl.style.cursor = 'pointer';
-      videoEl.addEventListener('click', toggleVideoPlay);
-      if (!state.coverPaused) {
-        const p = videoEl.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      } else {
-        videoEl.pause();
+      videoEl.muted = state.splashMuted;
+      videoEl.currentTime = 0;
+      videoEl.addEventListener('timeupdate', updateProgress);
+      videoEl.addEventListener('loadedmetadata', updateProgress);
+      videoEl.addEventListener('ended', () => {
+        if (fillMob) fillMob.style.width = '100%';
+        if (fillDesk) fillDesk.style.width = '100%';
+        dismissCoverSplash('ended');
+      });
+      videoEl.addEventListener('error', () => {
+        if (fallbackBtn) {
+          fallbackBtn.textContent = '直接進入手帳 →';
+          fallbackBtn.classList.add('is-visible');
+        }
+      });
+
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (fallbackBtn) fallbackBtn.classList.add('is-visible');
+        });
       }
     }
 
-    if (playBtn && videoEl) {
-      playBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleVideoPlay();
+    if (fallbackBtn && videoEl) {
+      fallbackBtn.addEventListener('click', () => {
+        if (videoEl.error) {
+          dismissCoverSplash('error');
+          return;
+        }
+        videoEl.play().then(() => {
+          fallbackBtn.classList.remove('is-visible');
+        }).catch(() => dismissCoverSplash('blocked'));
       });
     }
 
     if (muteBtn && videoEl) {
-      muteBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        state.coverMuted = !state.coverMuted;
-        videoEl.muted = state.coverMuted;
-        if (!state.coverMuted && videoEl.paused) {
-          toggleVideoPlay();
+      muteBtn.addEventListener('click', () => {
+        state.splashMuted = !state.splashMuted;
+        videoEl.muted = state.splashMuted;
+        if (!state.splashMuted && videoEl.paused) {
+          videoEl.play().catch(() => {});
         }
-        muteBtn.textContent = state.coverMuted ? '🔇 開聲' : '🔊 靜音';
+        muteBtn.textContent = state.splashMuted ? '🔇 開啟配樂' : '🔊 靜音';
       });
     }
 
-    document.getElementById('btn-toggle-cover-hero').addEventListener('click', () => {
-      state.coverCollapsed = true;
-      renderCoverHero();
-    });
+    if (skipBtn) skipBtn.addEventListener('click', () => dismissCoverSplash('skip'));
+    if (desktopEnterBtn) desktopEnterBtn.addEventListener('click', () => dismissCoverSplash('skip'));
+  }
 
-    root.querySelectorAll('[data-cover-jump-day]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const td = Number(btn.dataset.coverJumpDay);
-        state.viewMode = 'diary';
-        await loadDayData(td);
-        state.engine.updateBrowserUrl({ day: td, includeRev: false });
-        renderAll();
-        document.getElementById('diary-sheet-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function renderCoverHero() {
+    const root = document.getElementById('cover-hero-root');
+    if (!root || !state.daysIndex) return;
+
+    const media = getCoverMediaConfig();
+    const timeline = getTimelineDays();
+    const maxDay = timeline.reduce((mx, d) => Math.max(mx, Number(d.day || 0)), 1);
+    const totalPhotos =
+      typeof media.total_photos === 'number'
+        ? media.total_photos
+        : timeline.reduce((sum, d) => sum + Number(d.photo_count || 0), 0);
+    const dbStats = state.travelDb?.stats || {};
+
+    if (root.dataset.mastheadReady === '1') return;
+    root.dataset.mastheadReady = '1';
+
+    root.innerHTML = `
+      <div class="editorial-masthead-card">
+        <div class="masthead-top-row">
+          <div class="masthead-brand-col">
+            <div class="masthead-eyebrow">XINJIANG WINTER TECHO · 2027</div>
+            <h2 class="masthead-title">《蛋蛋ちゃん の 手帳・新疆篇》</h2>
+            <p class="masthead-sub">
+              <span>2027.02.19–03.02 北疆＋伊犁 12 日</span>
+              <span class="masthead-dot">·</span>
+              <span>Day 1–${maxDay}</span>
+              <span class="masthead-dot">·</span>
+              <span>${totalPhotos} 張實拍</span>
+              <span class="masthead-dot">·</span>
+              <button type="button" class="masthead-inline-link" id="btn-cover-open-pitfalls">${dbStats.pitfalls || 47} 項冬季避雷 →</button>
+            </p>
+          </div>
+          <button type="button" class="masthead-reel-thumb" id="btn-replay-cover-splash" title="重播 15 秒全屏封面影片">
+            <img src="${esc(media.poster_src)}" alt="新疆封面影片縮圖" />
+            <span class="masthead-reel-scrim" aria-hidden="true"></span>
+            <span class="masthead-reel-play">▶ 重播封面</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    const replayBtn = document.getElementById('btn-replay-cover-splash');
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => openCoverSplash({ unmuted: false }));
+    }
+
+    const pitBtn = document.getElementById('btn-cover-open-pitfalls');
+    if (pitBtn) {
+      pitBtn.addEventListener('click', () => {
+        state.viewMode = 'travel-db';
+        state.dbDay = 'all';
+        state.dbCity = 'all';
+        state.dbCategory = 'all';
+        state.dbPitfallOnly = true;
+        state.dbPitfallHighOnly = false;
+        state.dbSavedOnly = false;
+        renderViewModeBar();
+        renderTravelDatabase();
+        document.getElementById('travel-db-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-    });
-
-    document.getElementById('btn-cover-open-pitfalls').addEventListener('click', () => {
-      state.viewMode = 'travel-db';
-      state.dbDay = null;
-      state.dbPitfallOnly = true;
-      state.dbPitfallHighOnly = false;
-      state.dbCity = 'all';
-      state.dbCategory = 'all';
-      state.dbSavedOnly = false;
-      renderViewModeBar();
-      renderTravelDatabase();
-      document.getElementById('travel-db-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    }
   }
 
   function renderMultiDayNavigator() {
@@ -1523,8 +1586,8 @@
   }
 
   function getWarmPhotoTag(photo) {
-    if (!photo) return '📷 旅拍';
-    return photo.is_composite ? '📷 蛋蛋合拍' : '📷 實景直出';
+    if (!photo) return '● 旅拍';
+    return photo.is_composite ? '● 蛋蛋合拍' : '● 實景直出';
   }
 
   function renderPhotoCard(photo, opts) {
@@ -1852,14 +1915,14 @@
       filmstripHtml = `
         <section class="photo-filmstrip-section ${fewSectionCls}" aria-label="今日相簿速覽">
           <div class="photo-filmstrip-head">
-            <span class="photo-filmstrip-title">🎞️ 今日相簿速覽（${dayPhotos.length} 張）</span>
+            <span class="photo-filmstrip-title">CONTACT SHEET · 今日實景（${dayPhotos.length} 張）</span>
             <span class="photo-filmstrip-hint"><span class="photo-filmstrip-hint-swipe">橫掃預覽 · </span>點相放大</span>
           </div>
           <div class="photo-filmstrip ${fewPhotosCls}">
             ${dayPhotos
               .map((ph, idx) => {
                 const tMatch = String(ph.caption || '').match(/^(\d{1,2}:\d{2})\s*(.*)$/);
-                const timeBadge = tMatch ? tMatch[1] : `#${idx + 1}`;
+                const timeBadge = tMatch ? tMatch[1] : `#${String(idx + 1).padStart(2, '0')}`;
                 const shortCap = (tMatch ? tMatch[2] : ph.caption || '').replace(/[（(][^）)]*[）)]/g, '').trim();
                 return `
                 <button type="button"
@@ -1869,9 +1932,11 @@
                         title="${esc(ph.caption)}">
                   <div class="filmstrip-thumb">
                     <img src="${esc(ph.src)}" alt="${esc(ph.caption)}" loading="eager" />
-                    <span class="filmstrip-time">${esc(timeBadge)}</span>
                   </div>
-                  <span class="filmstrip-cap">${esc(shortCap || ph.caption)}</span>
+                  <div class="filmstrip-meta">
+                    <span class="filmstrip-time">${esc(timeBadge)}</span>
+                    <span class="filmstrip-cap">${esc(shortCap || ph.caption)}</span>
+                  </div>
                 </button>`;
               })
               .join('')}
@@ -2316,15 +2381,17 @@
     const dna = state.engine.data.immutable_dna;
     const ageInfo = state.engine.getLivingAge();
     document.getElementById('footer-root').innerHTML = `
+      <div class="colophon-eyebrow">COLOPHON · 製作與查證紀錄</div>
       <div class="footer-sync-bar">
-        <span class="status-badge status-badge--moss" id="footer-date-sync">${esc(t('footer_sync_label'))}：${esc(m.updated_date)}</span>
-        <span class="status-badge status-badge--mist">資料實景查證：${esc(m.verified_date)}</span>
-        <span class="status-badge status-badge--mustard">永久人物 ID：?id=${esc(dna.id)} · ${esc(ageInfo.displayAgeText)}</span>
+        <span class="colophon-meta-item" id="footer-date-sync">${esc(t('footer_sync_label'))} ${esc(m.updated_date)}</span>
+        <span class="colophon-sep">·</span>
+        <span class="colophon-meta-item">實景查證 ${esc(m.verified_date)}</span>
+        <span class="colophon-sep">·</span>
+        <span class="colophon-meta-item">?id=${esc(dna.id)}（${esc(ageInfo.displayAgeText)}）</span>
       </div>
-      <p style="margin:0;">
+      <p class="colophon-note">
         蛋蛋ちゃん（${esc(dna.name_en)}）係用戶原創成長型角色（11 月 2 日出生，現齡 ${esc(ageInfo.displayAgeText)}，未滿 18 歲唔飲酒，隨真實時間成長至 20 歲定型）。
-        本手帳依 <strong>v4.2 三引擎不可篡改閉環</strong>運行：唯收錄 <strong>Grok Bot 蛋蛋</strong>實寫原稿（一字不改 SHA-256 歸檔，絕不代寫）並自動抽取 <code>data/travel-database.json</code>；官方基準原圖僅存後台 <code>assets/canon/</code> 供 AI 生圖鎖臉用，前台純粹閱讀。
-        雙雲端即時大腦同步備份於 <code>canon-kit/DANDAN_SYNC_SNAPSHOT_LIVE.md</code> 及 Google Drive <code>AI_Command_Hub/DanDan_01_Canon_Backup/</code>。
+        本手帳完整保留 <strong>Grok Bot 蛋蛋</strong>實寫原稿（SHA-256 唯讀歸檔，絕不代寫）並同步抽取實戰攻略庫；基準圖僅存後台供 AI 生圖鎖臉，前台專注純粹閱讀體驗。
       </p>
     `;
   }
@@ -2573,18 +2640,18 @@
 
     const cats = [
       { key: 'all', label: `全部 (${db.stats?.total_records || 0})` },
-      { key: 'restaurants', label: `🍜 餐廳 (${db.stats?.restaurants || 0})` },
-      { key: 'hotels', label: `🏨 住宿 (${db.stats?.hotels || 0})` },
-      { key: 'attractions', label: `🏔️ 景點 (${db.stats?.attractions || 0})` },
-      { key: 'destinations', label: `🗺️ 路線 (${db.stats?.destinations || 0})` },
-      { key: 'packing_and_tips', label: `🎒 貼士 (${db.stats?.packing_and_tips || 0})` }
+      { key: 'restaurants', label: `餐廳 (${db.stats?.restaurants || 0})` },
+      { key: 'hotels', label: `住宿 (${db.stats?.hotels || 0})` },
+      { key: 'attractions', label: `景點 (${db.stats?.attractions || 0})` },
+      { key: 'destinations', label: `路線 (${db.stats?.destinations || 0})` },
+      { key: 'packing_and_tips', label: `貼士 (${db.stats?.packing_and_tips || 0})` }
     ];
 
     const isFiltered =
       activeDay !== 'all' || activeCat !== 'all' || activeCity !== 'all' || pitfallOnly || savedOnly || Boolean(q);
     const activeFilterBits = [];
     if (activeDay !== 'all') activeFilterBits.push(`Day ${activeDay}`);
-    if (savedOnly) activeFilterBits.push('⭐ 已收藏');
+    if (savedOnly) activeFilterBits.push('已收藏');
     if (activeCity !== 'all') activeFilterBits.push(activeCity);
     if (pitfallOnly) activeFilterBits.push(pitfallHighOnly ? '高危避雷' : '避雷專用');
     if (activeCat !== 'all') {
@@ -2598,16 +2665,14 @@
     const cards = filteredEntries.map(({ group, rec }) => {
       const title = rec.name || rec.title || rec.route || rec.id;
       const isSaved = savedSet.has(rec.id);
-      const verifiedLabel = formatVerifiedStatus(rec.verified_status);
+      const pitfallText = String(rec.tips_or_pitfalls || '').trim();
       let rows = [];
       if (group.cat === 'destinations') {
         rows = [
-          ['路線', rec.route],
+          ['路線', rec.route && String(rec.route).trim() !== String(title).trim() ? rec.route : ''],
           ['交通', rec.road_and_transport],
           ['價錢', rec.price],
-          ['天氣', rec.weather],
-          ['避雷／貼士', rec.tips_or_pitfalls],
-          ['狀態', verifiedLabel]
+          ['天氣', rec.weather]
         ];
       } else if (group.cat === 'restaurants') {
         rows = [
@@ -2615,48 +2680,55 @@
           ['招牌菜', rec.signature_dishes],
           ['價錢', rec.price],
           ['營業', rec.hours],
-          ['電話', rec.phone],
-          ['避雷／貼士', rec.tips_or_pitfalls],
-          ['狀態', verifiedLabel]
+          ['電話', rec.phone]
         ];
       } else if (group.cat === 'hotels') {
         rows = [
           ['地區', rec.region],
           ['房型', rec.room_type],
           ['價錢', rec.price],
-          ['暖氣', rec.heating_and_facilities],
-          ['避雷／貼士', rec.tips_or_pitfalls],
-          ['狀態', verifiedLabel]
+          ['暖氣', rec.heating_and_facilities]
         ];
       } else if (group.cat === 'attractions') {
         rows = [
           ['地址', rec.address],
           ['門票', rec.price || rec.ticket_price],
           ['開放', rec.hours || rec.best_time],
-          ['交通', rec.transport],
-          ['避雷／貼士', rec.tips_or_pitfalls],
-          ['狀態', verifiedLabel]
+          ['交通', rec.transport]
         ];
       } else {
         rows = [
-          ['分類', `${rec.category || ''} · ${rec.region || ''}`],
+          ['分類', [rec.category, rec.region].filter((x) => x && x !== '待補').join(' · ')],
           ['價錢', rec.price],
           ['氣溫', rec.temp_range],
-          ['詳情', rec.tips_or_pitfalls || rec.detail],
-          ['狀態', verifiedLabel]
+          ['詳情', !pitfallText ? rec.detail : '']
         ];
       }
 
-      const kvHtml = rows
-        .filter((r) => r[1] && String(r[1]).trim() && String(r[1]).trim() !== '待補')
-        .map(
-          (r) => `
+      const cleanRows = rows.filter((r) => {
+        const val = String(r[1] || '').trim();
+        return val && val !== '待補' && val !== '·';
+      });
+
+      const kvHtml = cleanRows.length
+        ? `<div class="db-kv-list">${cleanRows
+            .map(
+              (r) => `
           <div class="db-kv-row">
             <span class="db-kv-k">${esc(r[0])}</span>
             <span class="db-kv-v">${esc(r[1])}</span>
           </div>`
-        )
-        .join('');
+            )
+            .join('')}</div>`
+        : '';
+
+      const pitfallCalloutHtml =
+        pitfallText && pitfallText !== '待補'
+          ? `<div class="db-pitfall-callout ${rec.is_pitfall ? 'db-pitfall-callout--warn' : ''}">
+               <span class="db-pitfall-callout-label">${rec.is_pitfall ? (rec.pitfall_severity === 'high' ? '高危避雷' : '實戰提醒') : '實戰筆記'}</span>
+               <p class="db-pitfall-callout-body">${esc(pitfallText)}</p>
+             </div>`
+          : '';
 
       const srcDay = rec.source_day || rec.day;
       const cleanTitleForMap = String(title || '')
@@ -2675,13 +2747,13 @@
       const amapUrl = `https://uri.amap.com/search?keyword=${amapQuery}`;
       const mapsBtn =
         hasUsablePoi && rec.maps_url && rec.maps_url.startsWith('http')
-          ? `<a class="btn btn--sm" href="${esc(rec.maps_url)}" target="_blank" rel="noopener noreferrer">Google</a>`
+          ? `<a class="btn btn--sm" href="${esc(rec.maps_url)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`
           : '';
       const rawPhone = String(rec.phone || '').trim();
       const phoneMatch = rawPhone && !/待補/.test(rawPhone) ? rawPhone.match(/\+?[\d\- ]{7,}/) : null;
       const telHref = phoneMatch ? `tel:${phoneMatch[0].replace(/\s+/g, '')}` : '';
       const callBtn = telHref
-        ? `<a class="btn btn--sm btn--call" href="${esc(telHref)}" title="致電 ${esc(rawPhone)}">📞 致電</a>`
+        ? `<a class="btn btn--sm btn--call" href="${esc(telHref)}" title="致電 ${esc(rawPhone)}">致電</a>`
         : '';
       const destCopyText = [
         `[${rec.city || '新疆'} · Day ${srcDay}] ${title}`,
@@ -2697,27 +2769,14 @@
           : 'db-record-card--pitfall-caution'
         : '';
 
-      const pitfallTagsHtml = rec.is_pitfall
-        ? `<div class="db-pitfall-tags">
-             <span class="db-pitfall-tag ${rec.pitfall_severity === 'high' ? '' : 'db-pitfall-tag--caution'}">
-               ${rec.pitfall_severity === 'high' ? '⚠️ 高危避雷' : '⚡ 實戰提醒'}
-             </span>
-             ${(rec.pitfall_tags || [])
-               .map(
-                 (pt) =>
-                   `<span class="db-pitfall-tag ${rec.pitfall_severity === 'high' ? '' : 'db-pitfall-tag--caution'}">${esc(pt)}</span>`
-               )
-               .join('')}
-           </div>`
-        : '';
+      const eyebrowParts = [rec.city, `Day ${srcDay}`, group.badge].filter(Boolean);
 
       return `
         <article class="db-record-card ${cardExtraCls}">
           <div class="db-record-head">
-            <div class="db-record-badges">
-              <span class="diary-badge diary-badge--${group.tone}">${esc(group.badge)}</span>
-              ${rec.city ? `<span class="status-badge status-badge--moss">📍 ${esc(rec.city)}</span>` : ''}
-              <span class="status-badge status-badge--mist">Day ${esc(srcDay)}</span>
+            <div class="db-record-eyebrow">
+              <span class="db-eyebrow-dot db-eyebrow-dot--${group.tone}" aria-hidden="true"></span>
+              <span>${esc(eyebrowParts.join(' · '))}</span>
             </div>
             <button type="button"
                     class="db-star-btn ${isSaved ? 'is-saved' : ''}"
@@ -2728,20 +2787,20 @@
             </button>
           </div>
           <h3 class="db-record-title">${esc(title)}</h3>
-          ${pitfallTagsHtml}
-          <div class="db-kv-list">${kvHtml}</div>
+          ${kvHtml}
+          ${pitfallCalloutHtml}
           <div class="db-card-actions">
             ${
               hasUsablePoi
-                ? `<button type="button" class="btn btn--sm" data-copy-addr="${esc(copyAddrTarget)}">📋 複製地址</button>
-                   <a class="btn btn--sm" href="${esc(amapUrl)}" target="_blank" rel="noopener noreferrer">🗺️ 高德</a>`
+                ? `<button type="button" class="btn btn--sm" data-copy-addr="${esc(copyAddrTarget)}">複製地址</button>
+                   <a class="btn btn--sm" href="${esc(amapUrl)}" target="_blank" rel="noopener noreferrer">高德導航</a>`
                 : group.cat === 'destinations'
-                ? `<button type="button" class="btn btn--sm" data-copy-route="${esc(destCopyText)}">📋 複製路線避雷</button>`
+                ? `<button type="button" class="btn btn--sm" data-copy-route="${esc(destCopyText)}">複製路線</button>`
                 : ''
             }
             ${callBtn}
             ${mapsBtn}
-            <button type="button" class="btn btn--sm btn--ghost" data-db-jump-day="${srcDay}">睇 Day ${srcDay} 原文 →</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-db-jump-day="${srcDay}">Day ${srcDay} 原文 →</button>
           </div>
         </article>
       `;
@@ -2753,17 +2812,17 @@
     root.innerHTML = `
       <div class="db-compact-header">
         <div class="db-compact-title-row">
-          <h2 class="db-compact-title">🗂️ Chad 實戰攻略庫</h2>
-          <span class="status-badge status-badge--moss">Day 1–${maxDay} · ${cityList.length} 城 · ${totalPitfalls} 避雷</span>
+          <h2 class="db-compact-title">實戰攻略庫</h2>
+          <span class="db-compact-count">DAY 1–${maxDay} · ${cityList.length} 城 · ${totalPitfalls} 避雷</span>
         </div>
-        <p class="db-compact-sub">收錄自蛋蛋真實行程原稿；點 <strong>☆ 收藏</strong> 建立出發清單，橫掃篩選條揀餐廳／住宿／城市。</p>
+        <p class="db-compact-sub">從蛋蛋原稿實景整理；點 <strong>☆ 收藏</strong> 即可組裝私人出發清單。</p>
       </div>
 
       ${
         activeDay !== 'all'
           ? `
           <div class="db-day-scope-banner">
-            <span>📌 正在檢視 <strong>Day ${activeDay}</strong> 專屬攻略（${filteredEntries.length} 筆）</span>
+            <span>正在檢視 <strong>Day ${activeDay}</strong> 專屬攻略（${filteredEntries.length} 筆）</span>
             <div class="db-day-scope-actions">
               <button type="button" class="btn btn--sm" id="btn-back-to-scoped-day">← 返回 Day ${activeDay} 日記</button>
               <button type="button" class="btn btn--sm btn--primary" id="btn-clear-day-scope">睇全部 Day 1–${maxDay}</button>
@@ -2774,7 +2833,7 @@
 
       <div class="db-toolbar">
         <input type="search" class="db-search-input" id="db-search-input" value="${esc(state.dbQuery || '')}" placeholder="搜尋店名、酒店、價錢、避雷…" />
-        <button type="button" class="btn btn--sm btn--primary" id="btn-copy-checklist-md">📋 複製清單</button>
+        <button type="button" class="btn btn--sm btn--primary" id="btn-copy-checklist-md">出發清單</button>
       </div>
 
       <!-- Compact Single-Row Swipeable Quick Switches & Categories -->
@@ -2783,7 +2842,7 @@
                 class="db-pitfall-pill ${pitfallOnly ? 'is-active' : ''}"
                 id="btn-toggle-pitfall"
                 aria-pressed="${pitfallOnly}">
-          ⚠️ 避雷專用 (${totalPitfalls})
+          避雷專用 (${totalPitfalls})
         </button>
         ${
           pitfallOnly
@@ -2820,7 +2879,7 @@
           .map(
             (c) => `
             <button type="button" class="db-city-pill ${activeCity === c.city ? 'is-active' : ''}" data-db-city="${esc(c.city)}">
-              📍 ${esc(c.city)} (${pitfallOnly ? c.pitfall_count : c.count})
+              ${esc(c.city)} (${pitfallOnly ? c.pitfall_count : c.count})
             </button>`
           )
           .join('')}
@@ -3283,6 +3342,10 @@
         get dbCity() { return state.dbCity; },
         get dbPitfallOnly() { return state.dbPitfallOnly; },
         get dbSavedOnly() { return state.dbSavedOnly; },
+        get splashOpen() { return Boolean(state.splashOpen); },
+        get splashDismissedReason() { return state.splashDismissedReason || null; },
+        openCoverSplash,
+        dismissCoverSplash,
         loadDayData,
         renderAll
       };
@@ -3290,6 +3353,12 @@
       bindGlobalModals();
       bindFloatingDockEvents();
       renderAll();
+
+      // Open Full-Screen MP4 Covering Page on entry unless explicitly skipped via URL
+      const skipCover = params.get('skip') === '1' || params.get('skip_cover') === '1';
+      if (!skipCover) {
+        openCoverSplash({ unmuted: false });
+      }
     } catch (err) {
       document.getElementById('header-root').innerHTML = `
         <div class="disclaimer-box" style="color:var(--accent-terracotta);">
