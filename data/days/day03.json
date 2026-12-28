@@ -119,6 +119,17 @@
       "credit": "Beef (left) and mutton (right) samsa, pickled carrot shreds and mutton soup.jpg（François Nguyen，CC BY 2.0）",
       "source_url": "",
       "note": "零裁切；同款食物非店內實拍"
+    },
+    {
+      "filename": "xj3-06-hemu-window-comp.jpg",
+      "src": "./assets/grok-days/day03/xj3-06-hemu-window-comp.jpg",
+      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "16:10 禾木木屋窗邊托腮望雪景（熱鹹奶茶＋手帳本）",
+      "credit": "AI 蛋蛋 Canon DNA × 禾木村實景雪屋窗景合成（日系旅拍側姿）",
+      "source_url": "",
+      "note": "新增多姿態日系旅拍：窗邊托腮望雪，唔係正望鏡頭打卡"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

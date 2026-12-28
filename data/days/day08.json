@@ -101,13 +101,24 @@
     {
       "filename": "xj8-04-steamed-fish-real.jpg",
       "src": "./assets/grok-days/day08/xj8-04-steamed-fish-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "真餐廳實拍 · 賽湖高白鮭",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "13:00 賽湖月亮灣午餐：清蒸高白鮭同款清蒸魚示意實拍",
-      "credit": "底相：base-steamed-fish-pixabay.jpg（Pixabay, skyqxb）https://pixabay.com/photos/steamed-fish-chinese-food-perch-3495930/",
-      "source_url": "https://pixabay.com/photos/steamed-fish-chinese-food-perch-3495930/",
-      "note": "已裁走背景酒瓶作同款清蒸魚示意（非高白鮭本尊，嚴守 15 歲零酒精紅線）"
+      "caption": "13:00 賽湖月亮灣午餐：高白鮭魚餐廳（賽湖月亮灣店實拍）",
+      "credit": "攜程 / Trip.com 食客實拍 — 高白鮭魚餐廳（賽湖月亮灣店）",
+      "source_url": "https://hk.trip.com/restaurant/china/bole/detail/restaurant-130198373/",
+      "note": "已升級為賽里木湖月亮灣高白鮭魚餐廳本店實拍，徹底取代舊版圖庫鯿魚"
+    },
+    {
+      "filename": "xj8-05-sayram-blueice-crouch-comp.jpg",
+      "src": "./assets/grok-days/day08/xj8-05-sayram-blueice-crouch-comp.jpg",
+      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "14:55 賽里木湖冰岸蹲低舉剔透藍冰透光比耶",
+      "credit": "AI 蛋蛋 Canon DNA × 賽里木湖冰岸碎冰實景合成（日系互動低角）",
+      "source_url": "",
+      "note": "新增多姿態日系旅拍：蹲低舉藍冰透光微笑比耶"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

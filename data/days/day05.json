@@ -115,6 +115,17 @@
       "credit": "Yerevan, Lamb and mutton curry, Armenian cuisine, Armenia.jpg（Vyacheslav Argenberg，CC BY 4.0，同款食物）",
       "source_url": "",
       "note": "原圖 1600×1063 → 1152×864 輕微裁切"
+    },
+    {
+      "filename": "xj5-06-kanas-turnback-comp.jpg",
+      "src": "./assets/grok-days/day05/xj5-06-kanas-turnback-comp.jpg",
+      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "14:20 喀納斯白樺雪徑漫步回眸抱頸巾笑眼",
+      "credit": "AI 蛋蛋 Canon DNA × 喀納斯冰湖冬季實景合成（日系回眸他拍）",
+      "source_url": "",
+      "note": "新增多姿態日系旅拍：雪徑漫步回眸抱頸巾"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

@@ -101,13 +101,24 @@
     {
       "filename": "xj7-04-dapanji-real.jpg",
       "src": "./assets/grok-days/day07/xj7-04-dapanji-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "真餐廳實拍 · 奎屯沙灣大盤雞",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "19:50 奎屯沙灣大盤雞配皮帶麵示意",
-      "credit": "Mid-size Dapanji and wide noodles at Brother Ali's Roast Chicken, Kashi City (20230923140140).jpg（N509FZ，CC BY-SA 4.0）— https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140140).jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_and_wide_noodles_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140140",
-      "note": "原圖無改動，標明為新疆大盤雞同款菜式實拍示意"
+      "caption": "19:50 奎屯晚餐：徐記沙灣大盤雞（奎屯實店實拍）",
+      "credit": "Trip.com 食客實拍 — 徐記沙灣大盤雞（奎屯店）",
+      "source_url": "https://tw.trip.com/restaurant/china/kuytun/detail/restaurant-22813940/",
+      "note": "已升級為奎屯沙灣大盤雞實店實拍圖"
+    },
+    {
+      "filename": "xj7-05-ghostcity-wind-comp.jpg",
+      "src": "./assets/grok-days/day07/xj7-05-ghostcity-wind-comp.jpg",
+      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "16:05 烏爾禾魔鬼城夕陽側臉撩髮望雅丹",
+      "credit": "AI 蛋蛋 Canon DNA × 烏爾禾魔鬼城實景雅丹合成（日系側臉逆光）",
+      "source_url": "",
+      "note": "新增多姿態日系旅拍：夕陽側臉輕撩風吹銀灰短髮"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

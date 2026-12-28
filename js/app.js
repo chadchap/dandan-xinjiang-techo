@@ -172,15 +172,81 @@
     }
   }
 
+  let lightboxBound = false;
+  function renderLightboxSlide() {
+    const img = document.getElementById('lightbox-img');
+    const cap = document.getElementById('lightbox-caption');
+    const counter = document.getElementById('lightbox-counter');
+    const prevBtn = document.getElementById('btn-lightbox-prev');
+    const nextBtn = document.getElementById('btn-lightbox-next');
+    const list = Array.isArray(state.lightboxList) ? state.lightboxList : [];
+    const idx = Math.max(0, Math.min(state.lightboxIdx || 0, Math.max(0, list.length - 1)));
+    const item = list[idx];
+    if (!img || !item) return;
+    img.src = item.src;
+    img.alt = item.caption || 'DanDan Photo Preview';
+    if (cap) cap.textContent = item.caption || '';
+    if (counter) {
+      counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+    }
+    const multi = list.length > 1;
+    if (prevBtn) prevBtn.style.display = multi ? 'inline-flex' : 'none';
+    if (nextBtn) nextBtn.style.display = multi ? 'inline-flex' : 'none';
+  }
+
+  function stepLightbox(delta) {
+    const list = Array.isArray(state.lightboxList) ? state.lightboxList : [];
+    if (list.length <= 1) return;
+    state.lightboxIdx = ((state.lightboxIdx || 0) + delta + list.length) % list.length;
+    renderLightboxSlide();
+  }
+
   function openLightbox(src, caption) {
     const box = document.getElementById('photo-lightbox');
     const img = document.getElementById('lightbox-img');
-    const cap = document.getElementById('lightbox-caption');
     if (!box || !img) return;
-    img.src = src;
-    img.alt = caption || 'DanDan Photo Preview';
-    cap.textContent = caption || '';
+
+    // Collect unique photos from current day DOM for seamless gallery browsing
+    const seen = new Set();
+    const list = [];
+    document.querySelectorAll('#diary-root [data-lightbox-src]').forEach((el) => {
+      const s = el.dataset.lightboxSrc;
+      if (s && !seen.has(s)) {
+        seen.add(s);
+        list.push({ src: s, caption: el.dataset.lightboxCap || '' });
+      }
+    });
+    let idx = list.findIndex((x) => x.src === src);
+    if (idx < 0) {
+      list.unshift({ src, caption: caption || '' });
+      idx = 0;
+    }
+    state.lightboxList = list;
+    state.lightboxIdx = idx;
+    renderLightboxSlide();
     box.classList.add('is-open');
+
+    if (!lightboxBound) {
+      lightboxBound = true;
+      const prevBtn = document.getElementById('btn-lightbox-prev');
+      const nextBtn = document.getElementById('btn-lightbox-next');
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('is-open')) return;
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+      let startX = 0;
+      box.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) startX = e.touches[0].clientX;
+      }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 42) stepLightbox(dx > 0 ? -1 : 1);
+      }, { passive: true });
+    }
   }
 
   function timelineIconSvg(kind) {
@@ -340,6 +406,9 @@
     stage.classList.remove('is-leaving');
     stage.classList.add('is-open');
 
+    const svgMuted = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg> 開啟配樂`;
+    const svgSound = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 靜音`;
+
     stage.innerHTML = `
       <div class="splash-ambient-bg" style="background-image:url('${esc(media.poster_src)}');" aria-hidden="true"></div>
       <div class="splash-ambient-scrim" aria-hidden="true"></div>
@@ -348,7 +417,7 @@
         <div class="splash-issue-pill">XINJIANG WINTER TECHO · VOL. 01</div>
         <div class="splash-top-controls">
           <button type="button" class="splash-glass-btn splash-glass-btn--mute" id="btn-splash-mute" aria-label="切換封面影片聲音">
-            ${state.splashMuted ? '🔇 開啟配樂' : '🔊 靜音'}
+            ${state.splashMuted ? svgMuted : svgSound}
           </button>
           <button type="button" class="splash-glass-btn splash-glass-btn--skip" id="btn-splash-skip">
             進入手帳 →
@@ -475,7 +544,7 @@
         if (!state.splashMuted && videoEl.paused) {
           videoEl.play().catch(() => {});
         }
-        muteBtn.textContent = state.splashMuted ? '🔇 開啟配樂' : '🔊 靜音';
+        muteBtn.innerHTML = state.splashMuted ? svgMuted : svgSound;
       });
     }
 
@@ -1597,12 +1666,18 @@
     const warmTag = getWarmPhotoTag(photo);
     const tiltCls = o.tilt === 'left' ? 'photo-polaroid--tilt-l' : o.tilt === 'right' ? 'photo-polaroid--tilt-r' : '';
     const inlineCls = o.inline ? 'photo-polaroid--inline' : '';
-    const creditHtml =
+    const creditInner =
       photo.source_url && photo.source_url.startsWith('http')
         ? `<a class="photo-credit-link" href="${esc(photo.source_url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit || '相片來源')}</a>`
         : photo.credit
         ? `<span class="photo-credit-text">${esc(photo.credit)}</span>`
         : '';
+    const creditHtml = creditInner
+      ? `<details class="polaroid-credit-details">
+           <summary class="polaroid-credit-toggle" aria-label="查看相片來源與查證資訊">ⓘ 來源</summary>
+           <div class="polaroid-credit-body">${creditInner}</div>
+         </details>`
+      : '';
     return `
       <figure class="photo-polaroid ${inlineCls} ${tiltCls}" ${o.anchorId ? `id="${esc(o.anchorId)}"` : ''}>
         <span class="polaroid-tape" aria-hidden="true"></span>
@@ -3108,13 +3183,19 @@
     const isDb = state.viewMode === 'travel-db';
     const daysList = getTimelineDays().filter((x) => !x.awaiting_grok_drop);
 
+    const svgCal = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+    const svgBook = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+
     const popoverHtml =
       !isDb && state.floatingMenuOpen
         ? `
+        <div class="floating-popover-scrim" id="floating-popover-scrim" aria-hidden="true"></div>
         <div class="floating-day-popover" role="dialog" aria-label="快速換日選單">
           <div class="floating-day-popover-head">
-            <span>📅 快速切換日記（Day 1–${daysList.length}）</span>
-            <button type="button" class="btn btn--sm" id="btn-close-floating-pop" style="padding:2px 7px;min-height:24px;">✕</button>
+            <span class="floating-pop-title">${svgCal} 快速切換日記（Day 1–${daysList.length}）</span>
+            <button type="button" class="floating-pop-close" id="btn-close-floating-pop" aria-label="關閉換日選單">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
           </div>
           <div class="floating-day-grid">
             ${daysList
@@ -3130,8 +3211,8 @@
               .join('')}
           </div>
           <div class="floating-day-footer">
-            <button type="button" class="btn btn--sm" id="btn-float-open-db">🗂️ 攻略庫</button>
-            <button type="button" class="btn btn--sm btn--danger" id="btn-float-open-pitfalls">⚠️ 避雷清單</button>
+            <button type="button" class="btn btn--sm" id="btn-float-open-db">實戰攻略庫</button>
+            <button type="button" class="btn btn--sm btn--danger" id="btn-float-open-pitfalls">避雷清單</button>
           </div>
         </div>`
         : '';
@@ -3142,21 +3223,29 @@
         ${
           isDb
             ? `<button type="button" class="floating-dock-btn floating-dock-btn--day" id="btn-float-back-diary" title="返回日記">
-                 📖 回 Day ${state.currentDayNum}
+                 ${svgBook} 回 Day ${state.currentDayNum}
                </button>`
             : `<button type="button"
                        class="floating-dock-btn floating-dock-btn--day ${state.floatingMenuOpen ? 'is-open' : ''}"
                        id="btn-float-toggle-days"
                        aria-expanded="${Boolean(state.floatingMenuOpen)}"
                        title="快速切換天數">
-                 📅 D${state.currentDayNum} 換日
+                 ${svgCal} D${state.currentDayNum} 換日
                </button>`
         }
         <button type="button" class="floating-dock-btn floating-dock-btn--top" id="btn-float-scroll-top" aria-label="返回頂部" title="返回頂部">
-          ↑
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
         </button>
       </div>
     `;
+
+    const scrim = document.getElementById('floating-popover-scrim');
+    if (scrim) {
+      scrim.addEventListener('click', () => {
+        state.floatingMenuOpen = false;
+        renderFloatingDock();
+      });
+    }
 
     const toggleBtn = document.getElementById('btn-float-toggle-days');
     if (toggleBtn) {

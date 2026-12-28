@@ -55,13 +55,13 @@
     {
       "filename": "xj1-02-polo-pov.jpg",
       "src": "./assets/grok-days/day01/xj1-02-polo-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
+      "tag": "真餐廳實拍 · 開帝銳抓飯",
+      "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "14:10 午餐：羊腿抓飯 POV（開帝銳抓飯同款菜式示意）",
-      "credit": "底相：「Pilaf with lamb leg at Gülhan Restaurant, Beijing」— N509FZ，CC BY-SA 4.0（Wikimedia Commons，2021）",
-      "source_url": "",
-      "note": "同款菜式（北京 Gülhan 餐廳實景，唔係開帝銳）"
+      "caption": "14:10 午餐：開帝銳抓飯（烏魯木齊老字號本店實拍）",
+      "credit": "Trip.com / 攜程食客實拍 — 開帝銳抓飯（烏魯木齊西河壩店）",
+      "source_url": "https://tw.trip.com/restaurant/china/urumqi/detail/restaurant-30931658/",
+      "note": "已升級為開帝銳抓飯烏魯木齊本店實拍圖，取代舊版異地示意圖"
     },
     {
       "filename": "xj1-03-bazaar-back.jpg",
@@ -88,13 +88,13 @@
     {
       "filename": "xj1-05-samsa-pov.jpg",
       "src": "./assets/grok-days/day01/xj1-05-samsa-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "AI 實景旅拍 · 蛋蛋合拍",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "17:30 晚餐輕食：熱辣辣烤包子 POV（同款菜式示意）",
-      "credit": "底相：「Mutton samsa」— Fumikas Sagisavas，CC0（Wikimedia Commons，2024）",
+      "caption": "17:30 大巴扎黃昏：雙手捧熱辣辣烤包子湊近笑（薄荷綠冷帽×米白羽絨）",
+      "credit": "AI 蛋蛋 Canon DNA × 新疆國際大巴扎黃昏街景合成（日系捧食互動姿態）",
       "source_url": "",
-      "note": "同款菜式示意（拍攝地點唔明，唔係烏魯木齊嗰間舖）"
+      "note": "取代舊版 AI 假手示意圖，改為自然日系女生捧烤包子旅拍"
     }
   ],
   "photo_sync_status": "localized_grok_photos",

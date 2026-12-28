@@ -52,6 +52,7 @@
 
     <!-- Main Soft Japanese Techo Notebook Sheet (Editorial Magazine Pacing) -->
     <section class="techo-sheet" id="diary-sheet-root">
+      <div class="editorial-vertical-tag" aria-hidden="true">新疆冬旅・蛋蛋手帳</div>
       <div class="editorial-folio-bar">
         <span class="editorial-folio-left">XINJIANG · FIELD NOTE</span>
         <span class="editorial-folio-date" id="header-date-sync">查證 2026-12-27</span>
@@ -78,8 +79,13 @@
       <!-- Collapsible Backend Character Growth Archive (Zero Canon Reference Sheets on Frontend) -->
       <details class="backend-studio-drawer" id="backend-studio-drawer">
         <summary class="backend-studio-summary">
-          <span>⚙️ 角色成長檔案與跨平台同步後台（?id=dandan_01 · 15→20 歲實時成長）</span>
-          <span class="status-badge status-badge--mist">展開／收合</span>
+          <span class="backend-summary-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            角色成長檔案與跨平台同步後台（?id=dandan_01 · 15→20 歲）
+          </span>
+          <span class="backend-chevron" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
         </summary>
         <section class="section-block" id="character-studio-root" aria-label="永久人物 ID 與實時成長系統"></section>
       </details>
@@ -198,13 +204,24 @@
     </div>
   </div>
 
-  <!-- Photo Lightbox -->
+  <!-- Photo Lightbox (JP Studio Gallery Viewer: Prev/Next + Swipe + Counter) -->
   <div class="lightbox-backdrop" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="相片放大預覽">
+    <button type="button" class="lightbox-close-circle" data-close-modal aria-label="關閉放大預覽">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav-btn lightbox-nav-btn--prev" id="btn-lightbox-prev" aria-label="上一張相片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
     <div class="lightbox-content">
       <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Zoomed photo" />
-      <div class="lightbox-caption" id="lightbox-caption"></div>
-      <button type="button" class="btn btn--sm" data-close-modal>關閉放大預覽 ✕</button>
+      <div class="lightbox-foot">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 01</span>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+      </div>
     </div>
+    <button type="button" class="lightbox-nav-btn lightbox-nav-btn--next" id="btn-lightbox-next" aria-label="下一張相片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
   </div>
 
   <!-- Lightweight Floating Quick-Nav Dock (Day Switcher Popover + Back to Top) -->

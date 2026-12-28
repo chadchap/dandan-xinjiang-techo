@@ -93,6 +93,17 @@
       "credit": "Wikimedia Commons 伊寧冬夜真實底相（0999，2007-12）＋AI 合成蛋蛋",
       "source_url": "",
       "note": "暖橙街燈雪夜散步實景融合，待 Drive 補傳原尺寸檔後無損替換"
+    },
+    {
+      "filename": "xj9-04-yining-bluewindow-comp.jpg",
+      "src": "./assets/grok-days/day09/xj9-04-yining-bluewindow-comp.jpg",
+      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "15:40 伊寧六星街／喀贊其覆雪天藍木窗框側身微笑",
+      "credit": "AI 蛋蛋 Canon DNA × 伊寧冬季天藍木窗街景合成（日系街拍他拍）",
+      "source_url": "",
+      "note": "新增多姿態日系旅拍：磚紅短羽絨配天藍雕花木窗框"
     }
   ],
   "photo_sync_status": "grok_page_extracted_photos",
