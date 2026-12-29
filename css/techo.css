@@ -6122,3 +6122,313 @@ body.is-splash-locked {
   color: var(--ink-charcoal);
 }
 
+/* ==========================================================================
+   v6.4 Centered Language Picker on Page 1 (MP4 Cover Film) + Thai Typography
+   ========================================================================== */
+.splash-lang-center-dock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  width: min(calc(100% - 28px), 316px);
+  border-radius: 16px;
+  background: rgba(20, 22, 20, 0.56);
+  border: 1px solid rgba(252, 249, 242, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.splash-lang-dock-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(244, 239, 230, 0.88);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.splash-lang-dock-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.splash-lang-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 6px;
+  border-radius: 11px;
+  border: 1px solid rgba(252, 249, 242, 0.28);
+  background: rgba(252, 249, 242, 0.11);
+  color: #FCF9F2;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.splash-lang-pill:hover {
+  background: rgba(252, 249, 242, 0.24);
+  border-color: rgba(252, 249, 242, 0.58);
+}
+
+.splash-lang-pill:active {
+  transform: scale(0.96);
+}
+
+.splash-lang-pill.is-active {
+  background: #FCF9F2;
+  color: #2C302E;
+  border-color: #FCF9F2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.splash-lang-pill[data-splash-lang="th"] {
+  font-family: "Noto Sans Thai", var(--font-sans);
+}
+
+/* Offset autoplay fallback cleanly above centered language dock if autoplay is blocked */
+.splash-play-fallback.is-visible {
+  top: 33%;
+}
+
+@media (min-width: 820px) {
+  .splash-lang-center-dock {
+    width: min(calc(100% - 24px), 300px);
+    padding: 11px 12px;
+  }
+}
+
+/* Idiomatic Thai / Japanese Daily Story Companion Card */
+.day-lang-digest {
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  border-left: 3px solid var(--accent-pine);
+}
+
+.day-lang-digest-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.day-lang-digest-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(58, 95, 75, 0.12);
+  color: var(--accent-pine);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.day-lang-digest-route {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.day-lang-digest-body {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.86;
+  color: var(--ink-charcoal);
+}
+
+.day-lang-digest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.day-lang-digest-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-washi);
+  border: 1px solid var(--line-hair);
+  font-size: 0.81rem;
+  line-height: 1.68;
+  color: var(--ink-charcoal);
+}
+
+.day-lang-digest-item strong {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--accent-pine);
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Dedicated Thai Typography & Multi-Language Guardrails (html[lang="th"])
+   Zero letter-spacing protects Thai combining vowels/tone marks; generous
+   line-height prevents vertical clipping; clean ICU Thai word wrapping.
+   ========================================================================== */
+html[lang="th"] {
+  --font-sans: "Noto Sans Thai", "Noto Sans TC", "PingFang HK", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif Thai", "Noto Sans Thai", "Noto Serif TC", Georgia, serif;
+}
+
+html[lang="th"] body {
+  font-family: var(--font-sans);
+  line-height: 1.88;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+html[lang="th"] h1,
+html[lang="th"] h2,
+html[lang="th"] h3,
+html[lang="th"] p,
+html[lang="th"] li,
+html[lang="th"] span,
+html[lang="th"] button,
+html[lang="th"] a,
+html[lang="th"] .hero-title,
+html[lang="th"] .masthead-title,
+html[lang="th"] .splash-title,
+html[lang="th"] .splash-title-sub,
+html[lang="th"] .splash-ed-title,
+html[lang="th"] .splash-ed-lead,
+html[lang="th"] .pill-heading,
+html[lang="th"] .tag-chip,
+html[lang="th"] .status-badge,
+html[lang="th"] .btn,
+html[lang="th"] .view-mode-btn,
+html[lang="th"] .day-tab-btn,
+html[lang="th"] .photo-caption-title,
+html[lang="th"] .photo-caption-desc,
+html[lang="th"] .filmstrip-cap,
+html[lang="th"] .day-flip-label,
+html[lang="th"] .day-flip-dir,
+html[lang="th"] .colophon-note {
+  letter-spacing: 0 !important;
+}
+
+html[lang="th"] .hero-title,
+html[lang="th"] .masthead-title,
+html[lang="th"] .splash-title,
+html[lang="th"] .splash-ed-title {
+  line-height: 1.5;
+}
+
+html[lang="th"] .pill-heading,
+html[lang="th"] .tag-chip,
+html[lang="th"] .status-badge,
+html[lang="th"] .series-pill,
+html[lang="th"] .book-tab,
+html[lang="th"] .prev-book-chip,
+html[lang="th"] .btn,
+html[lang="th"] .view-mode-btn,
+html[lang="th"] .techo-ext-link,
+html[lang="th"] .db-filter-pill,
+html[lang="th"] .db-city-pill,
+html[lang="th"] .db-pitfall-pill {
+  line-height: 1.56;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+html[lang="th"] .day-tab-btn {
+  min-width: 96px;
+  padding: 7px 10px;
+}
+
+html[lang="th"] .day-tab-sub {
+  line-height: 1.55;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+html[lang="th"] .filmstrip-cap {
+  line-height: 1.55;
+  padding-top: 1px;
+}
+
+html[lang="th"] .masthead-title {
+  font-size: 1.1rem;
+  line-height: 1.48;
+}
+
+html[lang="th"] .stamp-seal {
+  line-height: 1.38;
+  padding: 8px 6px;
+}
+
+html[lang="th"] .stamp-seal .stamp-place {
+  font-size: 0.72rem;
+}
+
+html[lang="th"] .stamp-seal .stamp-hint {
+  font-size: 0.62rem;
+}
+
+html[lang="th"] .editorial-vertical-tag {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .top-bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .lang-switcher {
+    flex-wrap: nowrap;
+  }
+
+  html[lang="th"] .view-mode-btn,
+  html[lang="ja"] .view-mode-btn {
+    font-size: 0.82rem;
+    padding: 9px 8px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  html[lang="th"] .day-quick-lookup-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  html[lang="th"] .day-quick-lookup-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  html[lang="th"] .day-flip-btn {
+    padding: 10px 10px;
+  }
+
+  html[lang="th"] .day-flip-label {
+    font-size: 0.78rem;
+    line-height: 1.48;
+  }
+}
+
