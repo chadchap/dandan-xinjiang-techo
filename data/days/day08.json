@@ -66,59 +66,70 @@
   ],
   "photos": [
     {
+      "filename": "xj8-04-steamed-fish-real.jpg",
+      "src": "./assets/grok-days/day08/xj8-04-steamed-fish-real.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "13:00 賽湖月亮灣・高白鮭魚餐廳｜品嚐賽里木湖特有高山冷水高白鮭，黑鍋上枱鮮嫩無泥味仲冒住熱氣",
+      "credit": "",
+      "source_url": "https://hk.trip.com/restaurant/china/bole/detail/restaurant-130198373/",
+      "note": ""
+    },
+    {
       "filename": "xj8-01-sayram-blueice-selfie.jpg",
       "src": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "14:15 賽里木湖點將台藍冰前自拍（乾燥玫瑰粉羽絨＋奶白毛毛耳罩）",
-      "credit": "底相：base-blueice-seanwang.jpg（Unsplash, Sean Wang, Unsplash License）＋AI 合成蛋蛋",
+      "caption": "14:15 賽里木湖點將台藍冰｜著乾燥玫瑰粉短羽絨戴奶白毛毛耳罩，喺「大西洋最後一滴眼淚」藍冰湖畔自拍",
+      "credit": "",
       "source_url": "",
-      "note": "同封面影片同款乾燥玫瑰粉造型，零帽露出銀灰微捲鮑伯頭與左顴美人痣"
+      "note": ""
     },
     {
       "filename": "xj8-02-sayram-icepush-real.jpg",
       "src": "./assets/grok-days/day08/xj8-02-sayram-icepush-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "14:40 賽里木湖湖岸剔透結晶碎冰晶與冰稜實景",
-      "credit": "底相：base-melting-ice-pixabay.jpg（Pixabay, iamangela9）https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/",
+      "caption": "14:40 賽里木湖湖岸剔透碎冰｜湖岸堆積成片水晶一樣透明嘅冰推碎冰與冰稜，陽光穿透閃出淡淡冰藍",
+      "credit": "",
       "source_url": "https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/",
-      "note": "純實景冬季冰岸原圖無改動"
-    },
-    {
-      "filename": "xj8-03-sayram-shore-backview-comp.jpg",
-      "src": "./assets/grok-days/day08/xj8-03-sayram-shore-backview-comp.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "15:00 賽里木湖冰岸 3/4 回望全身照（乾燥玫瑰粉×奶油毛毛雪靴）",
-      "credit": "底相：base-melting-ice-pixabay.jpg（Pixabay, iamangela9）https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/ ＋AI 合成蛋蛋",
-      "source_url": "https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/",
-      "note": "真實冬季雪湖底相融合全身穿搭"
-    },
-    {
-      "filename": "xj8-04-steamed-fish-real.jpg",
-      "src": "./assets/grok-days/day08/xj8-04-steamed-fish-real.jpg",
-      "tag": "真餐廳實拍 · 賽湖高白鮭",
-      "is_composite": false,
-      "is_grok_original_file": true,
-      "caption": "13:00 賽湖月亮灣午餐：高白鮭魚餐廳（賽湖月亮灣店實拍）",
-      "credit": "攜程 / Trip.com 食客實拍 — 高白鮭魚餐廳（賽湖月亮灣店）",
-      "source_url": "https://hk.trip.com/restaurant/china/bole/detail/restaurant-130198373/",
-      "note": "已升級為賽里木湖月亮灣高白鮭魚餐廳本店實拍，徹底取代舊版圖庫鯿魚"
+      "note": ""
     },
     {
       "filename": "xj8-05-sayram-blueice-crouch-comp.jpg",
       "src": "./assets/grok-days/day08/xj8-05-sayram-blueice-crouch-comp.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "14:55 賽里木湖冰岸蹲低舉剔透藍冰透光比耶",
-      "credit": "AI 蛋蛋 Canon DNA × 賽里木湖冰岸碎冰實景合成（日系互動低角）",
+      "caption": "14:55 賽湖冰岸舉藍冰比耶｜蹲喺冰岸邊揀起一塊透明藍冰舉向冬日太陽，笑住比耶記錄最夢幻瞬間",
+      "credit": "",
       "source_url": "",
-      "note": "新增多姿態日系旅拍：蹲低舉藍冰透光微笑比耶"
+      "note": ""
+    },
+    {
+      "filename": "xj8-03-sayram-shore-backview-comp.jpg",
+      "src": "./assets/grok-days/day08/xj8-03-sayram-shore-backview-comp.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:00 賽里木湖冰岸漫步回望｜著毛毛雪靴企喺無邊冰湖與遠處天山雪峰之間，輕輕回望鏡頭",
+      "credit": "",
+      "source_url": "https://pixabay.com/photos/sailimu-lake-xinjiang-melting-ice-1562859/",
+      "note": ""
+    },
+    {
+      "filename": "xj8-06-ji-hotel.jpg",
+      "src": "./assets/grok-days/day08/xj8-06-ji-hotel.jpg",
+      "tag": "博樂・賽里木湖全季酒店",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "20:30 入住全季酒店（賽里木湖景區店）｜藍調夜色下亮起暖黃木格燈光嘅景區酒店，全屋地暖好舒服",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

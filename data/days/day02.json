@@ -45,57 +45,13 @@
     {
       "filename": "xj2-01-village-selfie.jpg",
       "src": "./assets/grok-days/day02/xj2-01-village-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "09:40 阿勒泰雪村路邊斜角自拍（今日唯一全臉）",
-      "credit": "Snow Scenery in Altay Prefecture picture3（Huangdan2060，CC BY 3.0）",
+      "caption": "09:40 阿勒泰雪村晨光｜落地阿勒泰雪都後著淺灰羽絨配酒紅冷帽，喺積雪小路留低冬日初印象",
+      "credit": "",
       "source_url": "",
-      "note": "冇（第一版自動重構構圖已淘汰：qa/rej/xj2-01-v1-reframed.jpg）"
-    },
-    {
-      "filename": "xj2-02-cabin-back.jpg",
-      "src": "./assets/grok-days/day02/xj2-02-cabin-back.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "13:50 雪地金毛＋木屋，背影（腳架自拍）",
-      "credit": "picture6（Huangdan2060，CC BY 3.0）",
-      "source_url": "",
-      "note": "冇"
-    },
-    {
-      "filename": "xj2-05-jiangjunshan-real.jpg",
-      "src": "./assets/grok-days/day02/xj2-05-jiangjunshan-real.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "15:30 將軍山",
-      "credit": "Altay China horizon - Jiangjunshan Ski Resort（Pazakui，CC BY 4.0）",
-      "source_url": "",
-      "note": "冇"
-    },
-    {
-      "filename": "xj2-04-city-overlook.jpg",
-      "src": "./assets/grok-days/day02/xj2-04-city-overlook.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "18:45 雪坡俯瞰藍調阿勒泰，背影（腳架自拍）",
-      "credit": "Altay China Panorama（Pazakui，CC BY 4.0）",
-      "source_url": "",
-      "note": "左右各裁少少"
-    },
-    {
-      "filename": "xj2-03-skewer-pov.jpg",
-      "src": "./assets/grok-days/day02/xj2-03-skewer-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "20:05 羊肉串 POV（酒紅手套）",
-      "credit": "Lamb kebabs on grill at Ancient City of Kashi（N509FZ，CC BY-SA 4.0）——同款食物，唔係黑蘑菇快餐",
-      "source_url": "",
-      "note": "冇；爐邊一把剪刀被生成器抹走咗"
+      "note": ""
     },
     {
       "filename": "xj2-06-snowboots-pov-comp.jpg",
@@ -103,10 +59,76 @@
       "tag": "日系生活碎片 · 蛋蛋手帳",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "10:15 阿勒泰雪村晨步：毛毛雪靴踩粉雪＋手捧熱奶茶（俯拍碎片）",
-      "credit": "日系旅拍生活碎片：雪靴踩雪與手捧熱飲 POV",
+      "caption": "10:15 阿勒泰雪村晨步碎片｜毛毛雪靴踩入鬆軟粉雪，單手捧起滾熱奶茶邊行邊暖手",
+      "credit": "",
       "source_url": "",
-      "note": "新增不露臉日系生活碎片，增加手帳呼吸感"
+      "note": ""
+    },
+    {
+      "filename": "xj2-02-cabin-back.jpg",
+      "src": "./assets/grok-days/day02/xj2-02-cabin-back.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "13:50 阿勒泰雪地木屋遇見金毛｜喺覆雪原木屋前偶遇親人嘅大金毛，靜靜坐喺雪地拍下溫柔背影",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj2-05-jiangjunshan-real.jpg",
+      "src": "./assets/grok-days/day02/xj2-05-jiangjunshan-real.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:30 將軍山國際滑雪度假區｜開闊雪道同連綿阿爾泰山脈盡收眼底，藍天白雪好似明信片",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj2-07-cablecar.jpg",
+      "src": "./assets/grok-days/day02/xj2-07-cablecar.jpg",
+      "tag": "阿勒泰・將軍山纜車",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "16:15 將軍山觀光纜車｜坐喺透明吊廂慢慢爬升，隔住車窗俯瞰漫山雪道同阿勒泰雪山",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj2-04-city-overlook.jpg",
+      "src": "./assets/grok-days/day02/xj2-04-city-overlook.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 將軍山山頂藍調時刻｜夕陽落山後企喺高坡俯瞰漸漸亮燈嘅阿勒泰山城，成片雪坡染成粉藍",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj2-03-skewer-pov.jpg",
+      "src": "./assets/grok-days/day02/xj2-03-skewer-pov.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "20:05 黑蘑菇快餐晚餐烤串｜戴住酒紅冷手套舉起熱辣辣孜然羊肉串，吹完山頂寒風食一啖即刻回血",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj2-08-lantern-fest.jpg",
+      "src": "./assets/grok-days/day02/xj2-08-lantern-fest.jpg",
+      "tag": "阿勒泰・五百里風情街",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "21:10 五百里風情街元宵燈會｜飄住細雪企喺成條暖紅燈籠街下面，抬頭睇花燈笑到眼都彎埋",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

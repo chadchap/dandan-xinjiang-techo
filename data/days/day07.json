@@ -66,59 +66,81 @@
   ],
   "photos": [
     {
-      "filename": "xj7-01-ghostcity-selfie.jpg",
-      "src": "./assets/grok-days/day07/xj7-01-ghostcity-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "15:10 世界魔鬼城雅丹前全臉自拍",
-      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (1).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1).jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1",
-      "note": "橄欖鼠尾草綠立領羽絨＋象牙白冷帽＋焦糖格紋頸巾；已核對並修淨雜點，僅保留左臉頰（觀眾右邊）單一細小美人痣"
-    },
-    {
       "filename": "xj7-02-ghostcity-road-real.jpg",
       "src": "./assets/grok-days/day07/xj7-02-ghostcity-road-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "11:45 駛近烏爾禾魔鬼城戈壁公路實景",
-      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China - panoramio.jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_-_panoramio.jpg",
+      "caption": "11:45 駛近烏爾禾戈壁公路｜由北疆雪原一路南下，風景由白雪漸變做蒼茫遼闊嘅戈壁荒漠地貌",
+      "credit": "",
       "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_-_panoramio.jpg",
-      "note": "原圖無改動"
+      "note": ""
+    },
+    {
+      "filename": "xj7-06-urho-lunch.jpg",
+      "src": "./assets/grok-days/day07/xj7-06-urho-lunch.jpg",
+      "tag": "烏爾禾・西域味疆來",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "12:25 烏爾禾西域味疆來午餐｜進魔鬼城前喺暖笠笠嘅新疆小館撕開脆香熱饢、配抓飯同熱奶茶充飽電",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj7-01-ghostcity-selfie.jpg",
+      "src": "./assets/grok-days/day07/xj7-01-ghostcity-selfie.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:10 世界魔鬼城雅丹前留影｜著橄欖綠長風衣羽絨配焦糖格紋頸巾，喺億萬年風蝕雅丹地貌前打卡",
+      "credit": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(1",
+      "note": ""
     },
     {
       "filename": "xj7-03-ghostcity-backview-comp.jpg",
       "src": "./assets/grok-days/day07/xj7-03-ghostcity-backview-comp.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "15:35 魔鬼城戈壁步道側身背影",
-      "credit": "中国新疆克拉玛依市魔鬼城 China Xinjiang, Karamay Ghost City China X - panoramio (2).jpg（罗布泊，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(2).jpg",
+      "caption": "15:35 魔鬼城戈壁步道遠眺｜迎住戈壁大風沿木棧道向城堡狀赤褐土丘行去，彷彿踏入異星球電影場景",
+      "credit": "",
       "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E5%85%8B%E6%8B%89%E7%8E%9B%E4%BE%9D%E5%B8%82%E9%AD%94%E9%AC%BC%E5%9F%8E_China_Xinjiang,_Karamay_Ghost_City_China_X_-_panoramio_(2",
-      "note": "全套橄欖綠羽絨＋深朱古力闊腳褲＋焦糖雪靴，夕陽長影自然融合"
-    },
-    {
-      "filename": "xj7-04-dapanji-real.jpg",
-      "src": "./assets/grok-days/day07/xj7-04-dapanji-real.jpg",
-      "tag": "真餐廳實拍 · 奎屯沙灣大盤雞",
-      "is_composite": false,
-      "is_grok_original_file": true,
-      "caption": "19:50 奎屯晚餐：徐記沙灣大盤雞（奎屯實店實拍）",
-      "credit": "Trip.com 食客實拍 — 徐記沙灣大盤雞（奎屯店）",
-      "source_url": "https://tw.trip.com/restaurant/china/kuytun/detail/restaurant-22813940/",
-      "note": "已升級為奎屯沙灣大盤雞實店實拍圖"
+      "note": ""
     },
     {
       "filename": "xj7-05-ghostcity-wind-comp.jpg",
       "src": "./assets/grok-days/day07/xj7-05-ghostcity-wind-comp.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "16:05 烏爾禾魔鬼城夕陽側臉撩髮望雅丹",
-      "credit": "AI 蛋蛋 Canon DNA × 烏爾禾魔鬼城實景雅丹合成（日系側臉逆光）",
+      "caption": "16:05 魔鬼城夕陽側臉撩髮｜日落前嘅暖金色光線打喺雅丹土丘上，迎風輕輕撩起被吹散嘅銀灰短髮",
+      "credit": "",
       "source_url": "",
-      "note": "新增多姿態日系旅拍：夕陽側臉輕撩風吹銀灰短髮"
+      "note": ""
+    },
+    {
+      "filename": "xj7-07-jinling-hotel.jpg",
+      "src": "./assets/grok-days/day07/xj7-07-jinling-hotel.jpg",
+      "tag": "奎屯・金陵國際飯店",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "19:15 入住奎屯金陵國際飯店｜傍晚安抵奎屯涉外五星酒店，先放低大行李休息，再去食沙灣大盤雞",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj7-04-dapanji-real.jpg",
+      "src": "./assets/grok-days/day07/xj7-04-dapanji-real.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "19:50 奎屯晚餐・徐記沙灣大盤雞｜色澤紅亮油潤嘅大盤雞配軟糯薯仔同吸汁皮帶麵，熱辣香濃超開胃",
+      "credit": "",
+      "source_url": "https://tw.trip.com/restaurant/china/kuytun/detail/restaurant-22813940/",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

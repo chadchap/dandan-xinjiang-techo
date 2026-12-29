@@ -64,57 +64,68 @@
     {
       "filename": "xj4-01-morning-real.jpg",
       "src": "./assets/grok-days/day04/xj4-01-morning-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "08:15 禾木清晨藍調雪屋",
-      "credit": "Snow Scenery in Altay Prefecture, Xinjiang, China, picture10.jpg（Huangdan2060，CC BY 3.0）",
+      "caption": "08:15 禾木老村藍調清晨｜日出前嘅靜謐雪村仲未有遊人，木屋屋頂積雪喺冷藍晨光下顯得格外治癒",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切"
+      "note": ""
+    },
+    {
+      "filename": "xj4-07-jikepulin-powder.jpg",
+      "src": "./assets/grok-days/day04/xj4-07-jikepulin-powder.jpg",
+      "tag": "禾木・吉克普林滑雪場",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "10:45 吉克普林雪場玩粉雪｜坐喺鬆軟到似棉花糖嘅雪道邊，雙手揚起一把陽光下閃閃發光嘅粉雪",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     },
     {
       "filename": "xj4-02-jikepulin-ski-selfie.jpg",
       "src": "./assets/grok-days/day04/xj4-02-jikepulin-ski-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "11:45 吉克普林雪坡滑雪裝全臉斜角自拍",
-      "credit": "Snow Scenery in Altay Prefecture, Xinjiang, China, picture1.jpg（Huangdan2060，CC BY 3.0）",
+      "caption": "11:45 吉克普林雪坡滑雪｜換上冰藍拼白滑雪服同護目鏡，企喺開闊粉雪雪道前留下帥氣滑雪照",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切；今日唯一全臉；運動換裝"
+      "note": ""
     },
     {
       "filename": "xj4-03-milktea-pov.jpg",
       "src": "./assets/grok-days/day04/xj4-03-milktea-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "15:15 百年老屋熱鹹奶茶 POV",
-      "credit": "Uyghur milk tea.jpg（Lajmmoore，CC BY-SA 4.0）",
+      "caption": "15:15 百年老屋熱鹹奶茶｜滑完雪返村躲入暖暖木屋，捧起一杯濃郁鹹香嘅圖瓦熱奶茶暖晒成個人",
+      "credit": "",
       "source_url": "",
-      "note": "上下輕微裁切突出碗面；同款食物非店內實拍"
+      "note": ""
+    },
+    {
+      "filename": "xj4-08-tuva-music-cabin.jpg",
+      "src": "./assets/grok-days/day04/xj4-08-tuva-music-cabin.jpg",
+      "tag": "禾木村・百年老屋",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "15:30 禾木百年老屋聽圖瓦音樂｜圍住劈啪作響嘅柴火爐，捧住熱鹹奶茶聽當地樂師拉馬頭琴",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     },
     {
       "filename": "xj4-04-hemu-cabin-back.jpg",
       "src": "./assets/grok-days/day04/xj4-04-hemu-cabin-back.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "16:20 禾木老村木屋雪徑腳架背影",
-      "credit": "Snow Scenery in Altay Prefecture, Xinjiang, China, picture5.jpg（Huangdan2060，CC BY 3.0）",
+      "caption": "16:20 禾木老村雪徑慢行｜換返冰藍日常冬裝沿住原木圍欄雪徑慢慢行，享受黃昏前最寧靜嘅小村時光",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切；腳架自拍"
-    },
-    {
-      "filename": "xj4-05-hotpot-pov.jpg",
-      "src": "./assets/grok-days/day04/xj4-05-hotpot-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "18:45 繁花里餐廳炭火銅鍋土火鍋 POV",
-      "credit": "Copper hot pot \"tong guo\".jpg（Bbbzhu，CC BY-SA 4.0）",
-      "source_url": "",
-      "note": "零裁切；同款食物非店內實拍"
+      "note": ""
     },
     {
       "filename": "xj4-06-cabin-mirror-comp.jpg",
@@ -122,10 +133,21 @@
       "tag": "日系生活碎片 · 蛋蛋手帳",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "17:45 禾木木屋黃昏：復古木框鏡對鏡自拍（燕麥麻花冷衫×森林綠頸巾）",
-      "credit": "AI 蛋蛋 Canon DNA × 禾木木屋實景木窗合成（日系對鏡自拍）",
+      "caption": "17:45 禾木木屋黃昏對鏡自拍｜返房換上燕麥麻花冷衫配森林綠頸巾，喺復古原木鏡前影低暖燈穿搭",
+      "credit": "",
       "source_url": "",
-      "note": "新增日本女仔旅拍定番：木屋房內自然對鏡自拍"
+      "note": ""
+    },
+    {
+      "filename": "xj4-05-hotpot-pov.jpg",
+      "src": "./assets/grok-days/day04/xj4-05-hotpot-pov.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 繁花里炭火銅鍋土火鍋｜高高嘅傳統銅鍋咕嚕咕嚕滾住鮮嫩羊肉同蔬菜，零下冬夜最滿足嘅大餐",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

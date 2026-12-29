@@ -66,59 +66,81 @@
   ],
   "photos": [
     {
-      "filename": "xj6-01-kanas-bluehour-selfie.jpg",
-      "src": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "08:35 喀納斯村藍調晨光退房前全臉自拍",
-      "credit": "Snow Scenery in Altay Prefecture, Xinjiang, China, picture9.jpg（Huangdan2060，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture9.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture9.jpg",
-      "note": "薰衣草紫羽絨＋奶油白冷帽，冷調藍光融合"
-    },
-    {
-      "filename": "xj6-02-s232-snowplains-real.jpg",
-      "src": "./assets/grok-days/day06/xj6-02-s232-snowplains-real.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "10:30 喀納斯→布爾津雪原公路實景",
-      "credit": "Snow Scenery in Altay Prefecture, Xinjiang, China, picture4.jpg（Huangdan2060，CC BY 3.0）— https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture4.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture4.jpg",
-      "note": "原圖右側已有路人，保留原貌無改動"
-    },
-    {
-      "filename": "xj6-03-burqin-fish-pov.jpg",
-      "src": "./assets/grok-days/day06/xj6-03-burqin-fish-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "18:45 印府紅燒冷水魚餐桌 POV",
-      "credit": "Dry-braised perch on Z99 (20260107181619).jpg（N509FZ，CC BY-SA 4.0）— https://commons.wikimedia.org/wiki/File:Dry-braised_perch_on_Z99_(20260107181619).jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Dry-braised_perch_on_Z99_(20260107181619",
-      "note": "標明為紅燒冷水魚「同款菜式示意」，原圖魚菜 100% 保留"
-    },
-    {
-      "filename": "xj6-04-kanas-winter-farewell-real.jpg",
-      "src": "./assets/grok-days/day06/xj6-04-kanas-winter-farewell-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
-      "is_composite": false,
-      "is_grok_original_file": true,
-      "caption": "09:00 臨別回望喀納斯冬季冰湖",
-      "credit": "Kanas Lake Winter.jpg（Pazakui，CC BY 4.0）— https://commons.wikimedia.org/wiki/File:Kanas_Lake_Winter.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Kanas_Lake_Winter.jpg",
-      "note": "與 Day 5 同款 Wikimedia 冬季實景底相，用作 6 日收官明信片"
-    },
-    {
       "filename": "xj6-05-techo-flatlay-comp.jpg",
       "src": "./assets/grok-days/day06/xj6-05-techo-flatlay-comp.jpg",
       "tag": "日系生活碎片 · 蛋蛋手帳",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "08:10 喀納斯退房前：窗邊寫手帳＋熱鹹奶茶＋毛毛耳罩靜物碎片",
-      "credit": "日系手帳生活靜物碎片：冰湖窗景×手寫本×黃銅鋼筆",
+      "caption": "08:10 喀納斯退房前寫手帳｜清晨喺結霜木窗邊攤開手帳本同黃銅鋼筆，配熱奶茶同毛毛耳罩記低冰湖回憶",
+      "credit": "",
       "source_url": "",
-      "note": "新增不露臉手帳靜物碎片，呼應日系旅行誌氣質"
+      "note": ""
+    },
+    {
+      "filename": "xj6-01-kanas-bluehour-selfie.jpg",
+      "src": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "08:35 喀納斯藍調晨光留影｜退房前著柔霧薰衣草紫羽絨企喺木屋前，趁日出前藍調雪景影低告別照",
+      "credit": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture9.jpg",
+      "note": ""
+    },
+    {
+      "filename": "xj6-04-kanas-winter-farewell-real.jpg",
+      "src": "./assets/grok-days/day06/xj6-04-kanas-winter-farewell-real.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": false,
+      "is_grok_original_file": true,
+      "caption": "09:00 臨別回望喀納斯冰湖｜離開景區前最後一眼望向被白雪同松林擁抱嘅靜謐冰湖，記住呢片純淨藍白",
+      "credit": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kanas_Lake_Winter.jpg",
+      "note": ""
+    },
+    {
+      "filename": "xj6-02-s232-snowplains-real.jpg",
+      "src": "./assets/grok-days/day06/xj6-02-s232-snowplains-real.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "10:30 S232 省道雪原公路｜包車沿 S232 省道落山前往布爾津，車窗外係一望無際嘅遼闊雪原公路",
+      "credit": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Snow_Scenery_in_Altay_Prefecture,_Xinjiang,_China,_picture4.jpg",
+      "note": ""
+    },
+    {
+      "filename": "xj6-06-burqin-fish-lunch.jpg",
+      "src": "./assets/grok-days/day06/xj6-06-burqin-fish-lunch.jpg",
+      "tag": "布爾津・小鄉村熬魚館",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "13:20 小鄉村熬魚館午餐｜熱氣騰騰嘅布爾津砂鍋冷水魚配烤芝麻饢餅同熱茶，落山第一餐超治癒",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj6-07-burqin-wharf.jpg",
+      "src": "./assets/grok-days/day06/xj6-07-burqin-wharf.jpg",
+      "tag": "布爾津・中俄老碼頭",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "15:45 中俄老碼頭風情街散步｜著住薰衣草紫短羽絨行過粉嫩俄式尖頂木屋，喺冬日斜陽下慢逛童話小鎮",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj6-03-burqin-fish-pov.jpg",
+      "src": "./assets/grok-days/day06/xj6-03-burqin-fish-pov.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 印府冷水魚收官晚餐｜北疆雪村行程最後一晚，喺布爾津老店歎鮮嫩紅燒冷水魚慶祝六日圓滿",
+      "credit": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dry-braised_perch_on_Z99_(20260107181619",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

@@ -64,68 +64,90 @@
     {
       "filename": "xj5-01-snowroad-back.jpg",
       "src": "./assets/grok-days/day05/xj5-01-snowroad-back.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "10:30 禾木→賈登峪雪林路背影",
-      "credit": "Snowy Forest Road (38738265944).jpg（Tony Webster，CC BY 2.0，示意）",
+      "caption": "10:30 禾木→賈登峪雪林公路｜沿途兩側全部係高大白樺林同銀白雪松，落車企喺林間雪道回望山谷",
+      "credit": "",
       "source_url": "",
-      "note": "原圖 1600×1068 → 1152×864 輕微裁切"
+      "note": ""
     },
     {
       "filename": "xj5-02-kanas-lake-real.jpg",
       "src": "./assets/grok-days/day05/xj5-02-kanas-lake-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "12:45 喀納斯湖冬季冰湖全景",
-      "credit": "Kanas Lake Winter.jpg（Pazakui，CC BY 4.0，真實景相）",
+      "caption": "12:45 喀納斯湖冬季冰湖｜半封凍嘅冰湖配深邃湛藍出水口同連綿雪峰，冬天先睇到嘅秘境靜謐感",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切"
+      "note": ""
     },
     {
       "filename": "xj5-03-noodles-pov.jpg",
       "src": "./assets/grok-days/day05/xj5-03-noodles-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "13:40 贊納餐廳過油肉拌麵 POV",
-      "credit": "Mixed noodles with sautéed lamb and chili at Bayingolin Jinsite, Beijing (20210408172244).jpg（N509FZ，CC BY-SA 4.0，同款食物）",
+      "caption": "13:40 贊納餐廳過油肉拌麵｜手工拉麵爽口彈牙、掛滿香濃炒羊肉汁，行完冰湖食一大碗即刻暖返晒",
+      "credit": "",
       "source_url": "",
-      "note": "原圖 1600×1067 → 1152×864 輕微裁切"
-    },
-    {
-      "filename": "xj5-04-village-selfie.jpg",
-      "src": "./assets/grok-days/day05/xj5-04-village-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "15:45 老村雪徑全臉自拍（唯一全臉）",
-      "credit": "Winter in village Mga.jpg（Petr Savchenko，CC BY 3.0，示意）",
-      "source_url": "",
-      "note": "零裁切"
-    },
-    {
-      "filename": "xj5-05-stew-candid.jpg",
-      "src": "./assets/grok-days/day05/xj5-05-stew-candid.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "18:45 悠然山莊熱燉羊肉側拍",
-      "credit": "Yerevan, Lamb and mutton curry, Armenian cuisine, Armenia.jpg（Vyacheslav Argenberg，CC BY 4.0，同款食物）",
-      "source_url": "",
-      "note": "原圖 1600×1063 → 1152×864 輕微裁切"
+      "note": ""
     },
     {
       "filename": "xj5-06-kanas-turnback-comp.jpg",
       "src": "./assets/grok-days/day05/xj5-06-kanas-turnback-comp.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "14:20 喀納斯白樺雪徑漫步回眸抱頸巾笑眼",
-      "credit": "AI 蛋蛋 Canon DNA × 喀納斯冰湖冬季實景合成（日系回眸他拍）",
+      "caption": "14:20 喀納斯白樺雪徑回眸｜行喺飄雪嘅白樺林小徑，雙手輕輕抱住厚頸巾轉身笑望鏡頭",
+      "credit": "",
       "source_url": "",
-      "note": "新增多姿態日系旅拍：雪徑漫步回眸抱頸巾"
+      "note": ""
+    },
+    {
+      "filename": "xj5-08-kanas-threebays.jpg",
+      "src": "./assets/grok-days/day05/xj5-08-kanas-threebays.jpg",
+      "tag": "喀納斯・月亮灣",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "15:35 喀納斯月亮灣霧凇木棧道｜沿住覆雪木棧道漫步，停低望向銀白霧凇包圍嘅翡翠藍 S 形冰河灣",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj5-04-village-selfie.jpg",
+      "src": "./assets/grok-days/day05/xj5-04-village-selfie.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "15:45 喀納斯老村雪徑留影｜著檸檬黃短羽絨配炭灰冷帽漫步圖瓦木屋巷仔，明亮黃色喺雪地特別搶眼",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj5-07-kanas-teahouse.jpg",
+      "src": "./assets/grok-days/day05/xj5-07-kanas-teahouse.jpg",
+      "tag": "喀納斯老村・木屋茶座",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "16:50 喀納斯老村木屋下午茶｜窗外飄住雪，雙手捧起滾熱磚茶鹹奶茶配金黃酥脆包爾薩克暖身",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj5-05-stew-candid.jpg",
+      "src": "./assets/grok-days/day05/xj5-05-stew-candid.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 悠然山莊熱燉羊肉｜夜晚喺喀納斯新村暖屋品嚐清燉大塊羊肉，熱氣冒上嚟成間房都係肉香",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

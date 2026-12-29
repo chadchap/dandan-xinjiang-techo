@@ -6028,6 +6028,45 @@ body.is-splash-locked {
   border-radius: 8px;
 }
 
+/* ==========================================================================
+   v6.2 Clean 2-Line Travel Story Photo Captions (Zero AI Boilerplate)
+   ========================================================================== */
+.photo-caption-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+
+.photo-time-chip {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.04em;
+  flex: 0 0 auto;
+}
+
+.photo-caption-title {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-charcoal);
+  letter-spacing: 0.02em;
+}
+
+.photo-caption-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+
 
 
 

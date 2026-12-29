@@ -64,46 +64,57 @@
     {
       "filename": "xj9-01-guozigou-selfie.jpg",
       "src": "./assets/grok-days/day09/xj9-01-guozigou-selfie.jpg",
-      "tag": "Grok Page 擷取 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "10:30 果子溝大橋觀景台自拍（磚紅短羽絨＋森林綠頸巾）",
-      "credit": "Wikimedia Commons 真實冬季底相（千里走单骑，2016-12）＋AI 合成蛋蛋",
+      "caption": "10:30 果子溝大橋觀景台｜穿過連綿隧道群抵達觀景台，背後係橫跨雪山峽谷、宛如巨龍嘅壯觀斜拉大橋",
+      "credit": "",
       "source_url": "",
-      "note": "磚紅羽絨＋燕麥白毛球冷帽＋深森林綠頸巾，清晰呈現銀灰鮑伯頭與左顴美人痣（自 Grok Book 2 頁面擷取，待 Drive 補傳原檔）"
+      "note": ""
     },
     {
       "filename": "xj9-02-pepper-chicken-real.jpg",
       "src": "./assets/grok-days/day09/xj9-02-pepper-chicken-real.jpg",
-      "tag": "Grok Page 擷取 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": false,
-      "caption": "13:00 實拍示意｜新疆椒麻雞同款菜式參考",
-      "credit": "Wikimedia Commons（新疆椒麻雞同款菜式實拍示意，非本店出品）",
+      "caption": "13:00 伊寧午餐・新疆椒麻雞｜手撕嫩滑雞肉拌入青紅花椒油同洋蔥絲，麻香清爽、係伊犁最具代表性味道",
+      "credit": "",
       "source_url": "",
-      "note": "標明為同款菜式參考，非老太太椒麻雞本店出品"
-    },
-    {
-      "filename": "xj9-03-yining-snowynight-comp.jpg",
-      "src": "./assets/grok-days/day09/xj9-03-yining-snowynight-comp.jpg",
-      "tag": "Grok Page 擷取 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": false,
-      "caption": "21:00 伊寧雪夜街燈下回眸（磚紅羽絨＋燕麥白冷帽）",
-      "credit": "Wikimedia Commons 伊寧冬夜真實底相（0999，2007-12）＋AI 合成蛋蛋",
-      "source_url": "",
-      "note": "暖橙街燈雪夜散步實景融合，待 Drive 補傳原尺寸檔後無損替換"
+      "note": ""
     },
     {
       "filename": "xj9-04-yining-bluewindow-comp.jpg",
       "src": "./assets/grok-days/day09/xj9-04-yining-bluewindow-comp.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "15:40 伊寧六星街／喀贊其覆雪天藍木窗框側身微笑",
-      "credit": "AI 蛋蛋 Canon DNA × 伊寧冬季天藍木窗街景合成（日系街拍他拍）",
+      "caption": "15:40 伊寧六星街天藍木窗框｜著磚紅羽絨配森林綠頸巾斜倚喺覆雪雕花藍窗旁，暖紅撞天藍特別出片",
+      "credit": "",
       "source_url": "",
-      "note": "新增多姿態日系旅拍：磚紅短羽絨配天藍雕花木窗框"
+      "note": ""
+    },
+    {
+      "filename": "xj9-03-yining-snowynight-comp.jpg",
+      "src": "./assets/grok-days/day09/xj9-03-yining-snowynight-comp.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "21:00 伊寧雪夜街燈下回眸｜食完漢人街烤肉喺飄雪黃昏街燈下慢慢行返酒店，暖黃光影映住雪地單車好溫柔",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj9-05-intercity-hotel.jpg",
+      "src": "./assets/grok-days/day09/xj9-05-intercity-hotel.jpg",
+      "tag": "伊寧・六星街城際酒店",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "21:40 入住伊寧六星街環球港城際酒店｜逛完雪夜伊寧返到全新開幕嘅涉外酒店，沖個熱水涼暖笠笠瞓覺",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "grok_page_extracted_photos",

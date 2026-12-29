@@ -44,57 +44,79 @@
     {
       "filename": "xj1-01-snow-selfie.jpg",
       "src": "./assets/grok-days/day01/xj1-01-snow-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "11:00 烏魯木齊第一次踩雪自拍（薄荷綠冷帽×米白長羽絨）",
-      "credit": "底相：「寒冷的.Cold.雪.Snow 中國新疆烏魯木齊市」— 罗布泊，CC BY 3.0（Wikimedia Commons）",
+      "caption": "11:00 烏魯木齊街頭初踩雪｜戴上薄荷綠冷帽著米白長羽絨，喺零下雪地興奮影下第一張冬旅自拍",
+      "credit": "",
       "source_url": "",
-      "note": "真實底相＋AI 合成蛋蛋，統一濾鏡只調色唔改內容"
+      "note": ""
+    },
+    {
+      "filename": "xj1-06-museum-hall.jpg",
+      "src": "./assets/grok-days/day01/xj1-06-museum-hall.jpg",
+      "tag": "烏魯木齊・新疆博物館",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "12:40 新疆維吾爾自治區博物館｜著住米白羽絨配薄荷綠冷帽，靜靜企喺展櫃前睇古絲路織錦與陶器展品",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     },
     {
       "filename": "xj1-02-polo-pov.jpg",
       "src": "./assets/grok-days/day01/xj1-02-polo-pov.jpg",
-      "tag": "真餐廳實拍 · 開帝銳抓飯",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "14:10 午餐：開帝銳抓飯（烏魯木齊老字號本店實拍）",
-      "credit": "Trip.com / 攜程食客實拍 — 開帝銳抓飯（烏魯木齊西河壩店）",
+      "caption": "14:10 午餐・開帝銳抓飯｜粒粒分明嘅胡蘿蔔羊肉手抓飯配大塊軟嫩羊腿，烏魯木齊老字號地道滋味",
+      "credit": "",
       "source_url": "https://tw.trip.com/restaurant/china/urumqi/detail/restaurant-30931658/",
-      "note": "已升級為開帝銳抓飯烏魯木齊本店實拍圖，取代舊版異地示意圖"
+      "note": ""
     },
     {
       "filename": "xj1-03-bazaar-back.jpg",
       "src": "./assets/grok-days/day01/xj1-03-bazaar-back.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "15:40 新疆國際大巴扎磚塔下背影",
-      "credit": "底相：「20231218 Xinjiang International Grand Bazaar 01」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+      "caption": "15:40 新疆國際大巴扎磚塔下｜企喺高聳伊斯蘭風格絲路觀光塔下仰望冬日藍天，感受濃濃西域氛圍",
+      "credit": "",
       "source_url": "",
-      "note": "合成時畫面微幅放大裁窄"
+      "note": ""
     },
     {
       "filename": "xj1-04-bazaar-selfie.jpg",
       "src": "./assets/grok-days/day01/xj1-04-bazaar-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "15:53 新疆國際大巴扎磚塔前自拍（鼻哥凍紅晒）",
-      "credit": "底相：「20231218 Xinjiang International Grand Bazaar 02」— Windmemories，CC BY-SA 4.0（Wikimedia Commons，2023-12-18）",
+      "caption": "15:53 國際大巴扎廣場留影｜喺異域穹頂同熱鬧巴扎街角打卡，寒風吹到鼻尖微微凍紅",
+      "credit": "",
       "source_url": "",
-      "note": "藍天下實景底相＋AI 合成蛋蛋"
+      "note": ""
     },
     {
       "filename": "xj1-05-samsa-pov.jpg",
       "src": "./assets/grok-days/day01/xj1-05-samsa-pov.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋合拍",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "17:30 大巴扎黃昏：雙手捧熱辣辣烤包子湊近笑（薄荷綠冷帽×米白羽絨）",
-      "credit": "AI 蛋蛋 Canon DNA × 新疆國際大巴扎黃昏街景合成（日系捧食互動姿態）",
+      "caption": "17:30 大巴扎黃昏烤包子｜雙手捧起剛出爐仲冒熱氣嘅酥脆烤包子，湊近面頰滿足咁笑",
+      "credit": "",
       "source_url": "",
-      "note": "取代舊版 AI 假手示意圖，改為自然日系女生捧烤包子旅拍"
+      "note": ""
+    },
+    {
+      "filename": "xj1-07-hotel-techo.jpg",
+      "src": "./assets/grok-days/day01/xj1-07-hotel-techo.jpg",
+      "tag": "烏魯木齊・二道橋酒店",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "18:50 二道橋酒店暖燈夜記｜換上淺灰珊瑚絨睡衣，喺枱燈下邊飲熱奶茶邊將第一日行程寫落手帳",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

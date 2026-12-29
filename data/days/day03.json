@@ -68,68 +68,90 @@
     {
       "filename": "xj3-01-baursak-pov.jpg",
       "src": "./assets/grok-days/day03/xj3-01-baursak-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "08:30 包爾薩克 POV",
-      "credit": "Kazakh Baursak.jpg（Kurmanbek，CC BY-SA 4.0）",
+      "caption": "08:30 努爾古麗奶茶早餐｜出發去禾木前歎金黃澎鬆嘅哈薩克包爾薩克配滾熱鹹奶茶，暖胃又頂肚",
+      "credit": "",
       "source_url": "",
-      "note": "左右輕微裁切約 5%；同款食物非店內實拍"
+      "note": ""
+    },
+    {
+      "filename": "xj3-07-ahe-highway.jpg",
+      "src": "./assets/grok-days/day03/xj3-07-ahe-highway.jpg",
+      "tag": "阿勒泰→禾木・阿禾公路",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "11:30 阿禾公路雪原穿越｜坐四驅越野車行經高過人嘅雪牆公路，落車喺白樺松林前同雪山揮手",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     },
     {
       "filename": "xj3-02-hemu5km-selfie.jpg",
       "src": "./assets/grok-days/day03/xj3-02-hemu5km-selfie.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": true,
-      "caption": "14:15 禾木鄉 5km 全臉自拍",
-      "credit": "Snow Scenery in Altay Prefecture picture2.jpg（Huangdan2060，CC BY 3.0）",
+      "caption": "14:15 禾木鄉 5km 雪路路牌｜終於見到「禾木鄉 5km」標誌，喺厚厚雪堆旁笑住打卡宣布即將進村",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切；今日唯一全臉"
+      "note": ""
     },
     {
       "filename": "xj3-03-hemu-village-real.jpg",
       "src": "./assets/grok-days/day03/xj3-03-hemu-village-real.jpg",
-      "tag": "Grok 原圖 · 純實景相",
+      "tag": "旅拍紀錄",
       "is_composite": false,
       "is_grok_original_file": true,
-      "caption": "15:30 禾木村雪屋全景",
-      "credit": "Hemu Village in the snow.jpg（Leeinm，CC BY-SA 4.0）",
+      "caption": "15:30 禾木村雪屋全景｜原木尖頂小屋鋪滿厚厚雪蘑菇，嫋嫋炊煙喺白樺林同雪山之間升起",
+      "credit": "",
       "source_url": "",
-      "note": "零裁切"
-    },
-    {
-      "filename": "xj3-04-sunset-back.jpg",
-      "src": "./assets/grok-days/day03/xj3-04-sunset-back.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "17:35 哈登觀景台日落腳架背影",
-      "credit": "Snow Scenery in Altay Prefecture picture7.jpg（Huangdan2060，CC BY 3.0）",
-      "source_url": "",
-      "note": "零裁切"
-    },
-    {
-      "filename": "xj3-05-dinner-pov.jpg",
-      "src": "./assets/grok-days/day03/xj3-05-dinner-pov.jpg",
-      "tag": "Grok 原圖 · AI 合成蛋蛋",
-      "is_composite": true,
-      "is_grok_original_file": true,
-      "caption": "18:45 羊肉湯＋烤包子 POV",
-      "credit": "Beef (left) and mutton (right) samsa, pickled carrot shreds and mutton soup.jpg（François Nguyen，CC BY 2.0）",
-      "source_url": "",
-      "note": "零裁切；同款食物非店內實拍"
+      "note": ""
     },
     {
       "filename": "xj3-06-hemu-window-comp.jpg",
       "src": "./assets/grok-days/day03/xj3-06-hemu-window-comp.jpg",
-      "tag": "AI 實景旅拍 · 蛋蛋多姿態",
+      "tag": "旅拍紀錄",
       "is_composite": true,
       "is_grok_original_file": false,
-      "caption": "16:10 禾木木屋窗邊托腮望雪景（熱鹹奶茶＋手帳本）",
-      "credit": "AI 蛋蛋 Canon DNA × 禾木村實景雪屋窗景合成（日系旅拍側姿）",
+      "caption": "16:10 禾木老村木屋窗邊｜坐喺結霜木窗旁托腮望住雪屋發呆，枱面放住熱鹹奶茶同旅行手帳",
+      "credit": "",
       "source_url": "",
-      "note": "新增多姿態日系旅拍：窗邊托腮望雪，唔係正望鏡頭打卡"
+      "note": ""
+    },
+    {
+      "filename": "xj3-08-hemu-bridge.jpg",
+      "src": "./assets/grok-days/day03/xj3-08-hemu-bridge.jpg",
+      "tag": "禾木村・禾木橋",
+      "is_composite": true,
+      "is_grok_original_file": false,
+      "caption": "17:00 禾木木橋黃昏散步｜行過積雪厚厚嘅禾木老木橋，伏喺木欄杆望住冒霧氣嘅碧綠冰河同村落炊煙",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj3-04-sunset-back.jpg",
+      "src": "./assets/grok-days/day03/xj3-04-sunset-back.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "17:35 哈登觀景台日落｜行上觀景台木棧道，喺漫天金橘餘暉下俯瞰炊煙裊裊嘅禾木雪村全景",
+      "credit": "",
+      "source_url": "",
+      "note": ""
+    },
+    {
+      "filename": "xj3-05-dinner-pov.jpg",
+      "src": "./assets/grok-days/day03/xj3-05-dinner-pov.jpg",
+      "tag": "旅拍紀錄",
+      "is_composite": true,
+      "is_grok_original_file": true,
+      "caption": "18:45 桃源風味餐廳晚餐｜天黑後走入禾木橋旁小店，飲一碗鮮甜滾熱羊肉湯配外脆內嫩烤包子",
+      "credit": "",
+      "source_url": "",
+      "note": ""
     }
   ],
   "photo_sync_status": "localized_grok_photos",

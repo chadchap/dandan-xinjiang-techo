@@ -55,7 +55,7 @@
       closeup_title: '毎日の顔パーツ微細成長ポートレート',
       timeline_title: '今日のタイムライン',
       map_title: '歩いたルート（行過嘅路）',
-      diary_title: '02 · リアル写真＋AI合成ダイアリー',
+      diary_title: '02 · 旅のフォトダイアリー',
       tips_title: 'Chad & Nicha への冬旅実践メモ',
       reflection_title: '今日の反省',
       footer_sync_label: 'ヘッダー・フッター統一更新日'
@@ -1654,109 +1654,166 @@
     `;
   }
 
-  function getWarmPhotoTag(photo) {
-    if (!photo) return '● 旅拍';
-    return photo.is_composite ? '● 蛋蛋合拍' : '● 實景直出';
+  function parsePhotoMinutes(caption) {
+    const m = String(caption || '').match(/(\d{1,2}):(\d{2})/);
+    if (!m) return 9999;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
+  function parseSlotStartMinutes(line) {
+    const s = String(line || '').trim();
+    if (/前一晚|日照|日出|日落|氣候參考/.test(s)) return -1;
+    const m = s.match(/^(?:###\s+|-\s+\*\*|\*\*)(?:約\s*)?(\d{1,2}):(\d{2})/);
+    if (!m) return -1;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
+  function splitPhotoCaption(caption) {
+    const raw = String(caption || '').trim();
+    const tm = raw.match(/^(\d{1,2}:\d{2})\s*(.+)$/);
+    const time = tm ? tm[1] : '';
+    const rest = tm ? tm[2].trim() : raw;
+    const parts = rest.split(/[｜|]/);
+    const title = (parts[0] || rest).trim();
+    const desc = parts.slice(1).join('・').trim();
+    return { time, title, desc };
+  }
+
+  function cleanProseForReader(text) {
+    let s = String(text || '');
+    // Hide robotic technical filename / AI synthesis / stock-photo parentheticals in reader view (raw archive untouched)
+    s = s.replace(/[（(][^）)]*(?:xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)|AI\s*(?:合成|生成)|底相為|底相[：:]|相\s*\d{2}|冇相[：:])[^）)]*[）)]/gi, '');
+    s = s.replace(/`?xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)`?/gi, '');
+    s = s.replace(/真實(?:底相|相片)[＋+]AI\s*合成蛋蛋(?:隻手)?[｜|。]?/gi, '');
+    return s.replace(/\s{2,}/g, ' ').trim();
+  }
+
+  function isTechnicalPhotoMetaBullet(text) {
+    const plain = String(text || '').replace(/^\*\*|\*\*$/g, '').trim();
+    if (/^(?:相片|附圖|底相|相\s*\d{2})/i.test(plain) && /(?:xj\d+-|AI\s*(?:合成|生成)|真實(?:底相|相片)|底相[：:「]|Wikimedia|CC\s*BY|CC0|同款菜式)/i.test(plain)) {
+      return true;
+    }
+    if (/Wikimedia\s*Commons.*(?:底相|示意相)/i.test(plain)) {
+      return true;
+    }
+    return false;
   }
 
   function renderPhotoCard(photo, opts) {
     if (!photo) return '';
     const o = opts || {};
-    const tagClass = photo.is_composite ? 'photo-tag--composite' : 'photo-tag--real';
-    const warmTag = getWarmPhotoTag(photo);
     const tiltCls = o.tilt === 'left' ? 'photo-polaroid--tilt-l' : o.tilt === 'right' ? 'photo-polaroid--tilt-r' : '';
     const inlineCls = o.inline ? 'photo-polaroid--inline' : '';
-    const creditInner =
-      photo.source_url && photo.source_url.startsWith('http')
-        ? `<a class="photo-credit-link" href="${esc(photo.source_url)}" target="_blank" rel="noopener noreferrer">${esc(photo.credit || '相片來源')}</a>`
-        : photo.credit
-        ? `<span class="photo-credit-text">${esc(photo.credit)}</span>`
-        : '';
-    const creditHtml = creditInner
-      ? `<details class="polaroid-credit-details">
-           <summary class="polaroid-credit-toggle" aria-label="查看相片來源與查證資訊">ⓘ 來源</summary>
-           <div class="polaroid-credit-body">${creditInner}</div>
-         </details>`
-      : '';
+    const { time, title, desc } = splitPhotoCaption(photo.caption);
+    const fullCaption = desc ? `${time ? `${time} ` : ''}${title}｜${desc}` : photo.caption;
+
     return `
       <figure class="photo-polaroid ${inlineCls} ${tiltCls}" ${o.anchorId ? `id="${esc(o.anchorId)}"` : ''}>
         <span class="polaroid-tape" aria-hidden="true"></span>
         <div class="polaroid-img-wrap">
           <img src="${esc(photo.src)}"
-               alt="${esc(photo.caption)}"
+               alt="${esc(fullCaption)}"
                loading="lazy"
                data-lightbox-src="${esc(photo.src)}"
-               data-lightbox-cap="${esc(photo.caption)}"
+               data-lightbox-cap="${esc(fullCaption)}"
                onload="if(this.naturalHeight > this.naturalWidth * 1.04){var c=this.closest('.photo-polaroid');if(c)c.classList.add('photo-polaroid--portrait');}" />
         </div>
         <figcaption class="polaroid-foot">
-          <p class="photo-caption">${esc(photo.caption)}</p>
-          <div class="polaroid-meta-row">
-            <span class="photo-tag ${tagClass}">${esc(warmTag)}</span>
-            ${creditHtml}
+          <div class="photo-caption-head">
+            ${time ? `<span class="photo-time-chip">${esc(time)}</span>` : ''}
+            <span class="photo-caption-title">${esc(title)}</span>
           </div>
+          ${desc ? `<p class="photo-caption-desc">${esc(desc)}</p>` : ''}
         </figcaption>
       </figure>
     `;
   }
 
   function buildPhotoWeaveContext(photos) {
-    const list = Array.isArray(photos) ? photos : [];
-    const byFilename = new Map();
-    const byIndex = new Map();
-    const byTime = new Map();
+    // Always maintain strict chronological ordering for both Contact Sheet and inline weaving
+    const list = (Array.isArray(photos) ? photos : []).slice().sort((a, b) => {
+      const ma = parsePhotoMinutes(a.caption);
+      const mb = parsePhotoMinutes(b.caption);
+      if (ma !== mb) return ma - mb;
+      return String(a.filename || '').localeCompare(String(b.filename || ''));
+    });
     const placed = new Set();
 
-    list.forEach((ph, idx) => {
-      const fn = String(ph.filename || (ph.src || '').split('/').pop() || '').toLowerCase();
-      if (fn) byFilename.set(fn, ph);
-      // Match Day 1 style "相 01", "相 02" from filename xj1-01-... or index+1
-      const numMatch = fn.match(/^xj\d+-(\d+)-/i);
-      const numStr = numMatch ? numMatch[1].padStart(2, '0') : String(idx + 1).padStart(2, '0');
-      byIndex.set(numStr, ph);
-      const timeMatch = String(ph.caption || '').match(/^(\d{1,2}:\d{2})/);
-      if (timeMatch) {
-        const hhmm = timeMatch[1].padStart(5, '0');
-        if (!byTime.has(hhmm)) byTime.set(hhmm, []);
-        byTime.get(hhmm).push(ph);
+    function assignPhotosToSlots(lines) {
+      // Discover all chronological itinerary slots in this timeline markdown
+      const slots = [];
+      for (let idx = 0; idx < lines.length; idx += 1) {
+        const raw = lines[idx];
+        const trimmed = raw.trim();
+        const isH3 = /^###\s+/.test(trimmed);
+        const isTopBullet = /^[-*]\s+/.test(trimmed) && !/^\s{2,}/.test(raw);
+        if (!isH3 && !isTopBullet) continue;
+        const mins = parseSlotStartMinutes(trimmed);
+        if (mins < 0) continue;
+        slots.push({ slotIndex: slots.length, startLine: idx, endLine: lines.length - 1, mins, text: '' });
       }
-    });
+      if (!slots.length) return new Map();
 
-    function takeMatchingPhotos(text) {
-      if (!text || !list.length) return [];
-      const found = [];
-      const addIfNew = (ph) => {
-        if (ph && !placed.has(ph.src)) {
-          placed.add(ph.src);
-          found.push(ph);
-        }
+      for (let s = 0; s < slots.length; s += 1) {
+        const nextStart = s + 1 < slots.length ? slots[s + 1].startLine : lines.length;
+        slots[s].endLine = nextStart - 1;
+        slots[s].text = lines.slice(slots[s].startLine, nextStart).join('\n');
+      }
+
+      const bySlot = new Map();
+      const pushToSlot = (slotIdx, ph) => {
+        if (!bySlot.has(slotIdx)) bySlot.set(slotIdx, []);
+        bySlot.get(slotIdx).push(ph);
       };
 
-      // 1. Explicit filename match (Day 2-9)
-      const fnRe = /xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)/gi;
-      let m;
-      while ((m = fnRe.exec(text)) !== null) {
-        const key = m[0].toLowerCase();
-        if (byFilename.has(key)) addIfNew(byFilename.get(key));
-      }
+      list.forEach((ph, pIdx) => {
+        if (placed.has(ph.src)) return;
+        const fn = String(ph.filename || (ph.src || '').split('/').pop() || '').toLowerCase();
+        const numMatch = fn.match(/^xj\d+-(\d+)-/i);
+        const numStr = numMatch ? numMatch[1].padStart(2, '0') : String(pIdx + 1).padStart(2, '0');
+        const pMins = parsePhotoMinutes(ph.caption);
 
-      // 2. Day 1 explicit "相 01" or "相 03、04" references
-      const xiangRe = /相\s*(\d{2})(?:[、,，＆&]\s*(\d{2}))?/g;
-      while ((m = xiangRe.exec(text)) !== null) {
-        if (byIndex.has(m[1])) addIfNew(byIndex.get(m[1]));
-        if (m[2] && byIndex.has(m[2])) addIfNew(byIndex.get(m[2]));
-      }
-
-      // 3. Exact HH:MM caption timestamp match when inside heading or time slot line
-      const tRe = /\b(\d{1,2}:\d{2})\b/g;
-      while ((m = tRe.exec(text)) !== null) {
-        const hhmm = m[1].padStart(5, '0');
-        if (byTime.has(hhmm)) {
-          byTime.get(hhmm).forEach((ph) => addIfNew(ph));
+        // 1. Prefer explicit filename or Day 1 "相 01" match inside a valid slot
+        let chosen = -1;
+        for (let s = 0; s < slots.length; s += 1) {
+          const stxt = slots[s].text;
+          if (fn && stxt.toLowerCase().includes(fn)) {
+            chosen = s;
+            break;
+          }
+          const xiangRe = new RegExp(`相\\s*(?:\\d{2}[、,，＆&]\\s*)*${numStr}\\b`);
+          if (xiangRe.test(stxt)) {
+            chosen = s;
+            break;
+          }
         }
-      }
 
-      return found;
+        // 2. Chronological slot match: attach to the latest slot whose startMins <= photoMins
+        if (chosen < 0) {
+          for (let s = 0; s < slots.length; s += 1) {
+            if (slots[s].mins <= pMins) {
+              chosen = s;
+            } else {
+              break;
+            }
+          }
+          if (chosen < 0) chosen = 0;
+        }
+
+        placed.add(ph.src);
+        pushToSlot(chosen, ph);
+      });
+
+      // Return map keyed by slot's startLine (for bullets) or endLine (for ### sections)
+      const mapByStartLine = new Map();
+      slots.forEach((sl, sIdx) => {
+        const arr = bySlot.get(sIdx);
+        if (arr && arr.length) {
+          arr.sort((a, b) => parsePhotoMinutes(a.caption) - parsePhotoMinutes(b.caption));
+          mapByStartLine.set(sl.startLine, { endLine: sl.endLine, photos: arr });
+        }
+      });
+      return mapByStartLine;
     }
 
     function renderInlineGroup(matched) {
@@ -1776,7 +1833,7 @@
     return {
       list,
       placed,
-      takeMatchingPhotos,
+      assignPhotosToSlots,
       renderInlineGroup
     };
   }
@@ -1793,7 +1850,7 @@
   }
 
   function formatH3Slot(rawHeading) {
-    const clean = String(rawHeading || '').trim();
+    const clean = cleanProseForReader(String(rawHeading || '').trim());
     const timeMatch = clean.match(/^((?:約\s*)?\d{1,2}:\d{2}(?:\s*[–\-~～]\s*\d{1,2}:\d{2})?)\s+(.+)$/);
     if (timeMatch) {
       return `<span class="md-time-badge">${esc(timeMatch[1])}</span><span class="md-h3-text">${renderInlineMd(timeMatch[2])}</span>`;
@@ -1801,10 +1858,14 @@
     return `<span class="md-h3-text">${renderInlineMd(clean)}</span>`;
   }
 
-  function renderMarkdownBlock(mdText, photoCtx) {
+  function renderMarkdownBlock(mdText, photoCtx, opts) {
+    const o = opts || {};
+    const cleanMode = Boolean(o.cleanReader);
     const lines = String(mdText || '').split(/\r?\n/);
+    const slotPhotoMap = photoCtx && o.isTimeline ? photoCtx.assignPhotosToSlots(lines) : new Map();
     const out = [];
     let i = 0;
+    let pendingH3Photos = null;
 
     function isTableLine(line) {
       return /^\s*\|.+\|\s*$/.test(line);
@@ -1812,6 +1873,13 @@
 
     function isTableSep(line) {
       return /^\s*\|?[\s:\-|]+\|?\s*$/.test(line) && line.includes('-');
+    }
+
+    function flushPendingH3Photos() {
+      if (pendingH3Photos && pendingH3Photos.length && photoCtx) {
+        out.push(photoCtx.renderInlineGroup(pendingH3Photos));
+      }
+      pendingH3Photos = null;
     }
 
     while (i < lines.length) {
@@ -1825,11 +1893,11 @@
 
       // ### Subheading (Timeline slot or subsection)
       if (/^###\s+/.test(trimmed)) {
+        flushPendingH3Photos();
         const headingText = trimmed.replace(/^###\s+/, '');
         out.push(`<h3 class="md-h3-slot">${formatH3Slot(headingText)}</h3>`);
-        if (photoCtx) {
-          const matched = photoCtx.takeMatchingPhotos(headingText);
-          if (matched.length) out.push(photoCtx.renderInlineGroup(matched));
+        if (slotPhotoMap.has(i)) {
+          pendingH3Photos = slotPhotoMap.get(i).photos;
         }
         i += 1;
         continue;
@@ -1839,7 +1907,8 @@
       if (trimmed.startsWith('>')) {
         const qLines = [];
         while (i < lines.length && lines[i].trim().startsWith('>')) {
-          qLines.push(renderInlineMd(lines[i].trim().replace(/^>\s?/, '')));
+          const ql = lines[i].trim().replace(/^>\s?/, '');
+          qLines.push(renderInlineMd(cleanMode ? cleanProseForReader(ql) : ql));
           i += 1;
         }
         out.push(`<blockquote>${qLines.join('<br/>')}</blockquote>`);
@@ -1890,7 +1959,8 @@
         while (i < lines.length) {
           const cur = lines[i];
           if (/^[-*]\s+/.test(cur.trim()) && !/^\s{2,}/.test(cur)) {
-            const text = cur.trim().replace(/^[-*]\s+/, '');
+            const bulletLineIdx = i;
+            const rawBulletText = cur.trim().replace(/^[-*]\s+/, '');
             const subItems = [];
             let subOrdered = false;
             i += 1;
@@ -1904,18 +1974,27 @@
               }
               i += 1;
             }
-            const subHtml = subItems.length
-              ? `<${subOrdered ? 'ol' : 'ul'}>${subItems.map((si) => `<li>${renderInlineMd(si)}</li>`).join('')}</${subOrdered ? 'ol' : 'ul'}>`
+            if (cleanMode && isTechnicalPhotoMetaBullet(rawBulletText)) {
+              continue;
+            }
+            const displayBullet = cleanMode ? cleanProseForReader(rawBulletText) : rawBulletText;
+            const cleanSubs = cleanMode
+              ? subItems.filter((si) => !isTechnicalPhotoMetaBullet(si)).map(cleanProseForReader)
+              : subItems;
+            const subHtml = cleanSubs.length
+              ? `<${subOrdered ? 'ol' : 'ul'}>${cleanSubs.map((si) => `<li>${renderInlineMd(si)}</li>`).join('')}</${subOrdered ? 'ol' : 'ul'}>`
               : '';
-            const itemCls = classifyListItem(text);
-            const fullTextForPhoto = [text, ...subItems].join(' ');
-            const inlinePhotoHtml = photoCtx ? photoCtx.renderInlineGroup(photoCtx.takeMatchingPhotos(fullTextForPhoto)) : '';
-            items.push(`<li${itemCls ? ` class="${itemCls}"` : ''}>${renderInlineMd(text)}${subHtml}${inlinePhotoHtml}</li>`);
+            const itemCls = classifyListItem(rawBulletText);
+            const slotMatch = slotPhotoMap.has(bulletLineIdx) ? slotPhotoMap.get(bulletLineIdx).photos : [];
+            const inlinePhotoHtml = photoCtx && slotMatch.length ? photoCtx.renderInlineGroup(slotMatch) : '';
+            items.push(`<li${itemCls ? ` class="${itemCls}"` : ''}>${renderInlineMd(displayBullet)}${subHtml}${inlinePhotoHtml}</li>`);
           } else {
             break;
           }
         }
-        out.push(`<ul class="md-list">${items.join('')}</ul>`);
+        if (items.length) {
+          out.push(`<ul class="md-list">${items.join('')}</ul>`);
+        }
         continue;
       }
 
@@ -1924,8 +2003,8 @@
         const items = [];
         while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
           const itemText = lines[i].trim().replace(/^\d+\.\s+/, '');
-          const inlinePhotoHtml = photoCtx ? photoCtx.renderInlineGroup(photoCtx.takeMatchingPhotos(itemText)) : '';
-          items.push(`<li>${renderInlineMd(itemText)}${inlinePhotoHtml}</li>`);
+          const displayText = cleanMode ? cleanProseForReader(itemText) : itemText;
+          items.push(`<li>${renderInlineMd(displayText)}</li>`);
           i += 1;
         }
         out.push(`<ol class="md-list">${items.join('')}</ol>`);
@@ -1933,7 +2012,6 @@
       }
 
       // Paragraph
-      const pRawLines = [];
       const pLines = [];
       while (
         i < lines.length &&
@@ -1944,18 +2022,16 @@
         !/^\d+\.\s+/.test(lines[i].trim()) &&
         !isTableLine(lines[i].trim())
       ) {
-        pRawLines.push(lines[i].trim());
-        pLines.push(renderInlineMd(lines[i].trim()));
+        const pt = lines[i].trim();
+        const cleanedPt = cleanMode ? cleanProseForReader(pt) : pt;
+        if (cleanedPt) pLines.push(renderInlineMd(cleanedPt));
         i += 1;
       }
       if (pLines.length) {
         out.push(`<p>${pLines.join('<br/>')}</p>`);
-        if (photoCtx) {
-          const matched = photoCtx.takeMatchingPhotos(pRawLines.join(' '));
-          if (matched.length) out.push(photoCtx.renderInlineGroup(matched));
-        }
       }
     }
+    flushPendingH3Photos();
     return out.join('\n');
   }
 
@@ -1987,22 +2063,23 @@
         : '';
 
     // Compact horizontal Filmstrip on mobile + balanced grid on desktop when <=4 photos
-    const fewPhotosCls = dayPhotos.length <= 4 ? 'photo-filmstrip--few' : '';
-    const fewSectionCls = dayPhotos.length <= 4 ? 'photo-filmstrip-section--few' : '';
+    const sortedPhotos = photoCtx.list;
+    const fewPhotosCls = sortedPhotos.length <= 4 ? 'photo-filmstrip--few' : '';
+    const fewSectionCls = sortedPhotos.length <= 4 ? 'photo-filmstrip-section--few' : '';
     let filmstripHtml = '';
-    if (dayPhotos.length) {
+    if (sortedPhotos.length) {
       filmstripHtml = `
         <section class="photo-filmstrip-section ${fewSectionCls}" aria-label="今日相簿速覽">
           <div class="photo-filmstrip-head">
-            <span class="photo-filmstrip-title">CONTACT SHEET · 今日實景（${dayPhotos.length} 張）</span>
+            <span class="photo-filmstrip-title">CONTACT SHEET · 今日相簿（${sortedPhotos.length} 張）</span>
             <span class="photo-filmstrip-hint"><span class="photo-filmstrip-hint-swipe">橫掃預覽 · </span>點相放大</span>
           </div>
           <div class="photo-filmstrip ${fewPhotosCls}">
-            ${dayPhotos
+            ${sortedPhotos
               .map((ph, idx) => {
-                const tMatch = String(ph.caption || '').match(/^(\d{1,2}:\d{2})\s*(.*)$/);
-                const timeBadge = tMatch ? tMatch[1] : `#${String(idx + 1).padStart(2, '0')}`;
-                const shortCap = (tMatch ? tMatch[2] : ph.caption || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+                const { time, title } = splitPhotoCaption(ph.caption);
+                const timeBadge = time || `#${String(idx + 1).padStart(2, '0')}`;
+                const shortCap = title.replace(/[（(][^）)]*[）)]/g, '').trim();
                 return `
                 <button type="button"
                         class="filmstrip-card"
@@ -2054,7 +2131,7 @@
     };
 
     // Expert Japanese Magazine Editorial Ordering:
-    // 1. Story First (timeline / narrative) -> 2. Photo Essay Spread -> 3. Outfit Lookbook -> 4. Letter / Reflection / Preview
+    // 1. Story First (timeline / narrative) -> 2. Outfit Lookbook -> 3. Letter / Reflection / Preview
     // System/reference tables (photos index, travel_db_summary, sources, tbd) fold cleanly into one collapsible appendix!
     const appendixKinds = new Set(['photos', 'travel_db_summary', 'sources', 'tbd']);
     const storyOrder = {
@@ -2081,7 +2158,8 @@
           ? `<button type="button" class="btn btn--sm btn--primary" data-open-travel-db="${d.day}">開 Day ${d.day} 旅遊清單 →</button>`
           : '';
       const swatchInsert = sec.kind === 'outfit' ? swatchesHtml : '';
-      const allowWeave = !appendixKinds.has(sec.kind);
+      const isAppendix = appendixKinds.has(sec.kind);
+      const isTimeline = sec.kind === 'timeline';
       return `
         <article class="md-section-card ${cardCls}" data-section-kind="${esc(sec.kind || 'other')}">
           <div class="md-section-head">
@@ -2089,7 +2167,10 @@
             ${extraAction}
           </div>
           ${swatchInsert}
-          <div class="md-prose">${renderMarkdownBlock(sec.markdown, allowWeave ? photoCtx : null)}</div>
+          <div class="md-prose">${renderMarkdownBlock(sec.markdown, isTimeline ? photoCtx : null, {
+            isTimeline,
+            cleanReader: !isAppendix
+          })}</div>
         </article>
       `;
     };
