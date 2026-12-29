@@ -568,6 +568,13 @@ def ingest_all() -> dict:
             "output": str(out_path.relative_to(REPO_ROOT)),
         })
 
+    existing_cover = {}
+    if DAYS_INDEX_PATH.exists():
+        try:
+            existing_cover = json.loads(DAYS_INDEX_PATH.read_text(encoding="utf-8")).get("cover_media", {}) or {}
+        except Exception:
+            existing_cover = {}
+
     default_day = max((d["day"] for d in published_days), default=1)
     max_day = default_day
     days_index = {
@@ -579,12 +586,12 @@ def ingest_all() -> dict:
         "updated_date": now_date,
         "verified_date": now_date,
         "cover_media": {
-            "video_src": "./assets/media/xinjiang-cover-v1.mp4",
-            "poster_src": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
-            "title": "新疆冬季環線封面影片 v1（15 秒直式手帳 Reel）",
-            "drive_file_id": "1QiduXBut1c0ip4Ckv4wPqEVtvUh4BkKo",
-            "grok_book1_url": "https://sunny-ember-r4ad4r.pages.grok.bot/",
-            "grok_book2_url": "https://2-day-5-6lc5.pages.grok.bot/",
+            "video_src": existing_cover.get("video_src", "./assets/media/xinjiang-cover-v2.mp4"),
+            "poster_src": existing_cover.get("poster_src", "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg"),
+            "title": existing_cover.get("title", "新疆冬季 9 日綜合動態封面影片 v2（15 秒 9:16 旅拍 Reel）"),
+            "drive_file_id": existing_cover.get("drive_file_id", "1QiduXBut1c0ip4Ckv4wPqEVtvUh4BkKo"),
+            "grok_book1_url": existing_cover.get("grok_book1_url", "https://sunny-ember-r4ad4r.pages.grok.bot/"),
+            "grok_book2_url": existing_cover.get("grok_book2_url", "https://2-day-5-6lc5.pages.grok.bot/"),
             "total_photos": sum(d["photo_count"] for d in published_days),
         },
         "timeline_days": timeline_days,
