@@ -723,13 +723,153 @@
     });
   }
 
+  function deriveSmartLink(rawUrl, explicitLabel) {
+    const cleanUrl = String(rawUrl || '').trim();
+    const labelStr = String(explicitLabel || '').trim();
+    let u = null;
+    try {
+      u = new URL(cleanUrl);
+    } catch (_e) {
+      return { label: labelStr || '查看連結', kind: 'default' };
+    }
+    const host = (u.hostname || '').replace(/^www\./i, '').toLowerCase();
+    const isGenericLabel =
+      !labelStr ||
+      /^https?:\/\//i.test(labelStr) ||
+      /^(?:google\s*maps?|maps?|地圖|連結|link|來源|原文)$/i.test(labelStr);
+
+    // 1. Google Maps -> decode ?query= / ?q= into clean Chinese place name
+    if (host.includes('google.com') && (u.pathname.includes('/maps') || host.startsWith('maps.'))) {
+      if (!isGenericLabel) {
+        return { label: `地圖：${labelStr}`, kind: 'map' };
+      }
+      const rawQ = u.searchParams.get('query') || u.searchParams.get('q') || '';
+      let decoded = rawQ;
+      try {
+        decoded = decodeURIComponent(rawQ.replace(/\+/g, ' '));
+      } catch (_e) {}
+      decoded = decoded.replace(/\s+/g, ' ').trim();
+      if (decoded) {
+        // Keep clean place name concise (max ~22 chars)
+        const parts = decoded.split(/\s+/);
+        let shortName = decoded;
+        if (shortName.length > 22 && parts.length >= 2) {
+          shortName = parts.slice(0, 2).join(' ');
+        }
+        if (shortName.length > 24) {
+          shortName = `${shortName.slice(0, 22)}…`;
+        }
+        return { label: `地圖：${shortName}`, kind: 'map' };
+      }
+      return { label: 'Google 地圖', kind: 'map' };
+    }
+
+    if (host.includes('amap.com')) {
+      return { label: isGenericLabel ? '高德地圖導航' : `高德：${labelStr}`, kind: 'map' };
+    }
+
+    // 2. Magazine / Fashion references
+    if (host.includes('nonno.hpplus.jp')) {
+      return { label: isGenericLabel ? 'non-no 穿搭參考' : labelStr, kind: 'mag' };
+    }
+    if (host.includes('nicola.jp')) {
+      return { label: isGenericLabel ? 'nicola 冬裝參考' : labelStr, kind: 'mag' };
+    }
+    if (host.includes('seventeen-web.jp')) {
+      return { label: isGenericLabel ? 'Seventeen 穿搭參考' : labelStr, kind: 'mag' };
+    }
+
+    if (!isGenericLabel) {
+      return { label: labelStr, kind: 'default' };
+    }
+
+    // 3. Domain-specific readable Chinese labels (zero raw URL exposure)
+    const DOMAIN_MAP = [
+      ['wingontravel.com', '永安旅遊'],
+      ['ctrip.com', '攜程攻略'],
+      ['trip.com', 'Trip.com'],
+      ['sina.cn', '新浪攻略'],
+      ['sohu.com', '搜狐旅遊'],
+      ['163.com', '網易攻略'],
+      ['xuenarui.com', '雪納瑞雪場資料'],
+      ['15386.cn', '旅荐網攻略'],
+      ['citszggl.com', '中國國旅'],
+      ['trip.redfluent.net', '新疆包車攻略'],
+      ['weh.gov.cn', '烏爾禾區政府公告'],
+      ['maplogs.com', 'Maplogs 日照表'],
+      ['time.now', 'Time.now 日照'],
+      ['commons.wikimedia.org', 'Wikimedia 原圖'],
+      ['pixabay.com', 'Pixabay 實景圖'],
+      ['pages.grok.bot', '蛋蛋 Grok 手帳頁'],
+      ['cursor.com', '蛋蛋原版手帳頁'],
+      ['chinanews.com', '中新網'],
+      ['cctv.com', '央視網'],
+      ['gov.cn', '官方公告']
+    ];
+    for (const [dom, lbl] of DOMAIN_MAP) {
+      if (host === dom || host.endsWith(`.${dom}`)) {
+        return { label: lbl, kind: 'default' };
+      }
+    }
+    return { label: `來源：${host}`, kind: 'default' };
+  }
+
   function renderInlineMd(str) {
-    let s = esc(str || '');
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    let raw = String(str || '');
+    const tokens = [];
+    const pushLink = (url, explicitLabel) => {
+      const { label, kind } = deriveSmartLink(url, explicitLabel);
+      const cls = kind === 'map'
+        ? 'techo-ext-link techo-ext-link--map'
+        : kind === 'mag'
+        ? 'techo-ext-link techo-ext-link--mag'
+        : 'techo-ext-link';
+      const idx = tokens.length;
+      tokens.push(
+        `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}">🔗 ${esc(label)}</a>`
+      );
+      return `\u0000LINK${idx}\u0000`;
+    };
+
+    // 1. Parse Markdown links [label](https://...) allowing balanced parentheses inside URLs
+    raw = raw.replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]+|\([^\s()]*\))+)\)/g, (_m, lbl, url) =>
+      pushLink(url, lbl)
+    );
+
+    // 2. Collapse redundant "Maps：" / "**Maps**：" prefix directly before a Google Maps URL
+    raw = raw.replace(/(?:\*\*)?Maps(?:\*\*)?\s*[：:]\s*(?=https?:\/\/)/gi, '');
+
+    // 3. Parse all bare http(s) URLs regardless of surrounding CJK punctuation, balancing ASCII parens
+    raw = raw.replace(/https?:\/\/(?:[^\s<>「」『』《》【】、，。；：）"']|\([^\s()]*\))+/g, (match) => {
+      let url = match;
+      let trailing = '';
+      // Strip trailing ASCII punctuation that is not part of a balanced paren
+      while (url.length > 0) {
+        const last = url[url.length - 1];
+        if (last === ')') {
+          const opens = (url.match(/\(/g) || []).length;
+          const closes = (url.match(/\)/g) || []).length;
+          if (closes > opens) {
+            url = url.slice(0, -1);
+            trailing = last + trailing;
+            continue;
+          }
+        } else if (/[.,;:!?]/.test(last)) {
+          url = url.slice(0, -1);
+          trailing = last + trailing;
+          continue;
+        }
+        break;
+      }
+      return pushLink(url, '') + trailing;
+    });
+
+    // 4. Clean up orphaned "— 🔗" or redundant spaces around link tokens
+    let s = esc(raw);
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
-    s = s.replace(/(^|[\s（(：:—\-])((?:https?:\/\/)[^\s<）)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    s = s.replace(/\u0000LINK(\d+)\u0000/g, (_m, i) => tokens[Number(i)] || '');
     return s;
   }
 
@@ -825,12 +965,15 @@
       </div>`
       : '';
 
-    // Clean short headline (strip repetitive `蛋蛋ちゃん の 手帳・新疆篇 Day X｜` prefix since series pill + badge already show it)
-    const cleanHeadline = String(m.headline || '')
-      .replace(/^蛋蛋ちゃん\s*の?\s*(?:手帳・)?新疆(?:自由行|手帳|篇)\s*[·・]?\s*Day\s*\d+\s*[｜|（(]?\s*/i, '')
+    // Clean short headline (strip repetitive `蛋蛋ちゃん の 手帳・新疆篇 Day X｜` prefix without breaking balanced parens)
+    let cleanHeadline = String(m.headline || '')
+      .replace(/^蛋蛋ちゃん\s*の?\s*(?:手帳[・｜|])?新疆(?:自由行|手帳|篇)\s*[·・｜|]?\s*Day\s*\d+\s*[｜|（(]?\s*/i, '')
       .replace(/^2027-02-\d{2}\s*(?:星期[一二三四五六日]|（[一二三四五六日]）)\s*[｜|]?\s*/i, '')
-      .replace(/）$/, '')
-      .trim() || m.headline;
+      .trim();
+    if (cleanHeadline.endsWith('）') && (cleanHeadline.match(/（/g) || []).length < (cleanHeadline.match(/）/g) || []).length) {
+      cleanHeadline = cleanHeadline.slice(0, -1).trim();
+    }
+    if (!cleanHeadline) cleanHeadline = m.headline;
 
     // Deduplicate route_summary when it repeats cleanHeadline verbatim; use crisp routePlan route instead
     const planEntry = (state.routePlan?.days || []).find((x) => Number(x.day) === Number(state.currentDayNum));
@@ -1681,10 +1824,16 @@
 
   function cleanProseForReader(text) {
     let s = String(text || '');
-    // Hide robotic technical filename / AI synthesis / stock-photo parentheticals in reader view (raw archive untouched)
-    s = s.replace(/[（(][^）)]*(?:xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)|AI\s*(?:合成|生成)|底相為|底相[：:]|相\s*\d{2}|冇相[：:])[^）)]*[）)]/gi, '');
-    s = s.replace(/`?xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)`?/gi, '');
+    // 1. Clean Day 9 style full photo-disclaimer clauses before stripping filenames (prevents dangling "附圖 為...")
+    s = s.replace(/[；;，,]?\s*(?:附圖|相片)\s*`?xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)`?\s*為[^。；\n]+?(?:示意|實拍|合成)[^。；\n]*/gi, '');
+    // 2. Surgically strip filename & photo note segments INSIDE parentheses WITHOUT deleting prices/food notes
+    s = s.replace(/[；;，,、]?\s*`?xj\d+-\d+-[a-z0-9\-]+\.(?:jpg|jpeg|png|webp)`?(?:[，,、；;]?\s*(?:實景\s*Polaroid|實景相|註[：:][^）)]*))?/gi, '');
+    // 3. Remove pure technical/AI/no-photo/illustration parentheticals
+    s = s.replace(/[（(]\s*(?:註[：:]\s*)?(?:AI\s*(?:合成|生成)|底相為|底相[：:]|相\s*\d{2}|冇相[：:]|瞓覺用手繪|無需加蛋蛋)[^）)]*[）)]/gi, '');
+    s = s.replace(/[（(]\s*(?:註[：:]?\s*)?[；;，,、。\s]*[）)]/g, '');
     s = s.replace(/真實(?:底相|相片)[＋+]AI\s*合成蛋蛋(?:隻手)?[｜|。]?/gi, '');
+    // Clean up any double punctuation left behind
+    s = s.replace(/（[；;，,\s]+/g, '（').replace(/[；;，,\s]+）/g, '）');
     return s.replace(/\s{2,}/g, ' ').trim();
   }
 
@@ -1694,6 +1843,12 @@
       return true;
     }
     if (/Wikimedia\s*Commons.*(?:底相|示意相)/i.test(plain)) {
+      return true;
+    }
+    if (/Commons\s*嗰張.*(?:唔放相|實景相)/i.test(plain)) {
+      return true;
+    }
+    if (/^(?:\*\*)?Page(?:\*\*)?\s*[：:]/i.test(plain) && /(?:cursor\.com|asset\s*\d+\/\d+)/i.test(plain)) {
       return true;
     }
     return false;
@@ -2160,10 +2315,13 @@
       const swatchInsert = sec.kind === 'outfit' ? swatchesHtml : '';
       const isAppendix = appendixKinds.has(sec.kind);
       const isTimeline = sec.kind === 'timeline';
+      const displayHeading = isAppendix
+        ? sec.heading
+        : String(sec.heading || '').replace(/[（(]\s*SF-\d+[^）)]*[）)]/gi, '').trim();
       return `
         <article class="md-section-card ${cardCls}" data-section-kind="${esc(sec.kind || 'other')}">
           <div class="md-section-head">
-            <div class="pill-heading ${headCls}" style="margin-bottom:0;">${esc(sec.heading)}</div>
+            <div class="pill-heading ${headCls}" style="margin-bottom:0;">${esc(displayHeading)}</div>
             ${extraAction}
           </div>
           ${swatchInsert}
@@ -2277,7 +2435,7 @@
           </div>
           ${
             d.meta?.disclaimer
-              ? `<p class="archive-verify-note">${esc(d.meta.disclaimer)}</p>`
+              ? `<p class="archive-verify-note">${renderInlineMd(d.meta.disclaimer).replace(/\n/g, '<br/>')}</p>`
               : ''
           }
           ${
@@ -2913,7 +3071,7 @@
               (r) => `
           <div class="db-kv-row">
             <span class="db-kv-k">${esc(r[0])}</span>
-            <span class="db-kv-v">${esc(r[1])}</span>
+            <span class="db-kv-v">${renderInlineMd(r[1])}</span>
           </div>`
             )
             .join('')}</div>`
@@ -2923,7 +3081,7 @@
         pitfallText && pitfallText !== '待補'
           ? `<div class="db-pitfall-callout ${rec.is_pitfall ? 'db-pitfall-callout--warn' : ''}">
                <span class="db-pitfall-callout-label">${rec.is_pitfall ? (rec.pitfall_severity === 'high' ? '高危避雷' : '實戰提醒') : '實戰筆記'}</span>
-               <p class="db-pitfall-callout-body">${esc(pitfallText)}</p>
+               <p class="db-pitfall-callout-body">${renderInlineMd(pitfallText)}</p>
              </div>`
           : '';
 

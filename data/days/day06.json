@@ -17,7 +17,7 @@
     "book_badge": "Day 6 · 2/24",
     "series_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
     "headline": "蛋蛋ちゃん 新疆自由行 Day 6｜2027-02-24（三）喀納斯 → 布爾津（新疆 6 日最終回）",
-    "route_summary": "喀納斯 → 布爾津（新疆 6 日最終回",
+    "route_summary": "喀納斯 → 布爾津（新疆 6 日最終回）",
     "wake_sleep": "08:15 起身 → 約 22:30 瞓覺",
     "weather": "",
     "stamp_month_day": "2月/24",
@@ -30,7 +30,7 @@
       "Grok Bot 原稿 r2",
       "原文一字不改歸檔",
       "布爾津收官",
-      "ラベンダー × クリーム冬（薰衣草紫 × 奶油白童話小鎮"
+      "奶油白 × 薰衣草紫"
     ],
     "intro_bullets": []
   },
@@ -66,17 +66,6 @@
   ],
   "photos": [
     {
-      "filename": "xj6-05-techo-flatlay-comp.jpg",
-      "src": "./assets/grok-days/day06/xj6-05-techo-flatlay-comp.jpg",
-      "tag": "日系生活碎片 · 蛋蛋手帳",
-      "is_composite": true,
-      "is_grok_original_file": false,
-      "caption": "08:10 喀納斯退房前寫手帳｜清晨喺結霜木窗邊攤開手帳本同黃銅鋼筆，配熱奶茶同毛毛耳罩記低冰湖回憶",
-      "credit": "",
-      "source_url": "",
-      "note": ""
-    },
-    {
       "filename": "xj6-01-kanas-bluehour-selfie.jpg",
       "src": "./assets/grok-days/day06/xj6-01-kanas-bluehour-selfie.jpg",
       "tag": "旅拍紀錄",
@@ -110,17 +99,6 @@
       "note": ""
     },
     {
-      "filename": "xj6-06-burqin-fish-lunch.jpg",
-      "src": "./assets/grok-days/day06/xj6-06-burqin-fish-lunch.jpg",
-      "tag": "布爾津・小鄉村熬魚館",
-      "is_composite": true,
-      "is_grok_original_file": false,
-      "caption": "13:20 小鄉村熬魚館午餐｜熱氣騰騰嘅布爾津砂鍋冷水魚配烤芝麻饢餅同熱茶，落山第一餐超治癒",
-      "credit": "",
-      "source_url": "",
-      "note": ""
-    },
-    {
       "filename": "xj6-07-burqin-wharf.jpg",
       "src": "./assets/grok-days/day06/xj6-07-burqin-wharf.jpg",
       "tag": "布爾津・中俄老碼頭",
@@ -139,7 +117,7 @@
       "is_grok_original_file": true,
       "caption": "18:45 印府冷水魚收官晚餐｜北疆雪村行程最後一晚，喺布爾津老店歎鮮嫩紅燒冷水魚慶祝六日圓滿",
       "credit": "",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Dry-braised_perch_on_Z99_(20260107181619",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dry-braised_perch_on_Z99_(20260107181619).jpg",
       "note": ""
     }
   ],

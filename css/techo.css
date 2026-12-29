@@ -6066,12 +6066,59 @@ body.is-splash-locked {
   letter-spacing: 0.02em;
 }
 
+/* ==========================================================================
+   v6.3 Clean Descriptive 🔗 Hyperlinks (Zero Raw URLs / Zero %E5 Mojibake)
+   ========================================================================== */
+.techo-ext-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 1px 8px 1px 6px;
+  margin: 1px 2px;
+  border-radius: 6px;
+  background: var(--card-oat);
+  border: 1px solid var(--line-hair);
+  color: var(--accent-pine);
+  font-size: 0.85em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: baseline;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
 
+.techo-ext-link:hover,
+.techo-ext-link:focus-visible {
+  background: rgba(58, 95, 75, 0.1);
+  border-color: rgba(58, 95, 75, 0.42);
+  color: var(--ink-charcoal);
+}
 
+.techo-ext-link--map {
+  background: rgba(91, 122, 148, 0.09);
+  border-color: rgba(91, 122, 148, 0.28);
+  color: #3E5D75;
+}
 
+.techo-ext-link--map:hover,
+.techo-ext-link--map:focus-visible {
+  background: rgba(91, 122, 148, 0.16);
+  border-color: rgba(91, 122, 148, 0.48);
+  color: var(--ink-charcoal);
+}
 
+.techo-ext-link--mag {
+  background: rgba(200, 141, 50, 0.09);
+  border-color: rgba(200, 141, 50, 0.28);
+  color: #7D5411;
+}
 
-
-
-
+.techo-ext-link--mag:hover,
+.techo-ext-link--mag:focus-visible {
+  background: rgba(200, 141, 50, 0.16);
+  border-color: rgba(200, 141, 50, 0.5);
+  color: var(--ink-charcoal);
+}
 
