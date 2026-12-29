@@ -29,6 +29,8 @@
       splash_timer_init: '封面影片播放中 · 播完自動翻開手帳',
       splash_timer_rem: '封面影片播放中（餘 {rem} 秒）· 播完自動翻開手帳',
       splash_enter_desktop: '立即翻開手帳 →',
+      splash_bubble_cta: '「要走的不會留，跟我一 click 即走，登入我嘅旅程 ✈️」',
+      splash_bubble_hint: '點氣泡即刻出發 · Day 1–9',
 
       // Masthead & Top Bar
       book_chip: '新疆第 {n} 本 · 12 日冬季環線',
@@ -234,6 +236,8 @@
       splash_timer_init: 'カバー動画再生中 · 終了後に自動で開きます',
       splash_timer_rem: 'カバー動画再生中（残り {rem} 秒）· 終了後に自動で開きます',
       splash_enter_desktop: '今すぐ手帳を開く →',
+      splash_bubble_cta: '「去るものは追わず、ワンクリックで今すぐ私の旅へ ✈️」',
+      splash_bubble_hint: 'タップして出発 · Day 1–9 手帳を開く',
 
       // Masthead & Top Bar
       book_chip: '新疆 第{n}冊 · 12日間冬周遊',
@@ -433,12 +437,14 @@
       splash_skip: 'เข้าสู่สมุดบันทึก →',
       splash_play_fallback: '▶ เล่นวิดีโอหน้าปก 15 วิ',
       splash_enter_fallback: 'เปิดสมุดบันทึกเลย →',
-      splash_title_main: 'สมุดบันทึก ซินเจียง',
+      splash_title_main: 'ซินเจียง ไดอารี่',
       splash_title_sub: 'ฉบับตั้นตั้น · ฤดูหนาว',
       splash_ed_lead: 'จากไฟลต์ดึกที่อุรุมชี กระท่อมไม้กลางหิมะฟูที่เหอมู่ ทะเลสาบน้ำแข็งคานาสือ ข้ามสู่ผืนน้ำแข็งสีฟ้าแห่งทะเลสาบไซหลี่มู่ จนถึงตรอกหน้าต่างสีฟ้าที่อี้หนิง',
       splash_timer_init: 'กำลังเล่นวิดีโอหน้าปก · จบแล้วเปิดสมุดให้อัตโนมัติ',
       splash_timer_rem: 'กำลังเล่นวิดีโอหน้าปก (เหลือ {rem} วิ) · จบแล้วเปิดสมุดอัตโนมัติ',
       splash_enter_desktop: 'เปิดสมุดบันทึกเลย →',
+      splash_bubble_cta: '「คนจะไปรั้งไว้ไม่อยู่… คลิกเดียวตามตั้นตั้นออกเดินทางเลย ✈️」',
+      splash_bubble_hint: 'แตะกล่องข้อความเพื่อเปิดสมุด Day 1–9',
 
       // Masthead & Top Bar
       book_chip: 'ซินเจียง เล่ม {n} · รูทหน้าหนาว 12 วัน',

@@ -344,7 +344,7 @@
 
   function getCoverMediaConfig() {
     return state.daysIndex?.cover_media || {
-      video_src: './assets/media/xinjiang-cover-v1.mp4',
+      video_src: './assets/media/xinjiang-cover-v2.mp4',
       poster_src: './assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg',
       title: '《蛋蛋ちゃん の 手帳・新疆篇》',
       grok_book1_url: 'https://sunny-ember-r4ad4r.pages.grok.bot/',
@@ -384,8 +384,14 @@
     }
     const deskLead = document.getElementById('splash-desktop-lead');
     if (deskLead) deskLead.textContent = t('splash_ed_lead');
-    const deskEnter = document.getElementById('btn-splash-desktop-enter');
-    if (deskEnter) deskEnter.textContent = t('splash_enter_desktop');
+    const mobBubbleQuote = document.getElementById('splash-bubble-quote-mobile');
+    if (mobBubbleQuote) mobBubbleQuote.textContent = t('splash_bubble_cta');
+    const mobBubbleHint = document.getElementById('splash-bubble-hint-mobile');
+    if (mobBubbleHint) mobBubbleHint.textContent = t('splash_bubble_hint');
+    const deskBubbleQuote = document.getElementById('splash-bubble-quote-desktop');
+    if (deskBubbleQuote) deskBubbleQuote.textContent = t('splash_bubble_cta');
+    const deskBubbleHint = document.getElementById('splash-bubble-hint-desktop');
+    if (deskBubbleHint) deskBubbleHint.textContent = t('splash_bubble_hint');
     const deskTimer = document.getElementById('splash-desktop-timer');
     if (deskTimer) {
       if (vid && vid.duration && isFinite(vid.duration)) {
@@ -444,6 +450,15 @@
       { code: 'th', label: 'ภาษาไทย' }
     ];
 
+    const chibiMiniSvg =
+      window.DanDanChibi && state.engine && state.engine.data
+        ? window.DanDanChibi.renderMiniAvatar(
+            state.engine.data.immutable_dna,
+            state.engine.getCurrentRevision(),
+            'happy'
+          )
+        : '<span aria-hidden="true">✈️</span>';
+
     stage.innerHTML = `
       <div class="splash-ambient-bg" style="background-image:url('${esc(media.poster_src)}');" aria-hidden="true"></div>
       <div class="splash-ambient-scrim" aria-hidden="true"></div>
@@ -476,21 +491,33 @@
             ${esc(t('splash_play_fallback'))}
           </button>
 
-          <!-- Centered Direct Language Picker right over Page 1 MP4 stage -->
-          <div class="splash-lang-center-dock" id="splash-lang-center-dock" role="group" aria-label="Select display language">
-            <span class="splash-lang-dock-label" id="splash-lang-dock-label">${esc(t('splash_lang_label'))}</span>
-            <div class="splash-lang-dock-btns">
-              ${splashLangOptions
-                .map(
-                  (item) => `
-                  <button type="button"
-                          class="splash-lang-pill ${state.lang === item.code ? 'is-active' : ''}"
-                          data-splash-lang="${item.code}"
-                          aria-pressed="${state.lang === item.code}">
-                    ${esc(item.label)}
-                  </button>`
-                )
-                .join('')}
+          <!-- Centered Interactive Stack: DanDan Speech-Bubble CTA + Direct Language Picker -->
+          <div class="splash-center-stack" id="splash-center-stack">
+            <button type="button"
+                    class="splash-bubble-cta splash-bubble-cta--mobile"
+                    id="btn-splash-bubble-mobile">
+              <span class="splash-bubble-avatar" aria-hidden="true">${chibiMiniSvg}</span>
+              <span class="splash-bubble-body">
+                <span class="splash-bubble-quote" id="splash-bubble-quote-mobile">${esc(t('splash_bubble_cta'))}</span>
+                <span class="splash-bubble-hint" id="splash-bubble-hint-mobile">${esc(t('splash_bubble_hint'))}</span>
+              </span>
+            </button>
+
+            <div class="splash-lang-center-dock" id="splash-lang-center-dock" role="group" aria-label="Select display language">
+              <span class="splash-lang-dock-label" id="splash-lang-dock-label">${esc(t('splash_lang_label'))}</span>
+              <div class="splash-lang-dock-btns">
+                ${splashLangOptions
+                  .map(
+                    (item) => `
+                    <button type="button"
+                            class="splash-lang-pill ${state.lang === item.code ? 'is-active' : ''}"
+                            data-splash-lang="${item.code}"
+                            aria-pressed="${state.lang === item.code}">
+                      ${esc(item.label)}
+                    </button>`
+                  )
+                  .join('')}
+              </div>
             </div>
           </div>
 
@@ -525,8 +552,14 @@
               <div class="splash-progress-fill" id="splash-progress-fill-desktop"></div>
             </div>
           </div>
-          <button type="button" class="splash-ed-enter-btn" id="btn-splash-desktop-enter">
-            ${esc(t('splash_enter_desktop'))}
+          <button type="button"
+                  class="splash-bubble-cta splash-bubble-cta--desktop"
+                  id="btn-splash-desktop-enter">
+            <span class="splash-bubble-avatar" aria-hidden="true">${chibiMiniSvg}</span>
+            <span class="splash-bubble-body">
+              <span class="splash-bubble-quote" id="splash-bubble-quote-desktop">${esc(t('splash_bubble_cta'))}</span>
+              <span class="splash-bubble-hint" id="splash-bubble-hint-desktop">${esc(t('splash_bubble_hint'))}</span>
+            </span>
           </button>
         </aside>
       </div>
@@ -535,6 +568,7 @@
     const videoEl = document.getElementById('cover-splash-video');
     const muteBtn = document.getElementById('btn-splash-mute');
     const skipBtn = document.getElementById('btn-splash-skip');
+    const mobileBubbleBtn = document.getElementById('btn-splash-bubble-mobile');
     const desktopEnterBtn = document.getElementById('btn-splash-desktop-enter');
     const fallbackBtn = document.getElementById('btn-splash-play-fallback');
     const fillMob = document.getElementById('splash-progress-fill-mobile');
@@ -554,7 +588,7 @@
       const pct = Math.min(100, Math.max(0, (videoEl.currentTime / videoEl.duration) * 100));
       if (fillMob) fillMob.style.width = `${pct.toFixed(1)}%`;
       if (fillDesk) fillDesk.style.width = `${pct.toFixed(1)}%`;
-      const rem = Math.max(0, Math.ceil(videoEl.duration - videoEl.currentTime));
+      const rem = Math.max(0, Math.round(videoEl.duration - videoEl.currentTime));
       if (timerMono) timerMono.textContent = `00:${String(rem).padStart(2, '0')}`;
       if (desktopTimer) desktopTimer.textContent = tf('splash_timer_rem', { rem });
       if (videoEl.duration > 1 && videoEl.currentTime >= videoEl.duration - 0.08) {
@@ -611,7 +645,8 @@
     }
 
     if (skipBtn) skipBtn.addEventListener('click', () => dismissCoverSplash('skip'));
-    if (desktopEnterBtn) desktopEnterBtn.addEventListener('click', () => dismissCoverSplash('skip'));
+    if (mobileBubbleBtn) mobileBubbleBtn.addEventListener('click', () => dismissCoverSplash('bubble_cta'));
+    if (desktopEnterBtn) desktopEnterBtn.addEventListener('click', () => dismissCoverSplash('bubble_cta'));
   }
 
   function renderCoverHero() {
