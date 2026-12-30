@@ -668,15 +668,13 @@
           <div class="masthead-brand-col">
             <div class="masthead-eyebrow">XINJIANG WINTER TECHO · 2027</div>
             <h2 class="masthead-title">${esc(t('masthead_title'))}</h2>
-            <p class="masthead-sub">
-              <span>${esc(t('masthead_period'))}</span>
-              <span class="masthead-dot">·</span>
-              <span>Day 1–${maxDay}</span>
-              <span class="masthead-dot">·</span>
-              <span>${esc(tf('masthead_photos', { n: totalPhotos }))}</span>
-              <span class="masthead-dot">·</span>
-              <button type="button" class="masthead-inline-link" id="btn-cover-open-pitfalls">${esc(tf('masthead_pitfalls_btn', { n: dbStats.pitfalls || 47 }))}</button>
-            </p>
+            <div class="masthead-sub">
+              <span class="masthead-sub-row">${esc(t('masthead_period'))}</span>
+              <span class="masthead-sub-row">
+                <span class="masthead-sub-meta">Day 1–${maxDay} · ${esc(tf('masthead_photos', { n: totalPhotos }))}</span>
+                <button type="button" class="masthead-inline-link" id="btn-cover-open-pitfalls">${esc(tf('masthead_pitfalls_btn', { n: dbStats.pitfalls || 47 }))}</button>
+              </span>
+            </div>
           </div>
           <button type="button" class="masthead-reel-thumb" id="btn-replay-cover-splash" title="${esc(t('masthead_replay'))}">
             <img src="${esc(media.poster_src)}" alt="Xinjiang cover film thumbnail" />
@@ -983,7 +981,8 @@
 
     const headerDate = document.getElementById('header-date-sync');
     if (headerDate) {
-      headerDate.textContent = `${t('verified_date_prefix')} ${m.verified_date}`;
+      const latestVerified = state.daysIndex?.verified_date || m.verified_date;
+      headerDate.textContent = `${t('verified_date_prefix')} ${latestVerified}`;
     }
 
     const pilotBannerHtml = isPilot
@@ -1044,14 +1043,23 @@
     const dayDigest = state.lang !== 'zh' && dayDigestMap ? dayDigestMap[state.lang] : null;
     const digestLabels =
       state.lang === 'th'
-        ? { hl: 'ไฮไลต์วันนี้', food: 'ของอร่อยห้ามพลาด', tip: 'ทิปส์หน้าหนาว' }
-        : { hl: '今日の見どころ', food: '今日のごはん', tip: '冬旅のひとこと' };
+        ? {
+            kicker: `✦ สรุปไฮไลต์ภาษาไทย · Day ${state.currentDayNum}`,
+            hl: 'ไฮไลต์วันนี้',
+            food: 'ของอร่อยห้ามพลาด',
+            tip: 'ทิปส์หน้าหนาว'
+          }
+        : {
+            kicker: `✦ 日本語ダイジェスト · Day ${state.currentDayNum}`,
+            hl: '今日の見どころ',
+            food: '今日のごはん',
+            tip: '冬旅のひとこと'
+          };
     const dayLangDigestHtml = dayDigest
       ? `
-      <section class="day-lang-digest" aria-label="${esc(dayDigest.badge)}">
+      <section class="day-lang-digest" aria-label="${esc(digestLabels.kicker)}">
         <div class="day-lang-digest-head">
-          <span class="day-lang-digest-badge">${esc(dayDigest.badge)}</span>
-          <span class="day-lang-digest-route">📍 ${esc(dayDigest.route)}</span>
+          <span class="day-lang-digest-badge">${esc(digestLabels.kicker)}</span>
         </div>
         <p class="day-lang-digest-body">${esc(dayDigest.summary)}</p>
         <div class="day-lang-digest-grid">
@@ -2937,6 +2945,17 @@
         if (e.target === lightbox) closeModals();
       });
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.splashOpen) {
+          dismissCoverSplash('esc');
+          return;
+        }
+        const anyOpen = document.querySelector('.modal-backdrop.is-open, .lightbox-backdrop.is-open');
+        if (anyOpen) closeModals();
+      }
+    });
 
     document.getElementById('btn-fill-broken-url').addEventListener('click', () => {
       document.getElementById('input-rev-url').value = 'https://invalid-asset-test.example/dandan-v22-broken.jpg';

@@ -6469,8 +6469,28 @@ html[lang="th"] .colophon-note {
 html[lang="th"] .hero-title,
 html[lang="th"] .masthead-title,
 html[lang="th"] .splash-title,
-html[lang="th"] .splash-ed-title {
+html[lang="th"] .splash-ed-title,
+html[lang="th"] h1,
+html[lang="th"] h2,
+html[lang="th"] h3 {
   line-height: 1.5;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty !important;
+}
+
+.masthead-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.masthead-sub-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 html[lang="th"] .pill-heading,
