@@ -48,6 +48,8 @@
     routePlan: null,
     growthLog: null,
     dayCache: {},
+    i18nDayCache: {},
+    i18nTravelDbCache: {},
     currentDayNum: 9,
     currentDayEntry: null,
     diary: null,
@@ -101,6 +103,115 @@
     return (map && map[state.lang]) || c;
   }
 
+  function weekdayLabel(rawWd) {
+    const w = String(rawWd || '').trim();
+    if (!w || state.lang === 'zh') return w;
+    const map = I18N_PACK.WEEKDAY_LABELS && I18N_PACK.WEEKDAY_LABELS[w];
+    return (map && map[state.lang]) || w;
+  }
+
+  function roadmapEntryLocalized(d) {
+    if (!d || state.lang === 'zh') return d;
+    const tr = I18N_PACK.ROADMAP_I18N && I18N_PACK.ROADMAP_I18N[Number(d.day)] && I18N_PACK.ROADMAP_I18N[Number(d.day)][state.lang];
+    if (!tr) return d;
+    return {
+      ...d,
+      weekday: weekdayLabel(d.weekday),
+      route: tr.route || d.route,
+      stay: tr.stay || d.stay
+    };
+  }
+
+  async function ensureDayTranslation(dayNum, langCode) {
+    const lang = langCode || state.lang;
+    const dNum = Number(dayNum);
+    if (!lang || lang === 'zh' || !dNum || dNum > 9) return null;
+    const key = `${lang}_${dNum}`;
+    if (Object.prototype.hasOwnProperty.call(state.i18nDayCache, key)) {
+      return state.i18nDayCache[key];
+    }
+    const pad = String(dNum).padStart(2, '0');
+    try {
+      const res = await fetch(`./data/i18n/day${pad}.${lang}.json?v=6.7`, { cache: 'default' });
+      if (!res.ok) {
+        state.i18nDayCache[key] = null;
+        return null;
+      }
+      const data = await res.json();
+      state.i18nDayCache[key] = data;
+      return data;
+    } catch (_err) {
+      state.i18nDayCache[key] = null;
+      return null;
+    }
+  }
+
+  async function ensureTravelDbTranslation(langCode) {
+    const lang = langCode || state.lang;
+    if (!lang || lang === 'zh') return null;
+    if (Object.prototype.hasOwnProperty.call(state.i18nTravelDbCache, lang)) {
+      return state.i18nTravelDbCache[lang];
+    }
+    try {
+      const res = await fetch(`./data/i18n/travel-db.${lang}.json?v=6.7`, { cache: 'default' });
+      if (!res.ok) {
+        state.i18nTravelDbCache[lang] = null;
+        return null;
+      }
+      const data = await res.json();
+      state.i18nTravelDbCache[lang] = data;
+      return data;
+    } catch (_err) {
+      state.i18nTravelDbCache[lang] = null;
+      return null;
+    }
+  }
+
+  function getLocalizedDiary(d) {
+    if (!d || state.lang === 'zh') return d;
+    const key = `${state.lang}_${Number(d.day)}`;
+    const tr = state.i18nDayCache[key];
+    if (!tr) return d;
+    const mergedMeta = tr.meta ? { ...(d.meta || {}), ...tr.meta } : d.meta;
+    const mergedSections = Array.isArray(d.sections)
+      ? d.sections.map((sec, idx) => {
+          const ts = Array.isArray(tr.sections) ? tr.sections[idx] : null;
+          if (!ts) return sec;
+          return {
+            ...sec,
+            heading: ts.heading || sec.heading,
+            markdown: ts.markdown || sec.markdown
+          };
+        })
+      : d.sections;
+    const mergedPhotos = Array.isArray(d.photos)
+      ? d.photos.map((ph) => {
+          const tp = tr.photos && ph.filename ? tr.photos[ph.filename] : null;
+          if (!tp) return ph;
+          return {
+            ...ph,
+            tag: tp.tag || ph.tag,
+            caption: tp.caption || ph.caption
+          };
+        })
+      : d.photos;
+    return {
+      ...d,
+      __translated: true,
+      meta: mergedMeta,
+      sections: mergedSections,
+      photos: mergedPhotos
+    };
+  }
+
+  function getLocalizedTravelRecord(rec) {
+    if (!rec || state.lang === 'zh') return rec;
+    const pack = state.i18nTravelDbCache[state.lang];
+    const tr = pack && pack.records && rec.id ? pack.records[rec.id] : null;
+    if (!tr) return rec;
+    return { ...rec, ...tr };
+  }
+
   function applyDocumentLang() {
     const htmlLang = t('html_lang') || 'zh-Hant-HK';
     document.documentElement.lang = htmlLang;
@@ -109,7 +220,7 @@
     if (vTag) vTag.textContent = t('vertical_tag');
   }
 
-  function setLanguage(langCode, opts) {
+  async function setLanguage(langCode, opts) {
     const o = opts || {};
     if (!langCode || !I18N[langCode]) return;
     state.lang = langCode;
@@ -119,6 +230,15 @@
     applyDocumentLang();
     if (typeof syncSplashLanguageCopy === 'function' && state.splashOpen) {
       syncSplashLanguageCopy();
+    }
+    // Load full-page localized content packs on-demand before final render
+    if (langCode !== 'zh') {
+      await Promise.all([
+        ensureDayTranslation(state.currentDayNum, langCode),
+        ensureTravelDbTranslation(langCode)
+      ]);
+      // Guard against rapid language toggles completing out of order
+      if (state.lang !== langCode) return;
     }
     renderAll();
     if (!o.silent) {
@@ -302,6 +422,9 @@
         state.dayCache[entry.day] = await window.DanDanEngine.loadJsonResource(entry.data_file, `DAY_${entry.day}_DATA`);
       }
       state.diary = state.dayCache[entry.day];
+      if (state.lang !== 'zh') {
+        await ensureDayTranslation(entry.day, state.lang);
+      }
     } else {
       state.diary = buildAwaitingDayStub(entry);
     }
@@ -773,14 +896,15 @@
                   : isPilot
                   ? t('status_pilot')
                   : t('status_upcoming');
+                const ld = roadmapEntryLocalized(d);
                 return `
                   <div class="roadmap-item ${isPub || isPilot ? 'is-published' : ''} ${isCur ? 'is-current' : ''}" ${canJump ? `data-jump-day="${d.day}" style="cursor:pointer;"` : ''}>
                     <div class="roadmap-item-head">
-                      <span>Day ${d.day} · ${esc(d.date.slice(5))} (${esc(d.weekday)})</span>
+                      <span>Day ${d.day} · ${esc(d.date.slice(5))} (${esc(ld.weekday)})</span>
                       <span class="status-badge ${badgeClass}">${esc(statusText)}</span>
                     </div>
-                    <div style="font-weight:700;color:var(--ink-charcoal);margin-bottom:2px;">${esc(d.route)}</div>
-                    <div style="color:var(--ink-muted);font-size:0.73rem;">${esc(t('stay_prefix'))}${esc(d.stay)}</div>
+                    <div style="font-weight:700;color:var(--ink-charcoal);margin-bottom:2px;">${esc(ld.route)}</div>
+                    <div style="color:var(--ink-muted);font-size:0.73rem;">${esc(t('stay_prefix'))}${esc(ld.stay)}</div>
                   </div>`;
               })
               .join('')}
@@ -842,6 +966,9 @@
       } catch (_e) {}
       decoded = decoded.replace(/\s+/g, ' ').trim();
       if (decoded) {
+        if (state.lang === 'th' && /[\u4E00-\u9FFF]/.test(decoded)) {
+          return { label: t('link_google_maps'), kind: 'map' };
+        }
         const parts = decoded.split(/\s+/);
         let shortName = decoded;
         if (shortName.length > 22 && parts.length >= 2) {
@@ -963,7 +1090,9 @@
   }
 
   function renderHeader() {
-    const m = state.diary.meta;
+    const locDiary = getLocalizedDiary(state.diary);
+    const m = locDiary.meta;
+    const isTranslated = Boolean(locDiary.__translated);
     const engine = state.engine;
     const curRev = engine.getCurrentRevision();
     const dna = engine.data.immutable_dna;
@@ -1135,7 +1264,7 @@
           </div>
           <h1 class="hero-title">${esc(displayHeroTitle)}</h1>
           ${displayHeroRoute ? `<div class="hero-meta-line">📍 ${esc(displayHeroRoute)}</div>` : ''}
-          <div class="hero-meta-line">🕒 ${esc(wakeSleepLocalized)}${state.lang === 'zh' && m.weather ? ` · ${esc(m.weather)}` : ''}</div>
+          <div class="hero-meta-line">🕒 ${esc(wakeSleepLocalized)}${(state.lang === 'zh' || isTranslated) && m.weather ? ` · ${esc(m.weather)}` : ''}</div>
         </div>
         <button type="button" class="stamp-seal ${isStamped ? 'is-stamped' : ''}" id="btn-day-stamp" title="${esc(t('stamp_tap'))}">
           <span class="stamp-date">${esc(stampDateLocalized)}</span>
@@ -1145,7 +1274,7 @@
       </div>
 
       ${
-        state.lang === 'zh' && readerTags.length
+        (state.lang === 'zh' || isTranslated) && readerTags.length
           ? `<div class="tag-row">
               ${readerTags
                 .map((tag, idx) => {
@@ -1158,7 +1287,7 @@
       }
 
       ${dayLangDigestHtml}
-      ${state.lang === 'zh' ? introBubbleHtml : ''}
+      ${state.lang === 'zh' || isTranslated ? introBubbleHtml : ''}
       ${dayQuickBarHtml}
     `;
 
@@ -2141,11 +2270,11 @@
 
   function classifyListItem(rawText) {
     const plain = String(rawText || '').replace(/^\*\*/, '').replace(/\*\*(?=[：:｜|\s]|$)/, '').trim();
-    const reflectRe = /^(?:反省|今日感想|今日小結|蛋蛋小筆記)[：:｜|\s]/i;
+    const reflectRe = /^(?:反省|今日感想|今日小結|蛋蛋小筆記|今日の反省|今日の感想|まとめ|ความรู้สึกวันนี้|สรุปวันนี้|บันทึกตั้นตั้น)[：:｜|\s]/i;
     if (reflectRe.test(plain)) return 'md-reflection-item';
-    const calloutRe = /^(?:寫俾你|給\s*Chad|俾\s*Chad|溫馨提醒|避雷總結|重點提醒)[：:｜|\s]/i;
+    const calloutRe = /^(?:寫俾你|給\s*Chad|俾\s*Chad|溫馨提醒|避雷總結|重點提醒|冬旅メモ|注意点まとめ|大切な注意|ถึง\s*Chad|ข้อควรระวังสำคัญ|คำเตือนสำคัญ|ทิปส์สำคัญ)[：:｜|\s]/i;
     if (calloutRe.test(plain)) return 'md-callout-item';
-    const memoRe = /^(?:叫咗|價錢|門票|時間|營業時間|開放時間|避開|地址|位置|交通|電話|點|獎項|食評|老實講|避雷提醒|小提醒|貼士|路線|車程|房型|暖氣|天氣|穿搭|重點|備註|注意|特色|預約|消費|人均|必點|推薦|入園|泊車|收費|店名|菜式|酒店|住宿|景點|相片|附圖|底相)[：:｜|]/;
+    const memoRe = /^(?:叫咗|價錢|門票|時間|營業時間|開放時間|避開|地址|位置|交通|電話|點|獎項|食評|老實講|避雷提醒|小提醒|貼士|路線|車程|房型|暖氣|天氣|穿搭|重點|備註|注意|特色|預約|消費|人均|必點|推薦|入園|泊車|收費|店名|菜式|酒店|住宿|景點|相片|附圖|底相|料金|価格|入場料|時間|営業時間|住所|アクセス|電話|おすすめ|メニュー|正直レビュー|注意点|ポイント|ルート|移動|部屋|暖房|天気|コーデ|メモ|予約|予算|ホテル|宿泊|スポット|ราคา|ค่าเข้า|เวลา|เวลาเปิด|ที่อยู่|พิกัด|การเดินทาง|โทร|เมนูเด็ด|รีวิว|ข้อควรระวัง|ทิปส์|เส้นทาง|ห้องพัก|ฮีตเตอร์|อากาศ|การแต่งตัว|จุดเด่น|หมายเหตุ|การจอง|งบประมาณ|โรงแรม|ที่พัก|ร้านอาหาร)[：:｜|]/;
     if (memoRe.test(plain)) return 'md-memo-item';
     return '';
   }
@@ -2235,7 +2364,7 @@
         }
         out.push(`
           <div class="md-table-wrap">
-            <div class="md-table-hint" aria-hidden="true">← 左右滑動睇完整表格 →</div>
+            <div class="md-table-hint" aria-hidden="true">${esc(t('table_scroll_hint'))}</div>
             <div class="md-table-scroll">
               <table class="md-table">
                 <thead><tr>${headers.map((h) => `<th>${renderInlineMd(h)}</th>`).join('')}</tr></thead>
@@ -2336,7 +2465,8 @@
     return out.join('\n');
   }
 
-  function renderVerbatimGrokDay(d, diaryRoot) {
+  function renderVerbatimGrokDay(rawD, diaryRoot) {
+    const d = getLocalizedDiary(rawD);
     const shaShort = d.sha256 ? d.sha256.slice(0, 12) : 'locked';
     const dayPhotos = Array.isArray(d.photos) ? d.photos : [];
     const photoCtx = buildPhotoWeaveContext(dayPhotos);
@@ -2351,7 +2481,10 @@
                    const lbl = String(sw.label || '').trim();
                    const hx = String(sw.hex || '').trim();
                    const isSameHex = !lbl || lbl.toUpperCase() === hx.toUpperCase();
-                   const cleanLabel = isSameHex ? '' : lbl.replace(/\s*#[0-9a-fA-F]{3,6}/g, '').trim();
+                   const rawClean = isSameHex ? '' : lbl.replace(/\s*#[0-9a-fA-F]{3,6}/g, '').trim();
+                   // Avoid leaking untranslated Chinese swatch names in Thai/JP mode; show crisp hex instead
+                   const hasCjk = /[\u4E00-\u9FFF]/.test(rawClean);
+                   const cleanLabel = state.lang !== 'zh' && hasCjk ? hx : rawClean;
                    return `
                    <button type="button" class="jp-swatch-chip" data-copy-hex="${esc(hx)}" title="${esc(cleanLabel ? `${cleanLabel} (${hx})` : hx)}">
                      <span class="jp-swatch-circle" style="background:${esc(hx)}"></span>
@@ -2463,7 +2596,9 @@
         : String(sec.heading || '').replace(/[（(]\s*SF-\d+[^）)]*[）)]/gi, '').trim();
       const localizedSecKey = `sec_${sec.kind || ''}`;
       const displayHeading =
-        state.lang !== 'zh' && I18N[state.lang] && I18N[state.lang][localizedSecKey]
+        d.__translated && cleanedOrigHeading
+          ? cleanedOrigHeading
+          : state.lang !== 'zh' && I18N[state.lang] && I18N[state.lang][localizedSecKey]
           ? I18N[state.lang][localizedSecKey]
           : cleanedOrigHeading;
       return `
@@ -2579,7 +2714,9 @@
             <span class="status-badge status-badge--moss">${esc(tf('appendix_verified', { sha: shaShort }))}</span>
           </div>
           ${
-            d.meta?.disclaimer
+            state.lang !== 'zh'
+              ? `<p class="archive-verify-note">${esc(t('appendix_disclaimer'))}</p>`
+              : d.meta?.disclaimer
               ? `<p class="archive-verify-note">${renderInlineMd(d.meta.disclaimer).replace(/\n/g, '<br/>')}</p>`
               : ''
           }
@@ -3130,16 +3267,19 @@
     const filteredEntries = [];
     recordSets.forEach((group) => {
       if (activeCat !== 'all' && activeCat !== group.cat) return;
-      group.items.forEach((rec) => {
-        const recDay = Number(rec.source_day || rec.day || 0);
+      group.items.forEach((rawRec) => {
+        const recDay = Number(rawRec.source_day || rawRec.day || 0);
         if (activeDay !== 'all' && recDay !== activeDay) return;
-        if (activeCity !== 'all' && (rec.city || '其他') !== activeCity) return;
-        if (savedOnly && !savedSet.has(rec.id)) return;
-        if (pitfallOnly && !rec.is_pitfall) return;
-        if (pitfallOnly && pitfallHighOnly && rec.pitfall_severity !== 'high') return;
-        const hay = JSON.stringify(rec).toLowerCase();
-        if (q && !hay.includes(q)) return;
-        filteredEntries.push({ group, rec });
+        if (activeCity !== 'all' && (rawRec.city || '其他') !== activeCity) return;
+        if (savedOnly && !savedSet.has(rawRec.id)) return;
+        if (pitfallOnly && !rawRec.is_pitfall) return;
+        if (pitfallOnly && pitfallHighOnly && rawRec.pitfall_severity !== 'high') return;
+        const rec = getLocalizedTravelRecord(rawRec);
+        if (q) {
+          const hay = (JSON.stringify(rawRec) + ' ' + JSON.stringify(rec)).toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+        filteredEntries.push({ group, rec, rawRec });
       });
     });
 
@@ -3176,8 +3316,9 @@
     const maxDay = state.daysIndex?.default_day || 9;
     const filterSummaryLabel = activeFilterBits.length ? activeFilterBits.join(' · ') : tf('db_filter_all_days', { maxDay });
 
-    const cards = filteredEntries.map(({ group, rec }) => {
+    const cards = filteredEntries.map(({ group, rec, rawRec }) => {
       const title = rec.name || rec.title || rec.route || rec.id;
+      const rawTitle = (rawRec && (rawRec.name || rawRec.title || rawRec.route)) || title;
       const isSaved = savedSet.has(rec.id);
       const pitfallText = String(rec.tips_or_pitfalls || '').trim();
       let rows = [];
@@ -3245,19 +3386,19 @@
           : '';
 
       const srcDay = rec.source_day || rec.day;
-      const cleanTitleForMap = String(title || '')
+      const cleanTitleForMap = String(rawTitle || '')
         .replace(/[（(][^）)]*(?:待補|示意|同款|參考|備註)[^）)]*[）)]/g, '')
         .replace(/[（(][^）)]*[）)]/g, '')
         .trim();
       const isPoiCat = ['restaurants', 'hotels', 'attractions'].includes(group.cat);
       const hasUsablePoi = isPoiCat && cleanTitleForMap && !/待補/.test(cleanTitleForMap);
       const copyAddrTarget = [
-        cleanTitleForMap || title,
-        rec.address && rec.address !== '待補' ? rec.address : rec.region || rec.city || ''
+        cleanTitleForMap || rawTitle,
+        rawRec && rawRec.address && rawRec.address !== '待補' ? rawRec.address : (rawRec && rawRec.region) || rawRec?.city || ''
       ]
         .filter(Boolean)
         .join(' ');
-      const amapQuery = encodeURIComponent(`${rec.city || '新疆'} ${cleanTitleForMap || title}`);
+      const amapQuery = encodeURIComponent(`${(rawRec && rawRec.city) || '新疆'} ${cleanTitleForMap || rawTitle}`);
       const amapUrl = `https://uri.amap.com/search?keyword=${amapQuery}`;
       const mapsBtn =
         hasUsablePoi && rec.maps_url && rec.maps_url.startsWith('http')
@@ -3509,10 +3650,10 @@
         if (!id) return;
         if (state.savedDbIds.has(id)) {
           state.savedDbIds.delete(id);
-          showToast('已從收藏清單移除');
+          showToast(t('toast_saved_rm'));
         } else {
           state.savedDbIds.add(id);
-          showToast('已加入 ⭐ 私人出發清單（本機自動保存）');
+          showToast(t('toast_saved_add'));
         }
         persistSavedDbIds(state.savedDbIds);
         renderTravelDatabase();
@@ -3521,13 +3662,13 @@
 
     root.querySelectorAll('[data-copy-addr]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        copyText(btn.dataset.copyAddr, '已複製店名與地址，可直接貼入滴滴／高德地圖！');
+        copyText(btn.dataset.copyAddr, t('toast_addr_copied'));
       });
     });
 
     root.querySelectorAll('[data-copy-route]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        copyText(btn.dataset.copyRoute, '已複製路線與交通避雷備忘！');
+        copyText(btn.dataset.copyRoute, t('toast_route_copied'));
       });
     });
 
@@ -3844,7 +3985,10 @@
       }
 
       const requestedDay = Number(params.get('day')) || daysIndex.default_day;
-      await loadDayData(requestedDay);
+      await Promise.all([
+        loadDayData(requestedDay),
+        state.lang !== 'zh' ? ensureTravelDbTranslation(state.lang) : Promise.resolve(null)
+      ]);
       state.diffAfterId = state.engine.getCurrentRevision().revision_id;
 
       document.querySelectorAll('[data-view-mode]').forEach((btn) => {
