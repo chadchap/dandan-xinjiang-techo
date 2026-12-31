@@ -796,6 +796,7 @@
               <span class="masthead-sub-row">
                 <span class="masthead-sub-meta">Day 1–${maxDay} · ${esc(tf('masthead_photos', { n: totalPhotos }))}</span>
                 <button type="button" class="masthead-inline-link" id="btn-cover-open-pitfalls">${esc(tf('masthead_pitfalls_btn', { n: dbStats.pitfalls || 47 }))}</button>
+                <a class="masthead-inline-link masthead-inline-link--pres" id="btn-cover-open-presentation" href="./presentation.html?lang=${esc(state.lang)}">${esc(t('masthead_presentation'))}</a>
               </span>
             </div>
           </div>

@@ -40,6 +40,7 @@
       masthead_photos: '{n} 張實拍',
       masthead_pitfalls_btn: '{n} 項冬季避雷 →',
       masthead_replay: '▶ 重播封面',
+      masthead_presentation: '🎬 公開簡報版 →',
       tab_diary: '蛋蛋原汁原味手帳',
       tab_travel_db: '實戰攻略庫',
 
@@ -248,6 +249,7 @@
       masthead_photos: '写真 {n} 枚',
       masthead_pitfalls_btn: '冬旅の注意点 {n} 件 →',
       masthead_replay: '▶ カバー動画',
+      masthead_presentation: '🎬 公開プレゼン →',
       tab_diary: '旅のフォトダイアリー',
       tab_travel_db: '旅の実用データベース',
 
@@ -456,6 +458,7 @@
       masthead_photos: '{n} ภาพจริง',
       masthead_pitfalls_btn: 'เช็กลิสต์กันพลาด {n} ข้อ →',
       masthead_replay: '▶ ดูหน้าปกอีกครั้ง',
+      masthead_presentation: '🎬 โหมดพรีเซนต์ →',
       tab_diary: 'บันทึกการเดินทาง',
       tab_travel_db: 'คลังข้อมูล & กันพลาด',
 

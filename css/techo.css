@@ -4711,6 +4711,16 @@ body.is-splash-locked {
   opacity: 0.85;
 }
 
+.masthead-inline-link--pres {
+  text-decoration: none;
+  color: var(--accent-pine);
+  border-bottom-color: rgba(58, 95, 75, 0.38);
+}
+
+.masthead-inline-link--pres:hover {
+  border-bottom-color: var(--accent-pine);
+}
+
 .masthead-reel-thumb {
   position: relative;
   flex: 0 0 auto;

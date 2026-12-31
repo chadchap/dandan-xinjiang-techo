@@ -599,11 +599,21 @@ def ingest_all() -> dict:
     }
     DAYS_INDEX_PATH.write_text(json.dumps(days_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # Stage 3 Live-Link (連動): auto-refresh Public Presentation Deck JSON whenever Techo ingests new days
+    pres_sync = "skipped"
+    try:
+        from sync_presentation_deck import build_deck as build_presentation_deck
+        deck = build_presentation_deck()
+        pres_sync = f"ok (slides={len(deck.get('chapters', [])) + 5}, photos={deck.get('stats', {}).get('total_photos', 0)})"
+    except Exception as exc:
+        pres_sync = f"warn ({exc})"
+
     return {
         "status": "ok",
         "ingested_days": len(summary),
         "total_photos": sum(d["photo_count"] for d in published_days),
         "default_day": default_day,
+        "presentation_sync": pres_sync,
         "days": summary,
     }
 
