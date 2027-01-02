@@ -7,7 +7,7 @@
   'use strict';
 
   const LANG_STORAGE_KEY = 'dandan_techo_lang_v1';
-  const DECK_URL = './data/presentation-deck.json?v=6.8';
+  const DECK_URL = './data/presentation-deck.json?v=6.9';
 
   const UI = {
     zh: {
@@ -23,7 +23,7 @@
       coverEyebrow: 'ACT I · PUBLIC TRAVEL KEYNOTE',
       coverLive: (pub, tot) => `實時連動 · 已收錄 ${pub} / ${tot} 日`,
       coverTitle: '蛋蛋的新疆冬旅',
-      coverHook: '從烏魯木齊大巴扎到阿禾公路雪鄉、禾木粉雪、喀納斯冰湖、魔鬼城雅丹，再奔向賽里木湖冬季藍冰與伊寧六星街——與蛋蛋日記實時連動的公開簡報。',
+      coverHook: '從烏魯木齊大巴扎到阿禾公路雪鄉、禾木粉雪、喀納斯冰湖、魔鬼城雅丹、賽里木湖藍冰、伊寧天鵝泉到天山天池收官——完整 12 日北疆冰雪大環線公開簡報。',
       mDays: '日連載中',
       mPhotos: '張實拍精選',
       mCities: '座新疆城市',

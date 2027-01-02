@@ -11,7 +11,7 @@
   "raw_verbatim_archive_root": "data/grok-raw/",
   "localized_assets_root": "assets/grok-days/",
   "travel_database_path": "data/travel-database.json",
-  "last_scanned_bkk": "2026-12-28 00:39",
+  "last_scanned_bkk": "2027-01-02 08:17",
   "clean_rebuild_gate": {
     "status": "completed_clean_rebuild_day1_to_day6",
     "required_real_days": [
@@ -233,25 +233,48 @@
       "archived_at_bkk": "2026-12-28 00:39"
     },
     "9": {
-      "day_number": 9,
-      "status": "published_grok_canon",
-      "source_mode": "grok_book2_page_extract",
-      "is_pilot": false,
-      "verbatim_locked": true,
+      "status": "published",
       "content_version": "r1",
-      "drive_file_id": null,
-      "drive_file_name": null,
-      "modified_time": "2026-12-27T08:39:00Z",
-      "raw_archive_path": "data/grok-raw/day09/Day09_2027-02-27_r1_蛋蛋_伊寧.md",
-      "data_file": "./data/days/day09.json",
-      "sha256": "be15a23178c5ac2bb76eb8ad564b5f23178a2dae716cc8a261c5e95b4c5ca505",
-      "localized_photos": [
-        "assets/grok-days/day09/xj9-01-guozigou-selfie.jpg",
-        "assets/grok-days/day09/xj9-02-pepper-chicken-real.jpg",
-        "assets/grok-days/day09/xj9-03-yining-snowynight-comp.jpg"
-      ],
-      "photo_sync_status": "grok_page_extracted_photos",
-      "archived_at_bkk": "2026-12-28 00:39"
+      "is_pilot": false,
+      "drive_file_id": "1aF_ZZ8s2ODzZUsOWxAb1vdpqZk_I-oYr",
+      "drive_filename": "2027-02-27_日記_Day09_伊寧_r1_upd20261231.md",
+      "modified_time": "2026-12-31T10:10:00Z",
+      "source_mode": "gdrive_drop_upd20261231",
+      "photo_count": 4,
+      "sha256": "0a8daf23cd607dff9b431be671029eef818bcb8aa245c212c028816e46992795"
+    },
+    "10": {
+      "status": "published",
+      "content_version": "r1",
+      "is_pilot": false,
+      "drive_file_id": "1zlvsEgOy5mOpEIzYJvPYbHu6NtAEGSFF",
+      "drive_filename": "2027-02-28_日記_Day10_天鵝泉_r1_upd20261231.md",
+      "modified_time": "2026-12-31T09:41:19Z",
+      "source_mode": "gdrive_drop_upd20261231",
+      "photo_count": 3,
+      "sha256": "f47e2cef5495a8bd2c1fe7e5c72c016217354f0ca5bcf3721e79ade5b2538dda"
+    },
+    "11": {
+      "status": "published",
+      "content_version": "r1",
+      "is_pilot": false,
+      "drive_file_id": "1e4ripiw7R0HdRmw6bCmpTSwn56Yi1_TM",
+      "drive_filename": "2027-03-01_日記_Day11_烏魯木齊_r1_upd20261231.md",
+      "modified_time": "2026-12-31T09:44:57Z",
+      "source_mode": "gdrive_drop_upd20261231",
+      "photo_count": 2,
+      "sha256": "0d3570926e84e46cc02e2b090dd03da221c18c355ecdd7e6de86f27f090a6ad9"
+    },
+    "12": {
+      "status": "published",
+      "content_version": "r1",
+      "is_pilot": false,
+      "drive_file_id": "1_QFkp6OS3IaJyOt-fkOxxbqoGHbcHl6f",
+      "drive_filename": "2027-03-02_日記_Day12_天池_r1_upd20261231.md",
+      "modified_time": "2026-12-31T09:48:33Z",
+      "source_mode": "gdrive_drop_upd20261231",
+      "photo_count": 3,
+      "sha256": "81063550e8dedf7b64f9752ac318d8b187aa8b62626c7bb86f2bf1e17f96550c"
     }
   },
   "clean_rebuild_executed_at_bkk": "2026-12-24 17:41",

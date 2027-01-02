@@ -1,11 +1,11 @@
 {
   "schema_version": "4.3.0",
   "workflow_mode": "grok_bot_verbatim_archive",
-  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–9 原汁原味收錄＋封面影片）",
+  "book_title": "蛋蛋ちゃん の 手帳・新疆篇（Day 1–12 原汁原味收錄＋封面影片）",
   "character_id": "dandan_01",
-  "default_day": 9,
-  "updated_date": "2026-12-30",
-  "verified_date": "2026-12-30",
+  "default_day": 12,
+  "updated_date": "2027-01-02",
+  "verified_date": "2027-01-02",
   "cover_media": {
     "video_src": "./assets/media/xinjiang-cover-v2.mp4",
     "poster_src": "./assets/grok-days/day08/xj8-01-sayram-blueice-selfie.jpg",
@@ -13,7 +13,7 @@
     "drive_file_id": "1QiduXBut1c0ip4Ckv4wPqEVtvUh4BkKo",
     "grok_book1_url": "https://sunny-ember-r4ad4r.pages.grok.bot/",
     "grok_book2_url": "https://2-day-5-6lc5.pages.grok.bot/",
-    "total_photos": 54
+    "total_photos": 62
   },
   "timeline_days": [
     {
@@ -156,9 +156,57 @@
       "author": "Grok Bot 蛋蛋",
       "revision_id": "v2.4",
       "data_file": "./data/days/day09.json",
-      "raw_archive_path": "data/grok-raw/day09/Day09_2027-02-27_r1_蛋蛋_伊寧.md",
+      "raw_archive_path": "data/grok-raw/day09/2027-02-27_日記_Day09_伊寧_r1_upd20261231.md",
       "photo_count": 4,
-      "photo_sync_status": "grok_page_extracted_photos"
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 10,
+      "badge": "Day 10 · 2/28",
+      "short_label": "Day",
+      "date": "2027-02-28",
+      "weekday": "日",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day10.json",
+      "raw_archive_path": "data/grok-raw/day10/2027-02-28_日記_Day10_天鵝泉_r1_upd20261231.md",
+      "photo_count": 3,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 11,
+      "badge": "Day 11 · 3/1",
+      "short_label": "Day",
+      "date": "2027-03-01",
+      "weekday": "一",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day11.json",
+      "raw_archive_path": "data/grok-raw/day11/2027-03-01_日記_Day11_烏魯木齊_r1_upd20261231.md",
+      "photo_count": 2,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 12,
+      "badge": "Day 12 · 3/2",
+      "short_label": "Day",
+      "date": "2027-03-02",
+      "weekday": "二",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day12.json",
+      "raw_archive_path": "data/grok-raw/day12/2027-03-02_日記_Day12_天池_r1_upd20261231.md",
+      "photo_count": 3,
+      "photo_sync_status": "localized_grok_photos"
     }
   ],
   "published_days": [
@@ -302,9 +350,57 @@
       "author": "Grok Bot 蛋蛋",
       "revision_id": "v2.4",
       "data_file": "./data/days/day09.json",
-      "raw_archive_path": "data/grok-raw/day09/Day09_2027-02-27_r1_蛋蛋_伊寧.md",
+      "raw_archive_path": "data/grok-raw/day09/2027-02-27_日記_Day09_伊寧_r1_upd20261231.md",
       "photo_count": 4,
-      "photo_sync_status": "grok_page_extracted_photos"
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 10,
+      "badge": "Day 10 · 2/28",
+      "short_label": "Day",
+      "date": "2027-02-28",
+      "weekday": "日",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day10.json",
+      "raw_archive_path": "data/grok-raw/day10/2027-02-28_日記_Day10_天鵝泉_r1_upd20261231.md",
+      "photo_count": 3,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 11,
+      "badge": "Day 11 · 3/1",
+      "short_label": "Day",
+      "date": "2027-03-01",
+      "weekday": "一",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day11.json",
+      "raw_archive_path": "data/grok-raw/day11/2027-03-01_日記_Day11_烏魯木齊_r1_upd20261231.md",
+      "photo_count": 2,
+      "photo_sync_status": "localized_grok_photos"
+    },
+    {
+      "day": 12,
+      "badge": "Day 12 · 3/2",
+      "short_label": "Day",
+      "date": "2027-03-02",
+      "weekday": "二",
+      "status": "published",
+      "is_pilot": false,
+      "content_version": "r1",
+      "author": "Grok Bot 蛋蛋",
+      "revision_id": "v2.4",
+      "data_file": "./data/days/day12.json",
+      "raw_archive_path": "data/grok-raw/day12/2027-03-02_日記_Day12_天池_r1_upd20261231.md",
+      "photo_count": 3,
+      "photo_sync_status": "localized_grok_photos"
     }
   ]
 }

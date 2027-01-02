@@ -61,11 +61,12 @@ def clean_zh_headline(raw: str, day_num: int = 0, fallback_route: str = "") -> s
         flags=re.I,
     )
     s = re.sub(
-        r"^2027-02-\d{2}\s*(?:星期[一二三四五六日]|（[一二三四五六日]）|[一二三四五六日])?\s*[）)]?\s*[｜|]?\s*",
+        r"^2027-0[23]-\d{2}\s*(?:星期[一二三四五六日]|（[一二三四五六日]）|[一二三四五六日])?\s*[）)]?\s*[｜|]?\s*",
         "",
         s,
     )
     s = re.sub(r"[（(]新疆\s*6\s*日最終回[）)]", "", s)
+    s = re.sub(r"[）)]\s*[—–\-]\s*新疆篇最終回", "", s)
     s = s.strip(" ｜|·・")
     if s.endswith("）") and s.count("（") < s.count("）"):
         s = s[:-1].strip()
